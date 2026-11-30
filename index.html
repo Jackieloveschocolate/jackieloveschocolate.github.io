@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>지숙 님의 비서실 본부</title>
+<style>
+  :root{
+    --bg:#f6efe2;
+    --card:#fdfaf4;
+    --white:#ffffff;
+    --brown:#8a4f24;
+    --brown-dark:#6e3d19;
+    --brown-soft:#efe2cf;
+    --yellow-soft:#fbeec4;
+    --yellow-ink:#7a5912;
+    --grass:#5b8c3e;
+    --grass-soft:#e8f2df;
+    --green-dot:#1e9e5a;
+    --ink:#2f261e;
+    --muted:#7e7163;
+    --line:#e9decb;
+    --warn:#c45d1f;
+    --warn-soft:#fdece2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    padding:16px 14px 44px;
+  }
+  .app{max-width:520px;margin:0 auto;}
+
+  /* Top Navigation Pills */
+  .nav-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:16px;
+  }
+  .nav-pill{
+    border:1px solid var(--line);
+    background:var(--white);
+    color:var(--ink);
+    font-size:13.5px;
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    box-shadow:0 2px 6px rgba(90,60,30,.05);
+    transition:transform .12s ease, background .15s ease, color .15s ease;
+  }
+  .nav-pill:active{transform:scale(.96);}
+  .nav-pill.active{
+    background:var(--brown);
+    color:#fff;
+    border-color:var(--brown);
+    box-shadow:0 4px 12px rgba(138,79,36,.24);
+  }
+
+  /* Hero Card */
+  .hero-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:18px 18px 18px;
+    box-shadow:0 6px 18px rgba(90,60,30,.06);
+    margin-bottom:14px;
+  }
+  .badge-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:var(--brown-soft);
+    color:var(--brown);
+    font-size:12px;
+    font-weight:800;
+    padding:4px 11px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .hero-title{
+    font-size:21px;
+    font-weight:800;
+    margin:0 0 6px;
+    letter-spacing:-.02em;
+  }
+  .hero-desc{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .cta-btn{
+    width:100%;
+    border:none;
+    background:var(--brown);
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    padding:14px 16px;
+    border-radius:14px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    box-shadow:0 4px 12px rgba(138,79,36,.22);
+  }
+  .cta-btn:active{background:var(--brown-dark);transform:scale(.99);}
+
+  /* Status Strip */
+  .status-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:12px;
+  }
+  .status-chip{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 12px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    box-shadow:0 2px 5px rgba(90,60,30,.04);
+  }
+  .status-chip.motion{
+    background:var(--yellow-soft);
+    border-color:#efd996;
+    color:var(--yellow-ink);
+    cursor:pointer;
+  }
+  .status-chip.motion.off{
+    background:var(--white);
+    border-color:var(--line);
+    color:var(--muted);
+  }
+  .live-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--green-dot);
+    display:inline-block;
+  }
+
+  /* Isometric Map Container */
+  .map-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:26px;
+    overflow:hidden;
+    background:radial-gradient(circle at 50% 40%, #fdf8ee 0%, #f3e8d4 100%);
+    border:1px solid var(--line);
+    box-shadow:0 10px 26px rgba(90,60,30,.09);
+  }
+  .map-svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+
+  /* Floating Room Pins */
+  .map-pin{
+    position:absolute;
+    transform:translate(-50%, -50%);
+    background:rgba(255,255,255,.96);
+    border:1.5px solid #e7d9c4;
+    border-radius:999px;
+    padding:7px 13px;
+    font-size:13px;
+    font-weight:800;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(65,42,20,.16);
+    z-index:3;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .map-pin:hover, .map-pin:active{
+    border-color:var(--brown);
+    transform:translate(-50%, -50%) scale(1.05);
+  }
+  .map-pin .pin-count{
+    background:var(--brown-soft);
+    color:var(--brown);
+    font-size:11px;
+    padding:1px 6px;
+    border-radius:999px;
+  }
+  .motion-on .map-pin{
+    animation:floatPin 3.2s ease-in-out infinite;
+  }
+  .motion-on .pin-1{animation-delay:0s;}
+  .motion-on .pin-2{animation-delay:.7s;}
+  .motion-on .pin-3{animation-delay:1.4s;}
+  .motion-on .pin-4{animation-delay:2.1s;}
+  @keyframes floatPin{
+    0%,100%{transform:translate(-50%, -50%) translateY(0);}
+    50%{transform:translate(-50%, -50%) translateY(-5px);}
+  }
+
+  /* Room Views */
+  .view{display:none;}
+  .view.active{display:block;animation:fadeIn .18s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .room-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .back-btn{
+    border:1px solid var(--line);
+    background:var(--white);
+    color:var(--ink);
+    font-size:13px;
+    font-weight:700;
+    padding:7px 12px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .room-title{
+    font-size:19px;
+    font-weight:800;
+    margin:0;
+  }
+
+  .weather-box{
+    background:var(--grass-soft);
+    border:1px solid #d3e4c3;
+    border-radius:16px;
+    padding:12px 14px;
+    font-size:13px;
+    margin-bottom:12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 14px;
+  }
+  .weather-box b{color:#2f551b;}
+
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:15px 16px;
+    margin-bottom:12px;
+    box-shadow:0 3px 10px rgba(90,60,30,.04);
+  }
+  .card h3{
+    margin:0 0 10px;
+    font-size:13.5px;
+    font-weight:800;
+    color:var(--brown);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  ul.tasks{list-style:none;margin:0;padding:0;}
+  ul.tasks li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:8px 0;
+    border-top:1px dashed var(--line);
+    font-size:14px;
+  }
+  ul.tasks li:first-child{border-top:none;padding-top:2px;}
+  ul.tasks input[type=checkbox]{
+    margin-top:3px;
+    width:18px;height:18px;
+    accent-color:var(--grass);
+    flex:none;
+  }
+  ul.tasks label{flex:1;cursor:pointer;}
+  ul.tasks label.done{color:var(--muted);text-decoration:line-through;}
+  .meta{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:2px;
+    text-decoration:none;
+  }
+  .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:800;
+    padding:1px 7px;
+    border-radius:999px;
+    margin-left:5px;
+    vertical-align:1px;
+    background:var(--grass-soft);
+    color:var(--grass);
+  }
+  .tag.hot{background:var(--warn-soft);color:var(--warn);}
+
+  .add-row{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+  }
+  .add-row input{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:9px 12px;
+    font:inherit;
+    font-size:13.5px;
+    background:#fdfbf7;
+  }
+  .add-row button{
+    border:none;
+    background:var(--brown);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    padding:0 14px;
+    border-radius:12px;
+    cursor:pointer;
+  }
+  .del-btn{
+    border:none;background:none;color:var(--muted);
+    font-size:13px;cursor:pointer;padding:2px 6px;
+  }
+
+  textarea{
+    width:100%;
+    min-height:92px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    font:inherit;
+    font-size:13.5px;
+    background:#fdfbf7;
+    color:var(--ink);
+    resize:vertical;
+  }
+  textarea:focus, .add-row input:focus{
+    outline:2px solid var(--brown-soft);
+    border-color:var(--brown);
+  }
+
+  .copy-btn{
+    width:100%;
+    border:1px solid var(--brown);
+    background:var(--brown-soft);
+    color:var(--brown-dark);
+    font-weight:800;
+    font-size:13.5px;
+    padding:11px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:4px;
+  }
+
+  .footer-note{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.55;
+    padding:0 8px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top Navigation Pills -->
+  <nav class="nav-pills" aria-label="방 이동">
+    <button class="nav-pill active" data-go="map">🗺️ 전체 지도</button>
+    <button class="nav-pill" data-go="secretary">🎯 비서실</button>
+    <button class="nav-pill" data-go="planning">📋 기획팀</button>
+    <button class="nav-pill" data-go="reviews">📣 체험단</button>
+    <button class="nav-pill" data-go="lounge">☕ 협업 라운지</button>
+  </nav>
+
+  <!-- VIEW 1: 전체 지도 -->
+  <section id="view-map" class="view active">
+    <div class="hero-card">
+      <div class="badge-pill">👑 나의 비서실 본부</div>
+      <h1 class="hero-title">4개 방이 대기 중이에요</h1>
+      <p class="hero-desc">방 이름을 누르면 그 방으로 들어가요. 각 방에서 오늘 할 일, 계획, 클로드·챗GPT 메모를 바로 정리할 수 있어요.</p>
+      <button class="cta-btn" data-go="secretary">👑 오늘 급한 일 바로 보기 ↗</button>
+    </div>
+
+    <div class="status-strip">
+      <span class="status-chip">🗺️ 전체 지도</span>
+      <button class="status-chip motion" id="motionToggle" type="button">✨ 움직임 ON</button>
+      <span class="status-chip"><span class="live-dot"></span> 4개 방 가동</span>
+    </div>
+
+    <div class="map-wrap motion-on" id="mapWrap">
+      <!-- Cute 3D-style Isometric Office SVG -->
+      <svg class="map-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3e5cf"/>
+            <stop offset="100%" stop-color="#e4cfb0"/>
+          </linearGradient>
+          <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ebd9bd"/>
+            <stop offset="100%" stop-color="#d8be98"/>
+          </linearGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7ebd8"/>
+            <stop offset="100%" stop-color="#ebd7b8"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b97b49"/>
+            <stop offset="100%" stop-color="#8b542b"/>
+          </linearGradient>
+          <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d49866"/>
+            <stop offset="100%" stop-color="#b87947"/>
+          </linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe7be"/>
+            <stop offset="100%" stop-color="#fff8e8"/>
+          </linearGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7c532d" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+
+        <!-- Base Platform Shadow -->
+        <ellipse cx="300" cy="498" rx="235" ry="62" fill="#d9c4a3" opacity="0.45"/>
+
+        <!-- Outer Wooden Base Rim -->
+        <path d="M 55 340 Q 300 205 545 340 L 545 362 Q 300 500 55 362 Z" fill="#9a6035"/>
+        <!-- Isometric Floor -->
+        <path d="M 60 335 L 300 198 L 540 335 L 300 472 Z" fill="url(#floorG)" stroke="#b88456" stroke-width="10" stroke-linejoin="round"/>
+
+        <!-- Left Back Wall -->
+        <path d="M 60 335 L 60 155 Q 60 140 74 132 L 300 48 L 300 198 Z" fill="url(#wallL)" stroke="#a36b3d" stroke-width="10" stroke-linejoin="round"/>
+        <!-- Right Back Wall -->
+        <path d="M 300 48 L 526 132 Q 540 140 540 155 L 540 335 L 300 198 Z" fill="url(#wallR)" stroke="#a36b3d" stroke-width="10" stroke-linejoin="round"/>
+
+        <!-- Left Window -->
+        <polygon points="155,120 278,74 278,166 155,212" fill="url(#sky)" stroke="#9a6035" stroke-width="6" stroke-linejoin="round"/>
+        <line x1="216" y1="97" x2="216" y2="189" stroke="#9a6035" stroke-width="4"/>
+        <!-- City silhouettes in left window -->
+        <rect x="168" y="154" width="22" height="44" fill="#ecd5b2" transform="skewY(-20)"/>
+        <rect x="195" y="142" width="18" height="58" fill="#e2c59a" transform="skewY(-20)"/>
+        <rect x="230" y="150" width="26" height="48" fill="#ecd5b2" transform="skewY(-20)"/>
+
+        <!-- Right Window -->
+        <polygon points="322,74 445,120 445,212 322,166" fill="url(#sky)" stroke="#9a6035" stroke-width="6" stroke-linejoin="round"/>
+        <line x1="383" y1="97" x2="383" y2="189" stroke="#9a6035" stroke-width="4"/>
+
+        <!-- Bookshelf on Left Wall -->
+        <g filter="url(#softShadow)">
+          <polygon points="88,205 148,171 148,268 88,302" fill="#8b542b"/>
+          <polygon points="88,205 106,215 106,312 88,302" fill="#70401e"/>
+          <polygon points="106,215 166,181 166,278 106,312" fill="#a86d3e"/>
+          <!-- Shelf levels & colorful books -->
+          <line x1="108" y1="242" x2="164" y2="210" stroke="#70401e" stroke-width="4"/>
+          <line x1="108" y1="274" x2="164" y2="242" stroke="#70401e" stroke-width="4"/>
+          <rect x="115" y="218" width="8" height="18" fill="#5b8c3e" transform="skewY(-30)"/>
+          <rect x="125" y="216" width="8" height="20" fill="#d97b43" transform="skewY(-30)"/>
+          <rect x="135" y="219" width="8" height="17" fill="#e5b84b" transform="skewY(-30)"/>
+        </g>
+
+        <!-- 🎯 비서실 (Top Center Executive Desk + Pickle Character) -->
+        <g filter="url(#softShadow)">
+          <!-- Chair back -->
+          <rect x="282" y="162" width="36" height="34" rx="12" fill="#5d381c"/>
+          <!-- Pickle (Grass Green Cute Character!) -->
+          <ellipse cx="300" cy="186" rx="19" ry="22" fill="#6ca449"/>
+          <ellipse cx="294" cy="179" rx="5" ry="6" fill="#89be66" opacity="0.5"/>
+          <!-- Cute eyes & blush -->
+          <circle cx="293" cy="184" r="2.4" fill="#231c15"/>
+          <circle cx="307" cy="184" r="2.4" fill="#231c15"/>
+          <ellipse cx="288" cy="189" rx="3" ry="1.8" fill="#e98c78" opacity="0.7"/>
+          <ellipse cx="312" cy="189" rx="3" ry="1.8" fill="#e98c78" opacity="0.7"/>
+          <path d="M 296 190 Q 300 194 304 190" stroke="#231c15" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+          <!-- Executive Desk -->
+          <polygon points="245,212 300,180 355,212 300,244" fill="url(#woodTop)"/>
+          <polygon points="245,212 300,244 300,274 245,242" fill="#8b542b"/>
+          <polygon points="300,244 355,212 355,242 300,274" fill="#74431e"/>
+          <!-- Monitor -->
+          <polygon points="282,190 318,190 318,214 282,214" rx="4" fill="#3a332c"/>
+          <polygon points="285,193 315,193 315,211 285,211" fill="#cfe6bf"/>
+        </g>
+
+        <!-- 📋 기획팀 (Right Upper Area - Fox Character & Desk) -->
+        <g filter="url(#softShadow)">
+          <!-- Fluffy Orange Fox -->
+          <circle cx="408" cy="242" r="17" fill="#e87f35"/>
+          <polygon points="394,230 399,214 407,226" fill="#e87f35"/>
+          <polygon points="422,230 417,214 409,226" fill="#e87f35"/>
+          <ellipse cx="408" cy="246" rx="11" ry="8" fill="#fff5e6"/>
+          <circle cx="402" cy="241" r="2.1" fill="#231c15"/>
+          <circle cx="414" cy="241" r="2.1" fill="#231c15"/>
+
+          <!-- Planning Desk -->
+          <polygon points="365,264 415,236 462,264 412,292" fill="url(#woodTop)"/>
+          <polygon points="365,264 412,292 412,318 365,290" fill="#8b542b"/>
+          <polygon points="412,292 462,264 462,290 412,318" fill="#74431e"/>
+          <!-- Laptop -->
+          <polygon points="398,256 426,256 432,268 404,268" fill="#f7f4ee"/>
+        </g>
+
+        <!-- 📣 체험단 (Right Lower Area - Sheep Character & Boxes) -->
+        <g filter="url(#softShadow)">
+          <!-- Cute Fluffy Sheep -->
+          <circle cx="388" cy="336" r="18" fill="#fffaf0"/>
+          <circle cx="376" cy="328" r="8" fill="#fffaf0"/>
+          <circle cx="400" cy="328" r="8" fill="#fffaf0"/>
+          <circle cx="388" cy="322" r="9" fill="#fffaf0"/>
+          <ellipse cx="388" cy="339" rx="11" ry="9" fill="#f2d6b3"/>
+          <circle cx="383" cy="338" r="2" fill="#231c15"/>
+          <circle cx="393" cy="338" r="2" fill="#231c15"/>
+
+          <!-- Desk & Parcel Box -->
+          <polygon points="342,356 392,328 438,356 388,384" fill="url(#woodTop)"/>
+          <polygon points="342,356 388,384 388,408 342,380" fill="#8b542b"/>
+          <polygon points="388,384 438,356 438,380 388,408" fill="#74431e"/>
+          <!-- Cute Review Package -->
+          <polygon points="392,340 412,329 426,337 406,348" fill="#f3c77e"/>
+          <polygon points="392,340 406,348 406,362 392,354" fill="#d9a452"/>
+          <polygon points="406,348 426,337 426,351 406,362" fill="#c28d3d"/>
+        </g>
+
+        <!-- ☕ 협업 라운지 (Front Left Cozy Rug, Sofa, Bunny & Beanbags) -->
+        <g filter="url(#softShadow)">
+          <!-- Cozy Round Rug -->
+          <ellipse cx="220" cy="365" rx="92" ry="48" fill="#e5d4b7"/>
+          <ellipse cx="220" cy="365" rx="82" ry="41" fill="#efe2cc"/>
+
+          <!-- Cream Sofa -->
+          <path d="M 132 325 Q 132 308 152 300 L 210 270 Q 228 262 238 278 L 238 308 L 154 352 L 132 340 Z" fill="#efe4cf"/>
+          <polygon points="152,326 228,286 244,296 168,336" fill="#f9f3e6"/>
+          <polygon points="152,326 168,336 168,354 152,344" fill="#d8c8ad"/>
+          <polygon points="168,336 244,296 244,314 168,354" fill="#e5d6bc"/>
+
+          <!-- Cute White Bunny on Sofa -->
+          <ellipse cx="182" cy="282" rx="5" ry="15" fill="#fffaf2" transform="rotate(-10 182 282)"/>
+          <ellipse cx="196" cy="280" rx="5" ry="15" fill="#fffaf2" transform="rotate(8 196 280)"/>
+          <circle cx="190" cy="302" r="15" fill="#fffaf2"/>
+          <circle cx="185" cy="301" r="2" fill="#231c15"/>
+          <circle cx="195" cy="301" r="2" fill="#231c15"/>
+          <ellipse cx="180" cy="305" rx="2.5" ry="1.5" fill="#f09b9b"/>
+          <ellipse cx="200" cy="305" rx="2.5" ry="1.5" fill="#f09b9b"/>
+          <!-- Coffee Mug -->
+          <rect x="195" y="308" width="9" height="10" rx="2" fill="#6ca449"/>
+
+          <!-- Coffee Table -->
+          <ellipse cx="235" cy="356" rx="28" ry="16" fill="url(#woodTop)"/>
+          <ellipse cx="235" cy="361" rx="28" ry="14" fill="#8b542b" opacity="0.35"/>
+
+          <!-- Green & Yellow Beanbags -->
+          <ellipse cx="198" cy="398" rx="24" ry="16" fill="#6f9653"/>
+          <ellipse cx="198" cy="393" rx="20" ry="11" fill="#82ab63"/>
+          <ellipse cx="288" cy="396" rx="24" ry="16" fill="#e0a43b"/>
+          <ellipse cx="288" cy="391" rx="20" ry="11" fill="#f0b954"/>
+        </g>
+
+        <!-- Potted Plants -->
+        <g>
+          <ellipse cx="115" cy="336" rx="12" ry="7" fill="#b36d43"/>
+          <circle cx="115" cy="322" r="12" fill="#5b8c3e"/>
+          <circle cx="107" cy="316" r="8" fill="#6ca449"/>
+          <circle cx="123" cy="318" r="8" fill="#4f7c34"/>
+
+          <ellipse cx="485" cy="298" rx="13" ry="8" fill="#b36d43"/>
+          <circle cx="485" cy="280" r="14" fill="#5b8c3e"/>
+          <circle cx="476" cy="272" r="9" fill="#6ca449"/>
+          <circle cx="494" cy="274" r="9" fill="#4f7c34"/>
+        </g>
+      </svg>
+
+      <!-- Clickable Floating Pins -->
+      <button class="map-pin pin-1" style="left:50%;top:37%;" data-go="secretary">🎯 비서실 <span class="pin-count" id="badge-sec">6</span></button>
+      <button class="map-pin pin-2" style="left:70%;top:48%;" data-go="planning">📋 기획팀</button>
+      <button class="map-pin pin-3" style="left:68%;top:64%;" data-go="reviews">📣 체험단</button>
+      <button class="map-pin pin-4" style="left:33%;top:66%;" data-go="lounge">☕ 협업 라운지</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 비서실 -->
+  <section id="view-secretary" class="view">
+    <div class="room-header">
+      <h2 class="room-title">🎯 비서실</h2>
+      <button class="back-btn" data-go="map">← 전체 지도</button>
+    </div>
+
+    <div class="weather-box">
+      <span><b>평택</b> 4~16°C · 맑음 (강수 0%)</span>
+      <span><b>미세먼지</b> 좋음</span>
+      <span><b>바람</b> 12~16시 강함</span>
+      <span><b>히로시마</b> 2~16°C · 맑음</span>
+    </div>
+
+    <div class="card">
+      <h3>오늘 할 일 <span style="font-size:12px;color:var(--muted);font-weight:600;">자동 저장</span></h3>
+      <ul class="tasks" id="todo-list">
+        <li><input type="checkbox" id="t1"><label for="t1">아싸뷰 무료 배송형 체험단 신청<span class="tag hot">오늘 23:59 마감</span><span class="meta">이메일·블로그 주소·인스타 아이디만 알려 주시면 바로 신청해요</span></label></li>
+        <li><input type="checkbox" id="t2"><label for="t2">지산초록도서관 희망도서 신청 · 10월 분실물 찾기<span class="tag hot">오늘 마감</span><span class="meta">09:00~22:00 운영 (5번째 월요일 정상 개관)</span></label></li>
+        <li><input type="checkbox" id="t3"><label for="t3">김경미 집사님께 전화 다시 걸기<span class="meta">어제 무응답으로 끝나 재연락 시간 확인 필요</span></label></li>
+        <li><input type="checkbox" id="t4"><label for="t4">귀뚜라미 보일러 SY nC 오류 A/S 여부 정하기</label></li>
+        <li><input type="checkbox" id="t5"><label for="t5">히로시마 공항 더라운지 앱에서 제휴 매장 확인</label></li>
+        <li><input type="checkbox" id="t6"><label for="t6">김포공항 주차 일시 정하기</label></li>
+      </ul>
+      <div class="add-row">
+        <input type="text" id="newTodoInput" placeholder="직접 할 일 추가하기...">
+        <button type="button" id="addTodoBtn">추가</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>기다리는 것</h3>
+      <ul class="tasks">
+        <li><label>인천공항 제1터미널 게이트 번호<span class="meta">나오면 가까운 아멕스 무료 커피 매장 바로 찾아 드려요</span></label></li>
+        <li><label>이영석 님과의 관계</label></li>
+        <li><label>방구쟁이 님 전화 재시도 여부</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>이번 주 일정</h3>
+      <ul class="tasks">
+        <li><label>12/05 (토) 14:00~18:00 · 한미 연말축제 〈산타의 크리스마스 별장〉<span class="meta">평택 안정리예술인광장 · 무료</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VIEW 3: 기획팀 -->
+  <section id="view-planning" class="view">
+    <div class="room-header">
+      <h2 class="room-title">📋 기획팀</h2>
+      <button class="back-btn" data-go="map">← 전체 지도</button>
+    </div>
+
+    <div class="card">
+      <h3>✈️ 히로시마 여행</h3>
+      <ul class="tasks" id="plan-hiro">
+        <li><input type="checkbox" id="p1"><label for="p1">출국일·항공·숙소 확정하기</label></li>
+        <li><input type="checkbox" id="p2"><label for="p2">인천공항 아멕스 커피 & 히로시마 더라운지 동선 정리</label></li>
+        <li><input type="checkbox" id="p3"><label for="p3">현지 일정 짜기 (평화기념공원 · 미야지마 · 맛집)</label></li>
+      </ul>
+      <textarea data-note="plan-hiroshima" placeholder="히로시마 여행 아이디어나 숙소·항공 메모를 적어 두세요"></textarea>
+    </div>
+
+    <div class="card">
+      <h3>🏠 가족 · 집</h3>
+      <ul class="tasks" id="plan-home">
+        <li><input type="checkbox" id="p4"><label for="p4">12월 가족 일정·학교 행사 한 번에 모으기</label></li>
+        <li><input type="checkbox" id="p5"><label for="p5">귀뚜라미 보일러 난방 점검 마무리</label></li>
+      </ul>
+      <textarea data-note="plan-family" placeholder="집안일, 아이들 일정 메모"></textarea>
+    </div>
+  </section>
+
+  <!-- VIEW 4: 체험단 -->
+  <section id="view-reviews" class="view">
+    <div class="room-header">
+      <h2 class="room-title">📣 체험단 · 리뷰</h2>
+      <button class="back-btn" data-go="map">← 전체 지도</button>
+    </div>
+
+    <div class="card">
+      <h3>오늘(11/30 23:59) 마감 · 아싸뷰 무료 배송형</h3>
+      <ul class="tasks">
+        <li><input type="checkbox" id="r1"><label for="r1">널담 저당 깜빠뉴 · 달리프 톤 블리치</label></li>
+        <li><input type="checkbox" id="r2"><label for="r2">레디바이옴 리부트샷 · 라덴티 치약</label></li>
+        <li><input type="checkbox" id="r3"><label for="r3">쿠팡 미작성 후기 마무리하기</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>체험단 신청용 메모</h3>
+      <textarea data-note="review-memo" placeholder="자주 쓰는 블로그 주소, 인스타 아이디, 12월에 노릴 캠페인 등을 적어 두세요"></textarea>
+    </div>
+  </section>
+
+  <!-- VIEW 5: 협업 라운지 -->
+  <section id="view-lounge" class="view">
+    <div class="room-header">
+      <h2 class="room-title">☕ 협업 라운지</h2>
+      <button class="back-btn" data-go="map">← 전체 지도</button>
+    </div>
+
+    <div class="card">
+      <h3>클로드 · 챗GPT · 피클 공유 보드</h3>
+      <p class="hero-desc" style="margin-bottom:10px;">각 AI와 나눈 결론을 여기 붙여 두면 한눈에 이어서 볼 수 있어요.</p>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--brown);margin-bottom:4px;">🟠 클로드에서 정한 것</div>
+        <textarea data-note="collab-claude" placeholder="클로드 답변이나 기획 초안 붙여넣기"></textarea>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--brown);margin-bottom:4px;">🟢 챗GPT에서 정한 것</div>
+        <textarea data-note="collab-gpt" placeholder="챗GPT 답변이나 아이디어 붙여넣기"></textarea>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--grass);margin-bottom:4px;">🌱 피클(나)에게 맡길 것</div>
+        <textarea data-note="collab-pickle" placeholder="피클이 실행하거나 전화·예약할 내용 적어 두기"></textarea>
+      </div>
+      <button class="copy-btn" id="copyAllBtn" type="button">📋 세 곳 메모 한 번에 복사하기</button>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    체크 표시와 메모, 직접 추가한 할 일은 이 브라우저(안드로이드폰)에만 저장돼요. 비서실 웹페이지에는 개인정보가 담기지 않아요.
+  </p>
+</div>
+
+<script>
+  // Tab / Pin Navigation
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    var target = document.getElementById('view-' + name);
+    if(target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.go === name);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', () => showView(el.dataset.go));
+  });
+
+  // Motion Toggle
+  var motionBtn = document.getElementById('motionToggle');
+  var mapWrap = document.getElementById('mapWrap');
+  var motionOn = true;
+  motionBtn.addEventListener('click', function(){
+    motionOn = !motionOn;
+    mapWrap.classList.toggle('motion-on', motionOn);
+    motionBtn.classList.toggle('off', !motionOn);
+    motionBtn.textContent = motionOn ? '✨ 움직임 ON' : '✨ 움직임 OFF';
+  });
+
+  // Checkbox persistence
+  function bindCheckboxes(){
+    document.querySelectorAll('ul.tasks input[type=checkbox]').forEach(box => {
+      if(box.dataset.bound) return;
+      box.dataset.bound = '1';
+      var key = 'jisook-chk-' + box.id;
+      box.checked = localStorage.getItem(key) === '1';
+      var lbl = box.closest('li').querySelector('label');
+      if(lbl) lbl.classList.toggle('done', box.checked);
+      box.addEventListener('change', function(){
+        localStorage.setItem(key, box.checked ? '1' : '0');
+        if(lbl) lbl.classList.toggle('done', box.checked);
+        updateBadgeCount();
+      });
+    });
+  }
+
+  // Custom Todos
+  var CUSTOM_KEY = 'jisook-custom-todos';
+  function loadCustomTodos(){
+    var list = document.getElementById('todo-list');
+    var saved = [];
+    try{ saved = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); }catch(e){}
+    saved.forEach(item => {
+      var li = document.createElement('li');
+      li.className = 'custom-item';
+      li.innerHTML = '<input type="checkbox" id="' + item.id + '"><label for="' + item.id + '"></label><button class="del-btn" type="button" aria-label="삭제">✕</button>';
+      li.querySelector('label').textContent = item.text;
+      li.querySelector('.del-btn').addEventListener('click', function(){
+        var next = saved.filter(x => x.id !== item.id);
+        localStorage.setItem(CUSTOM_KEY, JSON.stringify(next));
+        localStorage.removeItem('jisook-chk-' + item.id);
+        li.remove();
+        updateBadgeCount();
+      });
+      list.appendChild(li);
+    });
+    bindCheckboxes();
+    updateBadgeCount();
+  }
+
+  document.getElementById('addTodoBtn').addEventListener('click', function(){
+    var input = document.getElementById('newTodoInput');
+    var text = input.value.trim();
+    if(!text) return;
+    var saved = [];
+    try{ saved = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); }catch(e){}
+    var item = { id: 'c-' + Date.now(), text: text };
+    saved.push(item);
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(saved));
+    input.value = '';
+    document.querySelectorAll('#todo-list .custom-item').forEach(el => el.remove());
+    loadCustomTodos();
+  });
+
+  function updateBadgeCount(){
+    var openCount = document.querySelectorAll('#todo-list input[type=checkbox]:not(:checked)').length;
+    var badge = document.getElementById('badge-sec');
+    if(badge) badge.textContent = openCount;
+  }
+
+  // Textarea persistence
+  document.querySelectorAll('textarea[data-note]').forEach(ta => {
+    var key = 'jisook-note-' + ta.dataset.note;
+    ta.value = localStorage.getItem(key) || '';
+    ta.addEventListener('input', () => localStorage.setItem(key, ta.value));
+  });
+
+  // Copy all lounge notes
+  document.getElementById('copyAllBtn').addEventListener('click', function(){
+    var c = document.querySelector('[data-note="collab-claude"]').value.trim() || '(없음)';
+    var g = document.querySelector('[data-note="collab-gpt"]').value.trim() || '(없음)';
+    var p = document.querySelector('[data-note="collab-pickle"]').value.trim() || '(없음)';
+    var txt = "[클로드]\n" + c + "\n\n[챗GPT]\n" + g + "\n\n[피클]\n" + p;
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(txt).then(() => {
+        this.textContent = '✅ 복사됐어요! 채팅에 바로 붙여넣으세요';
+        setTimeout(() => this.textContent = '📋 세 곳 메모 한 번에 복사하기', 2200);
+      });
+    }
+  });
+
+  loadCustomTodos();
+</script>
+</body>
+</html>
