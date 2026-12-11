@@ -158,54 +158,6 @@
     border-radius:12px;cursor:pointer;margin-top:4px;
   }
 
-  /* 💐 꽃시장 체크리스트 */
-  .flower-card{border:1.5px solid #cfdcc2;background:linear-gradient(180deg,#fbfdf7 0%,#ffffff 55%);}
-  .flower-card h3{color:#3f6b2c;}
-  .flower-sub{font-size:12px;color:var(--muted);margin:-4px 0 10px;}
-  .flower-bar{height:8px;border-radius:999px;background:#e8efe1;overflow:hidden;margin:0 0 9px;}
-  .flower-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8cb46a,#5b8c3e);transition:width .25s ease;}
-  .flower-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;color:#3f6b2c;margin-bottom:8px;}
-  .flower-meta .price{color:var(--brown-dark);}
-  ul.flower-list{list-style:none;margin:0;padding:0;}
-  ul.flower-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line);}
-  ul.flower-list li:first-child{border-top:none;}
-  ul.flower-list input[type=checkbox]{width:17px;height:17px;accent-color:var(--grass);flex:none;margin:0;}
-  .fl-main{flex:1;min-width:0;cursor:pointer;}
-  .fl-main b{display:block;font-size:13.5px;font-weight:700;line-height:1.3;}
-  .fl-main span{display:block;font-size:11px;color:var(--muted);line-height:1.35;}
-  .fl-qty{width:52px;text-align:right;font-size:12.5px;font-weight:800;flex:none;line-height:1.3;}
-  .fl-qty small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;}
-  .fl-price{width:76px;text-align:right;font-size:12.5px;font-weight:800;color:var(--brown-dark);flex:none;}
-  ul.flower-list li.done .fl-main b{color:var(--muted);text-decoration:line-through;}
-  ul.flower-list li.done .fl-price{color:var(--muted);}
-  .fl-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid #cfdcc2;font-size:13px;font-weight:800;color:#3f6b2c;}
-  .fl-total b{font-size:16.5px;color:var(--brown-dark);}
-  .fl-note{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.55;}
-  .flower-section{margin-top:14px;padding-top:12px;border-top:2px dashed #cfdcc2;}
-  .flower-section h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#3f6b2c;}
-  .space-block{border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:7px;background:#fdfbf7;}
-  .space-block b{display:block;font-size:12.5px;color:var(--brown);margin-bottom:3px;}
-  .space-block p{margin:0;font-size:12.5px;line-height:1.55;}
-  ul.tip-list{list-style:none;margin:0;padding:0;font-size:12.5px;}
-  ul.tip-list li{display:flex;gap:8px;padding:5px 0;border-top:1px dashed var(--line);line-height:1.5;}
-  ul.tip-list li:first-child{border-top:none;}
-  ul.tip-list b{flex:none;width:74px;color:var(--brown);font-weight:800;}
-  .print-btn{width:100%;border:1px solid #cfdcc2;background:#eef4e7;color:#3f6b2c;
-    font-weight:800;font-size:13px;padding:10px;border-radius:12px;cursor:pointer;margin-top:11px;}
-
-  @media print{
-    body{background:#fff;padding:0;color:#000;}
-    .nav-pills,.room-header,.footer-note,.print-btn,.hero-card,.status-strip,.map-wrap{display:none!important;}
-    .view{display:none!important;}
-    #view-secretary{display:block!important;}
-    #view-secretary .card{display:none!important;}
-    #view-secretary #flowerCard{display:block!important;border:none;box-shadow:none;padding:0;background:#fff;}
-    #view-secretary #flowerCard h3{font-size:15px;color:#000;}
-    .flower-section,.space-block,ul.flower-list li{break-inside:avoid;}
-    ul.flower-list li{border-top:1px solid #ddd;}
-    .flower-bar{display:none;}
-  }
-
   .footer-note{
     margin-top:18px;text-align:center;font-size:12px;color:var(--muted);
     line-height:1.55;padding:0 8px;
@@ -234,7 +186,6 @@
       <span class="status-chip">🗺️ 전체 지도</span>
       <button class="status-chip motion" id="motionToggle" type="button">✨ 움직임 ON</button>
       <span class="status-chip"><span class="live-dot"></span> 3개 방 가동</span>
-      <button class="status-chip" data-go="secretary" id="flowerChip" type="button">💐 꽃 준비 0/12</button>
     </div>
 
     <div class="map-wrap motion-on" id="mapWrap">
@@ -377,59 +328,6 @@
     <div class="room-header">
       <h2 class="room-title">🎯 비서실</h2>
       <button class="back-btn" data-go="map">← 전체 지도</button>
-    </div>
-
-    <div class="card flower-card" id="flowerCard">
-      <h3>💐 12/4 혼인예배 꽃시장 <small>50만 원 예산</small></h3>
-      <p class="flower-sub">화이트 × 딥 올리브 · 12종 60단 · 부자재 0원 · 양재 화훼공판장</p>
-
-      <div class="flower-meta">
-        <span>준비 확인 <b id="flowerCount">0/12</b></span>
-        <span class="price">합계 500,000원</span>
-      </div>
-      <div class="flower-bar"><span id="flowerBar"></span></div>
-
-      <ul class="flower-list" id="flowerList"></ul>
-
-      <div class="fl-total"><span>총 60단 · 12종 (부자재 0원)</span><b>500,000원</b></div>
-      <p class="fl-note">※ 부자재(리본·오아시스·타이·와이어)는 집에 있는 것을 쓰고, 50만 원 전액을 생화·그린에 배분했어요. 예상가는 11/30·12/2 양재 화훼공판장 경락가에 도매 마진을 반영한 값이라 당일 1~2만 원 차이가 날 수 있어요.</p>
-
-      <div class="flower-section">
-        <h4>🏛️ 공간별 배분</h4>
-        <div class="space-block">
-          <b>예배당 단상 좌우 (2개·대형)</b>
-          <p>장미 3단 · 리시안셔스 1.5단 · 카라 1.5단 · 알스트로메리아 2단 · 카네이션 2단 · 유칼립투스 3단 · 올리브 2.5단 · 루스커스 3단 · 스마일락스 2단 · 엽란 4단</p>
-        </div>
-        <div class="space-block">
-          <b>버진로드 (의자 20개)</b>
-          <p>미니 거베라 3단 · 카네이션 2단 · 알스트로메리아 1단 · 스프레이 국화 3단 · 루스커스 2단 · 유칼립투스 2단</p>
-        </div>
-        <div class="space-block">
-          <b>포토존 (백월 앞 소형 2~3개)</b>
-          <p>미니 거베라 1단 · 스프레이 국화 2단 · 올리브 1.5단 · 루스커스 1단 · 스마일락스 1.5단 · 엽란 2단</p>
-        </div>
-        <div class="space-block">
-          <b>신부대기실 (테이블·사이드 장식)</b>
-          <p>장미 1.5단 · 리시안셔스 0.5단 · 카라 0.5단 · 미니 거베라 1단 · 카네이션 1단 · 알스트로메리아 1단 · 유칼립투스 1.5단 · 올리브 1단 · 루스커스 0.5단 · 스마일락스 0.5단</p>
-        </div>
-        <div class="space-block">
-          <b>신부 부케 (1개)</b>
-          <p>장미 1.5단(10~12송이) · 리시안셔스 0.5단 · 카라 0.5단 · 유칼립투스(파블로 위주) 0.5단 · 루스커스 0.5단 — 줄기 곧고 싱싱한 꽃만 따로 선별</p>
-        </div>
-        <p class="fl-note">※ 리시안셔스 0.5단·카라 0.5단은 부케 예비분이에요 — 손상 대비, 목사님 코사지로도 씁니다.</p>
-      </div>
-
-      <div class="flower-section">
-        <h4>🚚 양재 화훼공판장 메모</h4>
-        <ul class="tip-list">
-          <li><b>남문</b><span>01:00 ~ 20:00</span></li>
-          <li><b>생화매장</b><span>23:30 ~ 12:00</span></li>
-          <li><b>자재상가</b><span>23:30 ~ 15:00</span></li>
-          <li><b>주차</b><span>10만 원 이상 구매하면 2시간 무료</span></li>
-        </ul>
-      </div>
-
-      <button class="print-btn" type="button" onclick="window.print()">🖨️ 이 체크리스트 인쇄 · PDF로 저장</button>
     </div>
 
     <div class="card">
@@ -619,94 +517,8 @@
     }
   });
 
-  // 💐 12/4 혼인예배 꽃시장 체크리스트 (50만 원)
-  var FLOWER_ITEMS = [
-    { k:'rose',      name:'화이트 장미',             note:'10송이/단 · 단상·부케·신부대기실 메인',        qty:'6단', unit:'15,000',   price:90000 },
-    { k:'lisia',     name:'화이트 리시안셔스',       note:'10대/단 (1단 예비분) · 단상·부케·대기실',      qty:'3단', unit:'20,000',   price:60000 },
-    { k:'calla',     name:'화이트 카라',             note:'10대/단 (1단 예비분) · 단상 포인트·부케',      qty:'3단', unit:'10,000',   price:30000 },
-    { k:'gerbera',   name:'화이트/크림 미니 거베라', note:'10송이/단 · 빨대 캡·얕은 물 · 버진로드·포토존·대기실', qty:'5단', unit:'6,500', price:32500 },
-    { k:'carnation', name:'화이트 카네이션',         note:'10~20대/단 · 버진로드·단상·신부대기실',        qty:'5단', unit:'7,000',    price:35000 },
-    { k:'alstro',    name:'화이트 알스트로메리아',   note:'10대/단 · 버진로드·단상·신부대기실',           qty:'4단', unit:'10,000',   price:40000 },
-    { k:'mum',       name:'화이트 스프레이 국화(소국)', note:'10대/단 · 버진로드·포토존 볼륨',            qty:'5단', unit:'4,500',    price:22500 },
-    { k:'euca',      name:'유칼립투스',              note:'구니 4단 6,000 · 파블로 3단 5,000 · 그린 베이스', qty:'7단', unit:'약 5,571', price:39000 },
-    { k:'ruscus',    name:'이탈리안 루스커스',       note:'1단 · 품절 시 일반 루스커스 대체 · 라인',      qty:'7단', unit:'7,000',    price:49000 },
-    { k:'olive',     name:'올리브 가지',             note:'1단 · 단상·포토존·대기실 딥 올리브 무드',      qty:'5단', unit:'9,000',    price:45000 },
-    { k:'smilex',    name:'스마일락스',              note:'1단 · 품절 시 노무라 대체 · 흐르는 선',        qty:'4단', unit:'9,000',    price:36000 },
-    { k:'aspid',     name:'엽란',                    note:'1단 · 단상·포토존 구조적 선',                  qty:'6단', unit:'3,500',    price:21000 }
-  ];
-  var FLOWER_KEY = 'jisook-flower-checks-v2';
-  var flowerChecks = {};
-  try { flowerChecks = JSON.parse(localStorage.getItem(FLOWER_KEY) || '{}') || {}; } catch(e){ flowerChecks = {}; }
-
-  function wonNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-
-  function updateFlowerMeta(){
-    var done = 0;
-    FLOWER_ITEMS.forEach(function(i){ if(flowerChecks[i.k]) done++; });
-    var total = FLOWER_ITEMS.length;
-    var c = document.getElementById('flowerCount');
-    if(c) c.textContent = done + '/' + total;
-    var bar = document.getElementById('flowerBar');
-    if(bar) bar.style.width = Math.round(done / total * 100) + '%';
-    var chip = document.getElementById('flowerChip');
-    if(chip) chip.textContent = '💐 꽃 준비 ' + done + '/' + total;
-  }
-
-  function renderFlower(){
-    var ul = document.getElementById('flowerList');
-    if(!ul) return;
-    ul.innerHTML = '';
-    FLOWER_ITEMS.forEach(function(item){
-      var li = document.createElement('li');
-      var box = document.createElement('input');
-      box.type = 'checkbox';
-      box.id = 'fl-' + item.k;
-      box.checked = !!flowerChecks[item.k];
-      box.setAttribute('aria-label', item.name + ' 담기');
-      if(flowerChecks[item.k]) li.classList.add('done');
-
-      var main = document.createElement('label');
-      main.className = 'fl-main';
-      main.setAttribute('for', box.id);
-      var nm = document.createElement('b');
-      nm.textContent = item.name;
-      var nt = document.createElement('span');
-      nt.textContent = item.note;
-      main.appendChild(nm);
-      main.appendChild(nt);
-
-      var qty = document.createElement('div');
-      qty.className = 'fl-qty';
-      var q1 = document.createElement('span');
-      q1.textContent = item.qty;
-      var q2 = document.createElement('small');
-      q2.textContent = item.unit + '원';
-      qty.appendChild(q1);
-      qty.appendChild(q2);
-
-      var price = document.createElement('div');
-      price.className = 'fl-price';
-      price.textContent = wonNum(item.price) + '원';
-
-      box.addEventListener('change', function(){
-        flowerChecks[item.k] = box.checked;
-        li.classList.toggle('done', box.checked);
-        try { localStorage.setItem(FLOWER_KEY, JSON.stringify(flowerChecks)); } catch(e){}
-        updateFlowerMeta();
-      });
-
-      li.appendChild(box);
-      li.appendChild(main);
-      li.appendChild(qty);
-      li.appendChild(price);
-      ul.appendChild(li);
-    });
-    updateFlowerMeta();
-  }
-
   loadList('secretary');
   loadList('planning');
-  renderFlower();
 </script>
 </body>
 </html>
