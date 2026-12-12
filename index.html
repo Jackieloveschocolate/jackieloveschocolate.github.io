@@ -189,6 +189,23 @@
   }
   .bible-check input{width:15px;height:15px;accent-color:var(--ok);margin:0;}
   .bible-check.on{background:#eef4e8;border-color:#c6d8b7;}
+  .bible-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;}
+  .bible-acts .bible-check{margin-top:0;}
+  .bible-read{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;
+    font-size:12.5px;font-weight:800;color:#fffdf8;
+    background:linear-gradient(180deg,#b8913f,#9c7729);border:1px solid #8b6a22;border-radius:10px;
+    padding:7px 13px;box-shadow:0 2px 0 #7d6222, 0 8px 16px -12px rgba(120,90,20,.9);
+  }
+  .bible-read:active{transform:translateY(1px);box-shadow:none;}
+  .bible-read svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .plan-read{
+    flex:none;border:1px solid var(--line);background:#fffdf8;color:#8a6f2e;
+    font-family:inherit;font-size:10.5px;font-weight:800;padding:2px 7px 3px;border-radius:999px;
+    cursor:pointer;white-space:nowrap;line-height:1.3;
+  }
+  .plan-read:hover{border-color:var(--gold-soft);background:var(--gold-wash);}
+  ul.plan li.done .plan-read{color:#a49a87;}
   .bible-tomorrow{
     display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
     margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;
@@ -436,10 +453,16 @@
       <div class="bible-day" id="bibleDay">오늘 · 12월 12일 토요일</div>
       <div class="bible-passage" id="biblePassage">마태복음 28장 · 마가복음 1-3장</div>
       <div class="bible-meta" id="bibleMeta">4장 · 통독 7일차</div>
-      <label class="bible-check" id="bibleCheckWrap">
-        <input type="checkbox" id="bibleToday">
-        <span>오늘 말씀 읽었어요</span>
-      </label>
+      <div class="bible-acts" id="bibleActs">
+        <button type="button" class="bible-read" id="bibleReadBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4C10.6 5.2 8.7 4.7 6 4.7v12.6c2.7 0 4.6.5 6 1.7 1.4-1.2 3.3-1.7 6-1.7V4.7c-2.7 0-4.6.5-6 1.7zM12 6.4v12.6"/></svg>
+          본문 펼쳐 읽기
+        </button>
+        <label class="bible-check" id="bibleCheckWrap">
+          <input type="checkbox" id="bibleToday">
+          <span>오늘 말씀 읽었어요</span>
+        </label>
+      </div>
     </div>
 
     <div class="bible-tomorrow">
@@ -534,6 +557,7 @@
   체크와 목록은 이 브라우저에만 저장돼요
 </footer>
 
+<script src="nt-krv.js"></script>
 <script>
 /* =========================================================
    1) 날짜 유틸 (한국 시간 기준)
@@ -797,6 +821,8 @@ var tomorrowIdx = planIndex(tomorrowStr);
       metaEl.textContent = shortDate(BIBLE_PLAN[upcoming][0]) + '(' + weekdayOf(BIBLE_PLAN[upcoming][0]) + ') 첫 말씀부터 시작해요';
     }
     wrap.style.display = 'none';
+    var rb0 = document.getElementById('bibleReadBtn');
+    if(rb0) rb0.style.display = 'none';
   } else {
     dayEl.textContent = '오늘 · ' + kDate(TODAY,{month:'long',day:'numeric',weekday:'long'});
     passEl.textContent = BIBLE_PLAN[todayIdx][1];
@@ -853,12 +879,57 @@ function renderPlanRows(){
     var p = document.createElement('span'); p.className = 'p'; p.textContent = row[1];
     var c = document.createElement('span'); c.className = 'c'; c.textContent = row[2] + '장';
 
-    li.appendChild(box); li.appendChild(d); li.appendChild(p); li.appendChild(c);
+    /* 그 날 본문 펼쳐 읽기 */
+    var rd = document.createElement('button');
+    rd.type = 'button';
+    rd.className = 'plan-read';
+    rd.textContent = '본문';
+    rd.setAttribute('aria-label', shortDate(row[0]) + ' ' + row[1] + ' 본문 읽기');
+    rd.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      openBibleReader(row[0]);
+    });
+
+    li.appendChild(box); li.appendChild(d); li.appendChild(p); li.appendChild(rd); li.appendChild(c);
     ul.appendChild(li);
   });
 }
 renderPlanRows();
 renderBibleProgress();
+
+/* =========================================================
+   4-2) 화면 안 본문 펼쳐 읽기 (개역한글 260장 · nt-krv.js)
+   ========================================================= */
+function openBibleReader(dateStr){
+  if(!window.BibleReader){ return; }
+  var idx = planIndex(dateStr);
+  if(idx === -1) return;
+  BibleReader.open({
+    date: dateStr,
+    passage: BIBLE_PLAN[idx][1],
+    kicker: '비서실 · 신약 통독 ' + (idx + 1) + '일차 · 개역한글',
+    theme: 'navy',
+    dark: false,
+    doneLabel: (dateStr === TODAY ? '오늘 말씀 완료 체크' : shortDate(dateStr) + ' 말씀 완료 체크'),
+    isDone: isRead,
+    onToggle: function(d, next){
+      setRead(d, next);
+      if(d === TODAY){
+        var c = document.getElementById('bibleToday');
+        if(c){ c.checked = next; }
+        var w = document.getElementById('bibleCheckWrap');
+        if(w){ w.classList.toggle('on', next); }
+      }
+      renderPlanRows();
+      renderBibleProgress();
+    }
+  });
+}
+
+var bibleReadBtn = document.getElementById('bibleReadBtn');
+if(bibleReadBtn){
+  bibleReadBtn.addEventListener('click', function(){ openBibleReader(TODAY); });
+}
 
 /* 넓은 화면에서는 57일 전체 목록을 펼쳐 둠 */
 if(window.matchMedia && window.matchMedia('(min-width:800px)').matches){

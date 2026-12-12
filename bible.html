@@ -228,6 +228,27 @@
   .t-btn.on .stroke{stroke:var(--ink-soft)}
   .t-btn.dim{background:linear-gradient(180deg,#b7a184,#9c866a)}
   .today.done-today{border-color:var(--gold-lt)}
+  /* 본문 펼쳐 읽기 / 완료 체크 두 버튼 */
+  .t-acts{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+  .t-acts .t-btn{margin-top:0}
+  .t-btn.alt{
+    background:var(--field);color:var(--gold-deep);
+    border:1px solid var(--line-2);box-shadow:none;
+  }
+  .t-btn.alt .stroke{stroke:var(--gold-deep)}
+  .t-btn.alt.on{background:rgba(217,173,85,.16);border-color:var(--gold-lt);color:var(--ink-soft)}
+  .t-btn.alt.on .stroke{stroke:var(--gold-deep)}
+  .t-btn.book .stroke{stroke-width:2.2}
+  /* 날짜 행의 '본문 보기' */
+  .rmid{min-width:0}
+  .r-read{
+    display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+    border:1px solid var(--line-2);background:var(--field);color:var(--gold-deep);
+    font-family:Pretendard,sans-serif;font-size:11px;font-weight:700;letter-spacing:-.01em;
+    padding:3px 9px 4px;border-radius:999px;cursor:pointer;
+  }
+  .r-read svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .row.done .r-read{color:var(--ink-soft);border-color:var(--line)}
 
   /* ── controls ───────────────────────────────── */
   .controls{margin:16px 16px 0;display:flex;flex-direction:column;gap:10px}
@@ -448,10 +469,12 @@
     <p class="verse">말씀을 읽는 시간이 하나님과 더 가까워지는 시간이 되기를 소망합니다</p>
     <p class="cap">2026.12.06 – 2027.01.31 · 총 57일 · 신약 260장</p>
     <p class="cap" style="margin-top:6px;letter-spacing:0">체크는 이 폰에만 저장돼요 · 홈 화면에 추가해 두고 하루 한 번 열어 보세요</p>
+    <p class="cap" style="margin-top:6px;letter-spacing:0">본문: 개역한글판(신약 260장)</p>
   </footer>
 
 </div>
 
+<script src="nt-krv.js"></script>
 <script>
 (function(){
   "use strict";
@@ -643,14 +666,22 @@
       '<div class="t-head"><span class="t-tag">' + tag + '</span><span class="t-day">' + longDate(target) + '</span>' +
       '<span class="t-qty">' + target.n + '장</span></div>' +
       '<div class="t-read">' + target.r + '</div>' +
-      '<button class="t-btn' + (tDone ? ' on' : '') + '" id="todayBtn" aria-pressed="' + (tDone ? "true" : "false") + '">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" d="M4.5 12.6 L9.6 17.6 L19.6 6.2"/></svg>' +
-        '<span>' + (tDone ? "오늘 말씀 완료 · 눌러서 취소" : "오늘 말씀 바로 체크") + '</span>' +
-      '</button>';
+      '<div class="t-acts">' +
+        '<button class="t-btn book" id="todayReadBtn">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" d="M12 6.9C10.5 5.6 8.4 5 5.2 5v12.6c3.2 0 5.3.6 6.8 1.9 1.5-1.3 3.6-1.9 6.8-1.9V5c-3.2 0-5.3.6-6.8 1.9zM12 6.9v12.6"/></svg>' +
+          '<span>본문 펼쳐 읽기 · 개역한글</span>' +
+        '</button>' +
+        '<button class="t-btn alt' + (tDone ? ' on' : '') + '" id="todayBtn" aria-pressed="' + (tDone ? "true" : "false") + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" d="M4.5 12.6 L9.6 17.6 L19.6 6.2"/></svg>' +
+          '<span>' + (tDone ? "오늘 말씀 완료 · 눌러서 취소" : "오늘 말씀 완료 체크") + '</span>' +
+        '</button>' +
+      '</div>';
     var btn = document.getElementById("todayBtn");
     btn.addEventListener("click", function(){
       toggle(target.d);
     });
+    var readBtn = document.getElementById("todayReadBtn");
+    if(readBtn) readBtn.addEventListener("click", function(){ openReader(target.d); });
   }
 
   /* ── 목록 ───────────────────────────────────── */
@@ -673,7 +704,10 @@
       html += '<li class="' + cls + '" data-d="' + p.d + '" role="button" tabindex="0" aria-pressed="' + (d ? "true":"false") + '" ' +
               'aria-label="' + shortDate(p.d) + ' ' + p.r + ' ' + p.n + '장, ' + (d ? "완료" : "미완료") + '">' +
         '<div class="date"><b>' + shortDate(p.d) + '</b><span class="wd">' + p.wd + '</span></div>' +
-        '<div class="reading">' + p.r + '</div>' +
+        '<div class="rmid"><div class="reading">' + p.r + '</div>' +
+          '<button type="button" class="r-read" data-read="' + p.d + '" aria-label="' + shortDate(p.d) + ' ' + p.r + ' 본문 읽기">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4C10.6 5.2 8.7 4.7 6 4.7v12.6c2.7 0 4.6.5 6 1.7 1.4-1.2 3.3-1.7 6-1.7V4.7c-2.7 0-4.6.5-6 1.7z"/></svg>본문 보기</button>' +
+        '</div>' +
         '<div class="qty">' + p.n + '장</div>' +
         '<div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.6 L9.6 17.6 L19.6 6.2"/></svg></div>' +
       '</li>';
@@ -694,8 +728,7 @@
   }
 
   /* ── 체크 토글 ──────────────────────────────── */
-  function toggle(d){
-    var next = !isDone(d);
+  function setDone(d, next){
     writeDone(d, next);
     var li = el.list.querySelector('[data-d="' + d + '"]');
     if(li && state.f === "all"){ paintRow(li, d); }
@@ -705,14 +738,36 @@
     renderToday();
     el.plaque.textContent = state.mo + "월";
   }
+  function toggle(d){
+    setDone(d, !isDone(d));
+  }
+
+  /* ── 본문 펼쳐 읽기 (개역한글) ───────────────── */
+  function openReader(d){
+    var p = BY_DATE[d];
+    if(!p || !window.BibleReader) return;
+    BibleReader.open({
+      date: d,
+      passage: p.r,
+      kicker: "신약 통독 · " + longDate(p) + " · 개역한글",
+      theme: "paper",
+      doneLabel: (d === todayKey ? "오늘 말씀 완료 체크" : shortDate(d) + " 말씀 완료 체크"),
+      isDone: isDone,
+      onToggle: function(dd, next){ setDone(dd, next); }
+    });
+  }
 
   /* ── 이벤트 ─────────────────────────────────── */
   el.list.addEventListener("click", function(ev){
+    var rd = ev.target.closest ? ev.target.closest(".r-read") : null;
+    if(rd){ ev.stopPropagation(); openReader(rd.dataset.read); return; }
     var li = ev.target.closest ? ev.target.closest(".row") : null;
     if(li && li.dataset.d) toggle(li.dataset.d);
   });
   el.list.addEventListener("keydown", function(ev){
     if(ev.key !== "Enter" && ev.key !== " ") return;
+    var rd = ev.target.closest ? ev.target.closest(".r-read") : null;
+    if(rd){ ev.preventDefault(); ev.stopPropagation(); openReader(rd.dataset.read); return; }
     var li = ev.target.closest ? ev.target.closest(".row") : null;
     if(li && li.dataset.d){ ev.preventDefault(); toggle(li.dataset.d); }
   });
