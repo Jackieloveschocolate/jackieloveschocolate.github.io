@@ -69,12 +69,12 @@
   /* ---------- GRID ---------- */
   .grid{
     max-width:1000px;margin:-22px auto 0;padding:0 14px;
-    display:grid;gap:14px;grid-template-columns:1fr;
+    display:grid;gap:14px;grid-template-columns:1fr;align-items:start;
     position:relative;z-index:2;
   }
   @media(min-width:800px){
     .grid{grid-template-columns:1fr 1fr;gap:18px;padding:0 22px;}
-    .card-news{grid-column:1/-1;}
+    .card-bible,.card-news{grid-column:1/-1;}
   }
 
   .card{
@@ -188,6 +188,13 @@
   ul.plan li.today .p{font-weight:800;color:#22303f;}
   ul.plan .c{width:30px;flex:none;text-align:right;color:#b3a894;font-size:10.5px;}
   ul.plan input{width:14px;height:14px;accent-color:var(--ok);flex:none;margin:0;}
+  .bible-grid{display:block;}
+  @media(min-width:800px){
+    .bible-grid{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start;}
+    ul.plan{max-height:330px;columns:2;column-gap:26px;}
+    ul.plan li{break-inside:avoid;}
+    .bible-all{margin-top:0;}
+  }
 
   /* ---------- 날씨 ---------- */
   .weather-now{display:flex;align-items:center;gap:13px;}
@@ -206,11 +213,15 @@
   .w-tag.mid{background:#f7f1df;border-color:#e7d9ae;color:#7d6222;}
   .wear{margin:14px 0 0;padding:0;list-style:none;}
   .wear li{
-    display:flex;gap:8px;font-size:12.5px;padding:5px 0;color:#4a4336;line-height:1.5;
+    position:relative;padding:5px 0 5px 14px;
+    font-size:12.5px;color:#4a4336;line-height:1.55;
   }
-  .wear li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;margin-top:7px;}
+  .wear li::before{
+    content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--gold);
+  }
   .src{margin-top:13px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;color:#a49a87;line-height:1.7;}
   .src a{color:#8a7a54;text-decoration:underline;text-underline-offset:2px;}
+  .apple{width:10px;height:10px;fill:currentColor;margin-right:3px;vertical-align:-1px;}
 
   /* ---------- 뉴스 ---------- */
   ul.news{list-style:none;margin:0;padding:0;}
@@ -351,7 +362,7 @@
         <li>내일(12/13 일) 밤부터 비 소식이 있어요 — 2&sim;8°C, 강수 48%. 우산을 미리 챙겨 두세요.</li>
       </ul>
       <p class="src">
-        <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> ·
+        <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener" aria-label="Apple Weather"><svg class="apple" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 8.4c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-1-.1-1.9.6-2.4.6-.5 0-1.3-.6-2.1-.6-1.1 0-2.1.6-2.6 1.6-1.1 2-.3 4.9.8 6.5.5.8 1.1 1.6 1.9 1.6.8 0 1.1-.5 2-.5s1.2.5 2 .5 1.3-.7 1.8-1.5c.6-.8.8-1.5.8-1.6-.1 0-1.6-.6-1.6-2.4z"/><path d="M9.9 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.8.6.1 1.3-.3 1.7-.8z"/></svg>Weather</a> ·
         <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a><br>
         대기질은 평택항 측정소 2026-12-12 20:00 관측값이에요.
       </p>
@@ -371,6 +382,8 @@
       </div>
     </div>
 
+    <div class="bible-grid">
+    <div class="bible-left">
     <div class="bible-today">
       <div class="bible-day" id="bibleDay">오늘 · 12월 12일 토요일</div>
       <div class="bible-passage" id="biblePassage">마태복음 28장 · 마가복음 1-3장</div>
@@ -390,11 +403,15 @@
       <span class="bar"><i id="bibleBar"></i></span>
       <span class="progress-count" id="bibleCount">0 / 57일</span>
     </div>
+    </div>
 
-    <details class="bible-all">
+    <div class="bible-right">
+    <details class="bible-all" id="bibleAll">
       <summary>전체 57일 보기 · 지난 날도 체크할 수 있어요</summary>
       <ul class="plan" id="planList"></ul>
     </details>
+    </div>
+    </div>
   </section>
 
   <!-- ============ ④ 매일경제 헤드라인 (NEWS-BLOCK) ============ -->
@@ -784,6 +801,12 @@ function renderPlanRows(){
 }
 renderPlanRows();
 renderBibleProgress();
+
+/* 넓은 화면에서는 57일 전체 목록을 펼쳐 둠 */
+if(window.matchMedia && window.matchMedia('(min-width:800px)').matches){
+  var allBox = document.getElementById('bibleAll');
+  if(allBox) allBox.open = true;
+}
 
 /* =========================================================
    5) 기타 — 헤더 날씨 칩은 날씨 카드 내용에서 그대로 가져옴
