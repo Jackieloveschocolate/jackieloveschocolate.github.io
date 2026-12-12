@@ -9,6 +9,10 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
    화면 안 본문 리더 (BibleReader)
    신약 통독 읽기표 · 비서실 대시보드에서 함께 쓰는 공용 리더.
    본문 데이터는 바로 위 window.NT_KRV (개역한글 신약 260장).
+
+   2026-12-12 아이폰 수정: 노치·상태바 안전영역(env(safe-area-inset-top)) 확보,
+   상단 X 버튼 44px 터치영역 + touchend 처리, 아이폰 사파리에서 터치를 삼키던
+   backdrop-filter 를 넓은 화면에만 적용, 하단에 '닫기' 버튼 추가.
    사용:
      BibleReader.open({
        date:"2026-12-12",
@@ -56,15 +60,18 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
 
   /* ── 스타일 (한 번만 주입) ────────────────────────────────── */
   var CSS = [
-    '.br{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;',
-      'background:rgba(18,12,7,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}',
+    /* 아이폰에서는 .br 의 backdrop-filter 가 자식 버튼 터치를 삼키는 사례가 있어
+       흐림은 넓은 화면(시트가 화면을 다 덮지 않는 경우)에서만 켠다. */
+    '.br{position:fixed;inset:0;height:100%;height:100dvh;z-index:9000;display:flex;align-items:flex-end;',
+      'justify-content:center;background:rgba(18,12,7,.58);}',
     '.br[hidden]{display:none!important}',
     '.br *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}',
     '.br-sheet{--br-paper:#fbf5e8;--br-paper2:#f4ecdd;--br-ink:#33261a;--br-soft:#7d6a53;--br-faint:#a6957c;',
       '--br-line:#e3d6be;--br-accent:#b8862b;--br-accent-ink:#fff9ee;--br-band:#2b1f16;--br-band-ink:#f7eeda;',
-      'position:relative;display:flex;flex-direction:column;width:100%;max-width:720px;height:100%;',
+      'position:relative;display:flex;flex-direction:column;width:100%;max-width:720px;',
+      'height:100%;height:100dvh;max-height:100dvh;',
       'background:var(--br-paper);color:var(--br-ink);border-radius:18px 18px 0 0;',
-      'box-shadow:0 -14px 44px rgba(0,0,0,.3);overflow:hidden;animation:br-up .3s cubic-bezier(.2,.8,.2,1);}',
+      'box-shadow:0 -14px 44px rgba(0,0,0,.3);overflow:hidden;animation:br-fade .18s ease-out;}',
     '.br-sheet[data-theme="navy"]{--br-paper:#fffdf8;--br-paper2:#f7f1e2;--br-ink:#2a2620;--br-soft:#6f6759;',
       '--br-faint:#a49a87;--br-line:#e6dbc6;--br-accent:#a87f33;--br-accent-ink:#fffdf8;--br-band:#17253c;--br-band-ink:#f6efdf;}',
     '@media (prefers-color-scheme:dark){',
@@ -72,17 +79,24 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
         '--br-faint:#8a7962;--br-line:#342820;--br-accent:#d4a854;--br-accent-ink:#231a10;--br-band:#0e0b09;--br-band-ink:#f0e4cd;}',
     '}',
     '@keyframes br-up{from{transform:translateY(18px);opacity:.4}to{transform:translateY(0);opacity:1}}',
+    '@keyframes br-fade{from{opacity:0}to{opacity:1}}',
     '@media (prefers-reduced-motion:reduce){.br-sheet{animation:none}}',
-    '@media (min-width:760px){.br{align-items:center;padding:26px}',
-      '.br-sheet{height:auto;max-height:calc(100vh - 52px);border-radius:20px}}',
+    '@media (min-width:760px){',
+      '.br{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);align-items:center;padding:26px}',
+      '.br-sheet{height:auto;max-height:calc(100vh - 52px);border-radius:20px;',
+        'animation:br-up .3s cubic-bezier(.2,.8,.2,1)}}',
     /* 머리 */
-    '.br-top{flex:none;background:var(--br-band);color:var(--br-band-ink);padding:14px 16px 12px;display:flex;gap:12px;align-items:flex-start;}',
+    '.br-top{flex:none;position:relative;z-index:3;background:var(--br-band);color:var(--br-band-ink);',
+      'padding:calc(14px + env(safe-area-inset-top, 0px)) 16px 12px;display:flex;gap:12px;align-items:flex-start;}',
     '.br-kick{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--br-accent);text-transform:uppercase;}',
     '.br-pass{margin:4px 0 0;font-family:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;font-size:15.5px;',
       'font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--br-band-ink);overflow-wrap:anywhere;}',
-    '.br-x{margin-left:auto;flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.22);',
-      'background:rgba(255,255,255,.08);color:var(--br-band-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}',
-    '.br-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}',
+    '.br-x{margin-left:auto;flex:none;position:relative;z-index:3;width:44px;height:44px;border-radius:12px;',
+      'border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:var(--br-band-ink);',
+      'cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;',
+      'touch-action:manipulation;-webkit-appearance:none;appearance:none;font:inherit;}',
+    '.br-x:active{background:rgba(255,255,255,.3)}',
+    '.br-x svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;pointer-events:none}',
     /* 장 탭 */
     '.br-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--br-paper2);',
       'border-bottom:1px solid var(--br-line);scrollbar-width:none;}',
@@ -93,7 +107,7 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
     '.br-tab.is-on{background:var(--br-accent);border-color:var(--br-accent);color:var(--br-accent-ink);}',
     '.br-tab.is-done::after{content:"✓";margin-left:4px;font-size:10px;opacity:.85}',
     /* 본문 */
-    '.br-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 26px;font-size:17px;line-height:1.78;',
+    '.br-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 18px 26px;font-size:17px;line-height:1.78;',
       'font-family:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;color:var(--br-ink);word-break:keep-all;overflow-wrap:anywhere;}',
     '.br-body.fs-s{font-size:15px;line-height:1.75}',
     '.br-body.fs-l{font-size:19.5px;line-height:1.82}',
@@ -119,11 +133,20 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
     '.br-fb.is-on{background:var(--br-ink);color:var(--br-paper);}',
     '.br-count{margin-left:auto;font-family:Pretendard,sans-serif;font-size:11px;font-weight:700;color:var(--br-faint);',
       'font-variant-numeric:tabular-nums}',
-    '.br-done{width:100%;border:none;border-radius:12px;padding:13px 10px;cursor:pointer;',
+    '.br-actions{display:flex;align-items:stretch;gap:8px}',
+    '.br-done{flex:1;min-width:0;border:none;border-radius:12px;padding:13px 10px;cursor:pointer;',
       'font-family:Pretendard,sans-serif;font-size:14.5px;font-weight:800;letter-spacing:-.01em;',
       'background:linear-gradient(180deg,#c1912f,#a97a22);color:#fff9ee;',
       'box-shadow:0 2px 0 #7d5813, 0 8px 16px -10px rgba(120,80,20,.9);',
-      'display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .08s ease,background .2s ease}',
+      'display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .08s ease,background .2s ease;',
+      'touch-action:manipulation;-webkit-appearance:none;appearance:none}',
+    /* 다 읽은 뒤 엄지 닿는 곳에서 바로 나갈 수 있는 닫기 버튼 */
+    '.br-close{flex:none;min-width:86px;border:1px solid var(--br-line);border-radius:12px;padding:0 14px;cursor:pointer;',
+      'background:var(--br-paper);color:var(--br-soft);font-family:Pretendard,sans-serif;font-size:14px;font-weight:800;',
+      'letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:5px;',
+      'touch-action:manipulation;-webkit-appearance:none;appearance:none}',
+    '.br-close:active{background:var(--br-paper2)}',
+    '.br-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;pointer-events:none}',
     '.br-sheet[data-theme="navy"] .br-done{background:var(--br-accent);box-shadow:0 2px 0 #7d6222}',
     '.br-done:active{transform:translateY(1px)}',
     '.br-done svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}',
@@ -151,7 +174,7 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
 
   /* ── 상태 ─────────────────────────────────────────────────── */
   var root = null, sheet = null, bodyEl = null, tabsEl = null, footEl = null;
-  var cur = { refs: [], i: 0, opts: null, fs: "m", lastFocus: null };
+  var cur = { refs: [], i: 0, opts: null, fs: "m", lastFocus: null, scrollY: 0, prevOverflow: "" };
 
   function ensureRoot(){
     if(root) return;
@@ -168,7 +191,7 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
             '<p class="br-pass" id="brPass"></p>' +
           '</div>' +
           '<button type="button" class="br-x" id="brX" aria-label="닫기">' +
-            '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
           '</button>' +
         '</div>' +
         '<div class="br-tabs" id="brTabs" role="tablist" aria-label="장 선택"></div>' +
@@ -183,7 +206,13 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
             '</div>' +
             '<span class="br-count" id="brCount"></span>' +
           '</div>' +
-          '<button type="button" class="br-done" id="brDone"></button>' +
+          '<div class="br-actions">' +
+            '<button type="button" class="br-done" id="brDone"></button>' +
+            '<button type="button" class="br-close" id="brClose" aria-label="본문 닫고 앞 화면으로">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+              '<span>닫기</span>' +
+            '</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -193,9 +222,14 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
     tabsEl = root.querySelector("#brTabs");
     footEl = root.querySelector(".br-foot");
 
-    root.querySelector("#brX").addEventListener("click", close);
     root.addEventListener("mousedown", function(ev){ if(ev.target === root) close(); });
     root.addEventListener("click", function(ev){ if(ev.target === root) close(); });
+
+    /* 닫기: 아이폰(touchend)과 마우스(click) 모두 확실히 처리한다.
+       touchend 에서 preventDefault 하므로 뒤따르는 click 은 생기지 않고,
+       close() 도 이미 닫혔으면 그대로 돌아가 두 번 실행되지 않는다. */
+    bindCloseTap(root.querySelector("#brX"));
+    bindCloseTap(root.querySelector("#brClose"));
 
     Array.prototype.forEach.call(root.querySelectorAll(".br-fb"), function(b){
       b.addEventListener("click", function(){ setFs(b.dataset.fs); });
@@ -221,6 +255,29 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
       if(!root || root.hidden) return;
       if(ev.key === "Escape"){ ev.preventDefault(); close(); }
     }, true);
+  }
+
+  function bindCloseTap(el){
+    if(!el) return;
+    var usedTouch = false, sx = 0, sy = 0;
+    el.addEventListener("touchstart", function(ev){
+      var t = ev.touches && ev.touches[0];
+      if(t){ sx = t.clientX; sy = t.clientY; }
+      try{ ev.stopPropagation(); }catch(e){}
+    }, {passive: true});
+    el.addEventListener("touchend", function(ev){
+      var t = ev.changedTouches && ev.changedTouches[0];
+      /* 스크롤하다 손을 뗀 경우에는 닫지 않는다 (손가락이 10px 넘게 움직임) */
+      if(t && (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10)) return;
+      usedTouch = true;
+      try{ ev.preventDefault(); }catch(e){}
+      close();
+      setTimeout(function(){ usedTouch = false; }, 500);
+    }, {passive: false});
+    el.addEventListener("click", function(){
+      if(usedTouch) return;
+      close();
+    });
   }
 
   function setFs(v){
@@ -313,6 +370,8 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
     cur.opts = o;
     cur.fs = readFs();
     cur.lastFocus = document.activeElement;
+    cur.scrollY = window.pageYOffset || 0;
+    cur.prevOverflow = document.body.style.overflow;
 
     sheet.setAttribute("data-theme", o.theme === "navy" ? "navy" : "paper");
     sheet.setAttribute("data-dark", o.dark === false ? "0" : "1");
@@ -326,14 +385,17 @@ window.NT_KRV = {"v":"krv","label":"개역한글 (Korean Revised Version)","src"
     root.hidden = false;
     document.body.style.overflow = "hidden";
     show(0, true);
-    var x = root.querySelector("#brX");
-    if(x && x.focus) try{ x.focus({preventScroll:true}); }catch(e){ x.focus(); }
+    /* 아이폰에서 버튼에 강제로 focus 하면 화면이 튀고 첫 탭이 삼켜지는 경우가 있어
+       초점 이동은 하지 않는다. (Escape 키·바깥 탭·아래 닫기 버튼으로 닫을 수 있음) */
   }
 
   function close(){
     if(!root || root.hidden) return;
     root.hidden = true;
-    document.body.style.overflow = "";
+    document.body.style.overflow = cur.prevOverflow || "";
+    if(cur.scrollY){
+      try{ window.scrollTo(0, cur.scrollY); }catch(e){}
+    }
     if(cur.lastFocus && cur.lastFocus.focus){
       try{ cur.lastFocus.focus({preventScroll:true}); }catch(e){}
     }
