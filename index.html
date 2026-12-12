@@ -698,9 +698,19 @@ var BIBLE_PLAN = [
 var BIBLE_START = BIBLE_PLAN[0][0];
 var BIBLE_END = BIBLE_PLAN[BIBLE_PLAN.length-1][0];
 
-function bibleKey(dateStr){ return 'secretary-bible-' + dateStr; }
-function isRead(dateStr){ return load(bibleKey(dateStr), false) === true; }
-function setRead(dateStr, on){ save(bibleKey(dateStr), !!on); }
+function bibleKey(dateStr){ return 'done_' + dateStr; }
+/* 공유용 말씀표(bible.html)와 같은 저장 키를 쓴다. 예전 대시보드 키도 읽어 준다. */
+function isRead(dateStr){
+  try{
+    var v = localStorage.getItem(bibleKey(dateStr));
+    if(v === '1') return true;
+    if(v === '0') return false;
+  }catch(e){}
+  return load('secretary-bible-' + dateStr, false) === true;
+}
+function setRead(dateStr, on){
+  try{ localStorage.setItem(bibleKey(dateStr), on ? '1' : '0'); }catch(e){}
+}
 
 function planIndex(dateStr){
   for(var i=0;i<BIBLE_PLAN.length;i++){ if(BIBLE_PLAN[i][0] === dateStr) return i; }

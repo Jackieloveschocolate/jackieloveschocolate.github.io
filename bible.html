@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b1f16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="신약통독">
+<meta name="application-name" content="신약통독">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<title>신약 통독 말씀 읽기표 · 2026.12.06 – 2027.01.31</title>
+<style>
+  :root{
+    --paper:#f4ecdd;
+    --paper-2:#fbf5e8;
+    --paper-3:#efe4d0;
+    --band:#2b1f16;
+    --band-ink:#f7eeda;
+    --ink:#33261a;
+    --ink-soft:#7d6a53;
+    --ink-faint:#a6957c;
+    --gold:#b8862b;
+    --gold-lt:#d9ad55;
+    --gold-deep:#8a6016;
+    --line:#e0d2ba;
+    --line-2:#cdba9d;
+    --field:#fffaf0;
+    --shadow:0 1px 2px rgba(70,50,25,.07), 0 8px 22px -12px rgba(70,50,25,.35);
+    --tick-ink:#2f4a7a;
+    --radius:15px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#161210;
+      --paper-2:#201a15;
+      --paper-3:#1a1512;
+      --band:#0e0b09;
+      --band-ink:#f0e4cd;
+      --ink:#f2e8d6;
+      --ink-soft:#b4a48c;
+      --ink-faint:#86755f;
+      --gold:#d4a854;
+      --gold-lt:#e6c684;
+      --gold-deep:#e0bd7a;
+      --line:#332820;
+      --line-2:#43352a;
+      --field:#241d17;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 24px -14px rgba(0,0,0,.8);
+      --tick-ink:#cbd8f0;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  .sheet{
+    max-width:760px;
+    margin:0 auto;
+    padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ── masthead ───────────────────────────────── */
+  .band{
+    position:relative;
+    background:var(--band);
+    color:var(--band-ink);
+    padding:20px 20px 34px;
+    overflow:hidden;
+  }
+  .band::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 1px, transparent 1px 5px);
+    pointer-events:none;
+  }
+  .band-top{
+    display:flex;align-items:center;gap:8px;
+    font-family:"Barlow Condensed",Pretendard,sans-serif;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold-lt);opacity:.95;
+  }
+  .band-top::before{
+    content:"";width:20px;height:1.5px;background:var(--gold-lt);
+    display:inline-block;border-radius:2px;
+  }
+  .band-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:12px}
+  h1{
+    font-family:Hahmlet,serif;
+    font-weight:800;
+    font-size:clamp(23px,6.6vw,31px);
+    line-height:1.22;
+    letter-spacing:-.02em;
+    margin:0;
+    color:#fdf6e7;
+  }
+  h1 span{display:block}
+  .sub{
+    margin:10px 0 0;
+    font-family:Hahmlet,serif;
+    font-size:12.5px;
+    line-height:1.6;
+    color:rgba(247,238,218,.72);
+    max-width:22ch;
+  }
+  .plaque{
+    flex:0 0 auto;
+    margin-top:2px;
+    background:linear-gradient(160deg,#c79a3e,#a8761f);
+    color:#33240c;
+    font-family:Hahmlet,serif;
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:.01em;
+    padding:9px 15px 10px;
+    border-radius:7px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.18), 0 4px 10px -4px rgba(0,0,0,.5);
+    white-space:nowrap;
+  }
+
+  /* ── progress ───────────────────────────────── */
+  .prog{
+    position:relative;
+    margin:-22px 16px 0;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:15px 16px 14px;
+    box-shadow:var(--shadow);
+  }
+  .prog::before{
+    content:"";position:absolute;left:15px;right:15px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(184,134,43,.5),transparent);
+  }
+  .stats{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+  .stat-top{display:flex;align-items:baseline;gap:5px}
+  .stat-top b{
+    font-family:Hahmlet,serif;font-weight:800;
+    font-size:27px;line-height:1;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;
+  }
+  .stat-top span{font-size:12px;color:var(--ink-soft);letter-spacing:-.01em}
+  .stat-top em{
+    font-style:normal;margin-left:auto;font-size:11.5px;font-weight:600;
+    color:var(--gold-deep);font-variant-numeric:tabular-nums;
+  }
+  .track{
+    margin-top:9px;height:7px;border-radius:6px;
+    background:var(--paper-3);
+    box-shadow:inset 0 1px 2px rgba(90,66,36,.16);
+    overflow:hidden;
+  }
+  .track i{
+    display:block;height:100%;width:0;border-radius:6px;
+    background:linear-gradient(90deg,#c99433,#e2bd6c);
+    transition:width .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .track.alt i{background:linear-gradient(90deg,#b08a5a,#d8c196)}
+  .prog-note{
+    margin:12px 0 0;font-size:11.5px;color:var(--ink-faint);
+    letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px;
+  }
+
+  /* ── today ──────────────────────────────────── */
+  .today{
+    margin:12px 16px 0;
+    position:relative;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(217,173,85,.20), transparent 58%),
+      var(--field);
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    padding:15px 16px 14px;
+    box-shadow:var(--shadow);
+  }
+  .today::before{
+    content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;
+    border-radius:3px;background:linear-gradient(180deg,var(--gold-lt),var(--gold));
+  }
+  .t-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft)}
+  .t-tag{
+    background:var(--gold);color:#fffaf0;
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    padding:2px 7px 3px;border-radius:5px;
+  }
+  .t-day{font-weight:600;color:var(--ink)}
+  .t-qty{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold-deep);font-weight:600}
+  .t-read{
+    font-family:Hahmlet,serif;
+    font-size:17.5px;font-weight:700;line-height:1.42;
+    letter-spacing:-.015em;
+    margin:8px 0 0;color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .t-btn{
+    margin-top:13px;width:100%;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    border:none;border-radius:11px;
+    padding:13px 10px;
+    font-family:Pretendard,sans-serif;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    color:#fff9ee;
+    background:linear-gradient(180deg,#c1912f,#a97a22);
+    box-shadow:0 2px 0 #7d5813, 0 8px 16px -10px rgba(120,80,20,.9);
+    cursor:pointer;
+    transition:transform .08s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .t-btn:active{transform:translateY(2px);box-shadow:0 0 0 #7d5813, 0 3px 8px -6px rgba(120,80,20,.9)}
+  .t-btn svg{width:17px;height:17px;flex:0 0 auto}
+  .t-btn .stroke{stroke:#fff9ee;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .t-btn.on{
+    background:var(--paper-3);color:var(--ink-soft);
+    box-shadow:inset 0 1px 2px rgba(90,66,36,.2);
+  }
+  .t-btn.on .stroke{stroke:var(--ink-soft)}
+  .t-btn.dim{background:linear-gradient(180deg,#b7a184,#9c866a)}
+  .today.done-today{border-color:var(--gold-lt)}
+
+  /* ── controls ───────────────────────────────── */
+  .controls{margin:16px 16px 0;display:flex;flex-direction:column;gap:10px}
+  .tabs{display:flex;gap:6px;padding-bottom:0}
+  .tab{
+    flex:1;min-width:0;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    border:1px solid var(--line-2);border-bottom:none;
+    background:var(--paper-3);
+    color:var(--ink-soft);
+    font-family:Hahmlet,serif;font-weight:700;font-size:15px;
+    padding:9px 8px 10px;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    letter-spacing:-.01em;
+  }
+  .tab em{
+    font-family:Pretendard,sans-serif;font-style:normal;
+    font-size:11px;font-weight:600;color:var(--ink-faint);
+    font-variant-numeric:tabular-nums;
+  }
+  .tab.is-on{
+    background:var(--paper-2);
+    color:var(--ink);
+    border-color:var(--line-2);
+    box-shadow:0 -2px 0 var(--gold) inset;
+    position:relative;top:1px;
+  }
+  .tab.is-on em{color:var(--gold-deep)}
+  .chips{display:flex;gap:6px;margin-top:-1px}
+  .chip{
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;
+    padding:6px 13px;border-radius:999px;cursor:pointer;
+    letter-spacing:-.01em;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip.is-on{
+    background:var(--ink);color:var(--paper-2);border-color:var(--ink);
+  }
+  .chip.is-on[data-f="done"]{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff9ee}
+  .chip.is-on[data-f="todo"]{background:var(--gold);border-color:var(--gold);color:#fff9ee}
+
+  /* ── list ───────────────────────────────────── */
+  .list{
+    list-style:none;margin:0;
+    padding:0 16px;
+  }
+  .frame{
+    margin:10px 16px 0;
+    border:1px solid var(--line-2);
+    border-radius:0 0 12px 12px;
+    overflow:hidden;
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .frame .list{padding:0}
+  .row{
+    display:grid;
+    grid-template-columns:54px 1fr auto 32px;
+    align-items:center;
+    gap:9px;
+    padding:12px 13px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    position:relative;
+    transition:background .18s ease;
+  }
+  .row:last-child{border-bottom:none}
+  .row:nth-child(even){background:rgba(184,134,43,.045)}
+  .row.sun{background:rgba(184,134,43,.085)}
+  .row:active{background:rgba(184,134,43,.15)}
+  .row.is-today{
+    background:linear-gradient(90deg,rgba(217,173,85,.28),rgba(217,173,85,.10));
+  }
+  .row.is-today::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold-lt),var(--gold));
+  }
+  .date{
+    display:flex;align-items:baseline;gap:3px;
+    font-family:Hahmlet,serif;font-weight:700;font-size:14px;
+    letter-spacing:-.02em;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .date .wd{
+    font-family:Pretendard,sans-serif;font-weight:500;font-size:10.5px;
+    color:var(--ink-faint);
+  }
+  .row.sun .date b,.row.sun .date .wd{color:var(--gold-deep)}
+  .reading{
+    font-family:Pretendard,sans-serif;
+    font-size:14.5px;line-height:1.42;letter-spacing:-.015em;
+    color:var(--ink);overflow-wrap:anywhere;
+  }
+  .row.done .reading{color:var(--ink-soft)}
+  .qty{
+    font-size:11.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .row.sun .qty{color:var(--gold-deep);font-weight:600}
+  .tick{
+    width:30px;height:30px;border-radius:7px;
+    border:1.5px solid var(--line-2);
+    background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    transition:background .2s ease,border-color .2s ease,transform .12s ease;
+  }
+  .tick svg{width:20px;height:20px;transform:rotate(-5deg);overflow:visible}
+  .tick path{
+    fill:none;stroke:var(--tick-ink);stroke-width:2.6;
+    stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:24;stroke-dashoffset:24;
+    transition:stroke-dashoffset .32s ease-out;
+  }
+  .row.done .tick{
+    border-color:var(--gold-lt);
+    background:rgba(217,173,85,.16);
+    transform:rotate(-3deg);
+  }
+  .row.done .tick path{stroke-dashoffset:0}
+  .row.done .date{text-decoration:none}
+  .stamp{animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes stamp{
+    0%{transform:scale(1.5) rotate(-14deg);opacity:.2}
+    60%{transform:scale(.94) rotate(-1deg);opacity:1}
+    100%{transform:scale(1) rotate(0deg)}
+  }
+  .empty{
+    padding:30px 16px;text-align:center;
+    font-family:Hahmlet,serif;font-size:14px;color:var(--ink-faint);
+  }
+
+  /* ── footer ─────────────────────────────────── */
+  .foot{margin:22px 20px 0;text-align:center}
+  .foot .verse{
+    font-family:Hahmlet,serif;font-size:12.5px;line-height:1.75;
+    color:var(--ink-soft);margin:0 auto;max-width:30ch;
+  }
+  .foot .verse::before,.foot .verse::after{content:"·";color:var(--gold);margin:0 6px;opacity:.7}
+  .cap{
+    margin:16px 0 0;font-size:10.5px;letter-spacing:.04em;
+    color:var(--ink-faint);font-variant-numeric:tabular-nums;
+  }
+
+  @media (min-width:760px){
+    .band{padding:26px 32px 40px}
+    .prog,.today{margin-left:32px;margin-right:32px}
+    .controls{margin-left:32px;margin-right:32px}
+    .frame{margin-left:32px;margin-right:32px}
+    .top2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+    .top2 .prog,.top2 .today{margin:0}
+    .top2{position:relative;margin:-22px 32px 0}
+    .row{padding:13px 16px;grid-template-columns:56px 1fr auto 32px}
+    .reading{font-size:15px}
+  }
+  @media (max-width:340px){
+    .row{grid-template-columns:48px 1fr auto 28px;gap:7px;padding:11px 10px}
+    .reading{font-size:13.5px}
+    .tick{width:27px;height:27px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="band">
+    <div class="band-top">2026.12.06 – 2027.01.31</div>
+    <div class="band-main">
+      <div>
+        <h1><span>신약 통독</span><span>말씀 읽기표</span></h1>
+        <p class="sub">새해를 말씀으로 맞이하며,<br>말씀의 능력으로 일하시는 57일</p>
+      </div>
+      <div class="plaque" id="plaque">12월</div>
+    </div>
+  </header>
+
+  <div class="top2">
+    <section class="prog" aria-label="전체 진행률">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-top"><b id="daysNum">0</b><span>/ 57일</span><em id="daysPct">0%</em></div>
+          <div class="track"><i id="daysBar"></i></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><b id="chapNum">0</b><span>/ 260장</span></div>
+          <div class="track alt"><i id="chapBar"></i></div>
+        </div>
+      </div>
+      <p class="prog-note"><span id="progLeft">남은 53일</span><span id="progRight">12월 4일 · 1월 0일</span></p>
+    </section>
+
+    <section class="today" id="todayCard" aria-live="polite"></section>
+  </div>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="월 선택">
+      <button class="tab is-on" role="tab" aria-selected="true" data-mo="12">12월<em id="m12">0 / 26</em></button>
+      <button class="tab" role="tab" aria-selected="false" data-mo="1">1월<em id="m1">0 / 31</em></button>
+    </div>
+    <div class="chips" role="group" aria-label="보기">
+      <button class="chip is-on" data-f="all">전체</button>
+      <button class="chip" data-f="todo">미완료</button>
+      <button class="chip" data-f="done">완료</button>
+    </div>
+  </div>
+
+  <div class="frame">
+    <ul class="list" id="list"></ul>
+  </div>
+
+  <footer class="foot">
+    <p class="verse">말씀을 읽는 시간이 하나님과 더 가까워지는 시간이 되기를 소망합니다</p>
+    <p class="cap">2026.12.06 – 2027.01.31 · 총 57일 · 신약 260장</p>
+    <p class="cap" style="margin-top:6px;letter-spacing:0">체크는 이 폰에만 저장돼요 · 홈 화면에 추가해 두고 하루 한 번 열어 보세요</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var RAW = [
+    "2026-12-06|일|마태복음 1-7장|7",
+    "2026-12-07|월|마태복음 8-11장|4",
+    "2026-12-08|화|마태복음 12-15장|4",
+    "2026-12-09|수|마태복음 16-19장|4",
+    "2026-12-10|목|마태복음 20-23장|4",
+    "2026-12-11|금|마태복음 24-27장|4",
+    "2026-12-12|토|마태복음 28장 · 마가복음 1-3장|4",
+    "2026-12-13|일|마가복음 4-10장|7",
+    "2026-12-14|월|마가복음 11-14장|4",
+    "2026-12-15|화|마가복음 15-16장 · 누가복음 1-2장|4",
+    "2026-12-16|수|누가복음 3-6장|4",
+    "2026-12-17|목|누가복음 7-10장|4",
+    "2026-12-18|금|누가복음 11-14장|4",
+    "2026-12-19|토|누가복음 15-18장|4",
+    "2026-12-20|일|누가복음 19-24장 · 요한복음 1장|7",
+    "2026-12-21|월|요한복음 2-5장|4",
+    "2026-12-22|화|요한복음 6-9장|4",
+    "2026-12-23|수|요한복음 10-13장|4",
+    "2026-12-24|목|요한복음 14-17장|4",
+    "2026-12-25|금|요한복음 18-21장|4",
+    "2026-12-26|토|사도행전 1-4장|4",
+    "2026-12-27|일|사도행전 5-11장|7",
+    "2026-12-28|월|사도행전 12-15장|4",
+    "2026-12-29|화|사도행전 16-19장|4",
+    "2026-12-30|수|사도행전 20-23장|4",
+    "2026-12-31|목|사도행전 24-27장|4",
+    "2027-01-01|금|사도행전 28장 · 로마서 1-3장|4",
+    "2027-01-02|토|로마서 4-7장|4",
+    "2027-01-03|일|로마서 8-15장|8",
+    "2027-01-04|월|로마서 16장 · 고린도전서 1-3장|4",
+    "2027-01-05|화|고린도전서 4-7장|4",
+    "2027-01-06|수|고린도전서 8-11장|4",
+    "2027-01-07|목|고린도전서 12-15장|4",
+    "2027-01-08|금|고린도전서 16장 · 고린도후서 1-3장|4",
+    "2027-01-09|토|고린도후서 4-7장|4",
+    "2027-01-10|일|고린도후서 8-13장 · 갈라디아서 1-2장|8",
+    "2027-01-11|월|갈라디아서 3-6장|4",
+    "2027-01-12|화|에베소서 1-4장|4",
+    "2027-01-13|수|에베소서 5-6장 · 빌립보서 1-2장|4",
+    "2027-01-14|목|빌립보서 3-4장 · 골로새서 1-2장|4",
+    "2027-01-15|금|골로새서 3-4장 · 데살로니가전서 1-2장|4",
+    "2027-01-16|토|데살로니가전서 3-5장 · 데살로니가후서 1장|4",
+    "2027-01-17|일|데살로니가후서 2-3장 · 디모데전서 1-6장|8",
+    "2027-01-18|월|디모데후서 1-4장|4",
+    "2027-01-19|화|디도서 1-3장 · 빌레몬서 1장|4",
+    "2027-01-20|수|히브리서 1-4장|4",
+    "2027-01-21|목|히브리서 5-8장|4",
+    "2027-01-22|금|히브리서 9-12장|4",
+    "2027-01-23|토|히브리서 13장 · 야고보서 1-3장|4",
+    "2027-01-24|일|야고보서 4-5장 · 베드로전서 1-5장 · 베드로후서 1장|8",
+    "2027-01-25|월|베드로후서 2-3장 · 요한일서 1-2장|4",
+    "2027-01-26|화|요한일서 3-5장 · 요한이서 1장|4",
+    "2027-01-27|수|요한삼서 1장 · 유다서 1장 · 요한계시록 1-2장|4",
+    "2027-01-28|목|요한계시록 3-6장|4",
+    "2027-01-29|금|요한계시록 7-10장|4",
+    "2027-01-30|토|요한계시록 11-14장|4",
+    "2027-01-31|일|요한계시록 15-22장|8"
+  ];
+
+  /* 공유용 페이지: 미리 체크된 날 없이 0%에서 시작한다.
+     체크는 각자 폰의 localStorage(done_YYYY-MM-DD)에만 저장된다. */
+  var PRE_DONE = {};
+  var WD_LONG = {일:"일요일",월:"월요일",화:"화요일",수:"수요일",목:"목요일",금:"금요일",토:"토요일"};
+
+  var PLAN = RAW.map(function(line){
+    var p = line.split("|");
+    return {d:p[0], wd:p[1], r:p[2], n:parseInt(p[3],10), mo:parseInt(p[0].slice(5,7),10)};
+  });
+  var TOTAL_DAYS = PLAN.length;
+  var TOTAL_CHAP = PLAN.reduce(function(a,b){return a+b.n;},0);
+  var BY_DATE = {};
+  PLAN.forEach(function(p){ BY_DATE[p.d] = p; });
+
+  /* ── 저장소: 날짜마다 개별 키 ───────────────── */
+  function keyFor(d){ return "done_" + d; }
+  function readSaved(d){
+    try{
+      var v = localStorage.getItem(keyFor(d));
+      if(v === "1") return true;
+      if(v === "0") return false;
+    }catch(e){}
+    return null;
+  }
+  function isDone(d){
+    var s = readSaved(d);
+    if(s !== null) return s;
+    return !!PRE_DONE[d];
+  }
+  function writeDone(d, val){
+    try{ localStorage.setItem(keyFor(d), val ? "1" : "0"); }catch(e){}
+  }
+
+  /* ── 오늘 날짜(한국 시간) ───────────────────── */
+  function ymdKST(){
+    var s = "";
+    try{
+      s = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    }catch(e){}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){
+      var t = new Date(Date.now() + 9*3600*1000);
+      s = t.toISOString().slice(0,10);
+    }
+    return s;
+  }
+
+  var todayKey = ymdKST();
+  var state = { mo: (BY_DATE[todayKey] ? BY_DATE[todayKey].mo : 12), f:"all" };
+
+  var el = {
+    plaque: document.getElementById("plaque"),
+    daysNum: document.getElementById("daysNum"),
+    daysPct: document.getElementById("daysPct"),
+    daysBar: document.getElementById("daysBar"),
+    chapNum: document.getElementById("chapNum"),
+    chapBar: document.getElementById("chapBar"),
+    progLeft: document.getElementById("progLeft"),
+    progRight: document.getElementById("progRight"),
+    todayCard: document.getElementById("todayCard"),
+    list: document.getElementById("list"),
+    m12: document.getElementById("m12"),
+    m1: document.getElementById("m1")
+  };
+
+  function shortDate(d){
+    return parseInt(d.slice(5,7),10) + "/" + parseInt(d.slice(8,10),10);
+  }
+  function longDate(p){
+    return parseInt(p.d.slice(5,7),10) + "월 " + parseInt(p.d.slice(8,10),10) + "일 " + WD_LONG[p.wd];
+  }
+  function countDone(list){
+    var days=0, chaps=0;
+    list.forEach(function(p){ if(isDone(p.d)){ days++; chaps += p.n; } });
+    return {days:days, chaps:chaps};
+  }
+
+  /* ── 진행률 ─────────────────────────────────── */
+  function renderProgress(){
+    var all = countDone(PLAN);
+    var dec = countDone(PLAN.filter(function(p){return p.mo===12;}));
+    var jan = countDone(PLAN.filter(function(p){return p.mo===1;}));
+    var pct = Math.round(all.days / TOTAL_DAYS * 100);
+    el.daysNum.textContent = all.days;
+    el.daysPct.textContent = pct + "%";
+    el.daysBar.style.width = (all.days / TOTAL_DAYS * 100).toFixed(2) + "%";
+    el.chapNum.textContent = all.chaps;
+    el.chapBar.style.width = (all.chaps / TOTAL_CHAP * 100).toFixed(2) + "%";
+    if(all.days >= TOTAL_DAYS){
+      el.progLeft.textContent = "완주했습니다 · 260장";
+      el.progRight.textContent = "12월 26일 · 1월 31일 모두";
+    }else{
+      el.progLeft.textContent = "남은 " + (TOTAL_DAYS - all.days) + "일 · " + (TOTAL_CHAP - all.chaps) + "장";
+      el.progRight.textContent = "12월 " + dec.days + "일 · 1월 " + jan.days + "일";
+    }
+    el.m12.textContent = dec.days + " / 26";
+    el.m1.textContent = jan.days + " / 31";
+  }
+
+  /* ── 오늘 카드 ──────────────────────────────── */
+  function renderToday(){
+    var card = el.todayCard;
+    var p = BY_DATE[todayKey];
+    var done = countDone(PLAN).days >= TOTAL_DAYS;
+
+    if(done){
+      card.className = "today done-today";
+      card.innerHTML =
+        '<div class="t-head"><span class="t-tag">완주</span><span class="t-day">신약 260장</span><span class="t-qty">57일</span></div>' +
+        '<div class="t-read">말씀 통독을 마쳤습니다</div>' +
+        '<div style="margin-top:10px;font-size:12.5px;color:var(--ink-soft)">12월 6일부터 57일, 한 장도 빠짐없이 읽으셨어요.</div>';
+      return;
+    }
+
+    var target = p;
+    var isToday = !!p;
+    if(!target){
+      // 오늘 날짜가 읽기표 기간 밖이면, 다음으로 읽을 날을 보여준다
+      for(var i=0;i<PLAN.length;i++){ if(!isDone(PLAN[i].d)){ target = PLAN[i]; break; } }
+      if(!target) target = PLAN[PLAN.length-1];
+    }
+    var tDone = isDone(target.d);
+    card.className = "today" + (tDone ? " done-today" : "");
+    var tag = isToday ? "오늘" : "다음";
+    card.innerHTML =
+      '<div class="t-head"><span class="t-tag">' + tag + '</span><span class="t-day">' + longDate(target) + '</span>' +
+      '<span class="t-qty">' + target.n + '장</span></div>' +
+      '<div class="t-read">' + target.r + '</div>' +
+      '<button class="t-btn' + (tDone ? ' on' : '') + '" id="todayBtn" aria-pressed="' + (tDone ? "true" : "false") + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" d="M4.5 12.6 L9.6 17.6 L19.6 6.2"/></svg>' +
+        '<span>' + (tDone ? "오늘 말씀 완료 · 눌러서 취소" : "오늘 말씀 바로 체크") + '</span>' +
+      '</button>';
+    var btn = document.getElementById("todayBtn");
+    btn.addEventListener("click", function(){
+      toggle(target.d);
+    });
+  }
+
+  /* ── 목록 ───────────────────────────────────── */
+  function renderList(){
+    var rows = PLAN.filter(function(p){ return p.mo === state.mo; });
+    if(state.f === "todo") rows = rows.filter(function(p){ return !isDone(p.d); });
+    if(state.f === "done") rows = rows.filter(function(p){ return isDone(p.d); });
+
+    if(!rows.length){
+      el.list.innerHTML = '<li class="empty">' +
+        (state.f === "todo" ? "이 달은 모두 읽었어요" : state.f === "done" ? "아직 체크한 날이 없어요" : "표시할 항목이 없어요") +
+        '</li>';
+      return;
+    }
+
+    var html = "";
+    rows.forEach(function(p){
+      var d = isDone(p.d);
+      var cls = "row" + (d ? " done" : "") + (p.wd === "일" ? " sun" : "") + (p.d === todayKey ? " is-today" : "");
+      html += '<li class="' + cls + '" data-d="' + p.d + '" role="button" tabindex="0" aria-pressed="' + (d ? "true":"false") + '" ' +
+              'aria-label="' + shortDate(p.d) + ' ' + p.r + ' ' + p.n + '장, ' + (d ? "완료" : "미완료") + '">' +
+        '<div class="date"><b>' + shortDate(p.d) + '</b><span class="wd">' + p.wd + '</span></div>' +
+        '<div class="reading">' + p.r + '</div>' +
+        '<div class="qty">' + p.n + '장</div>' +
+        '<div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.6 L9.6 17.6 L19.6 6.2"/></svg></div>' +
+      '</li>';
+    });
+    el.list.innerHTML = html;
+  }
+
+  function paintRow(li, d){
+    var on = isDone(d);
+    li.classList.toggle("done", on);
+    li.setAttribute("aria-pressed", on ? "true" : "false");
+    var p = BY_DATE[d];
+    li.setAttribute("aria-label", shortDate(d) + " " + p.r + " " + p.n + "장, " + (on ? "완료" : "미완료"));
+    if(on){
+      var tick = li.querySelector(".tick");
+      if(tick){ tick.classList.remove("stamp"); void tick.offsetWidth; tick.classList.add("stamp"); }
+    }
+  }
+
+  /* ── 체크 토글 ──────────────────────────────── */
+  function toggle(d){
+    var next = !isDone(d);
+    writeDone(d, next);
+    var li = el.list.querySelector('[data-d="' + d + '"]');
+    if(li && state.f === "all"){ paintRow(li, d); }
+    else if(li && ((state.f === "done" && next) || (state.f === "todo" && !next))){ paintRow(li, d); }
+    else if(state.f !== "all"){ renderList(); }
+    renderProgress();
+    renderToday();
+    el.plaque.textContent = state.mo + "월";
+  }
+
+  /* ── 이벤트 ─────────────────────────────────── */
+  el.list.addEventListener("click", function(ev){
+    var li = ev.target.closest ? ev.target.closest(".row") : null;
+    if(li && li.dataset.d) toggle(li.dataset.d);
+  });
+  el.list.addEventListener("keydown", function(ev){
+    if(ev.key !== "Enter" && ev.key !== " ") return;
+    var li = ev.target.closest ? ev.target.closest(".row") : null;
+    if(li && li.dataset.d){ ev.preventDefault(); toggle(li.dataset.d); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(btn){
+    btn.addEventListener("click", function(){
+      var mo = parseInt(btn.dataset.mo,10);
+      if(mo === state.mo) return;
+      state.mo = mo;
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+        var on = parseInt(b.dataset.mo,10) === mo;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      el.plaque.textContent = mo + "월";
+      renderList();
+      var frame = document.querySelector(".frame");
+      if(frame && frame.getBoundingClientRect().top < 0){
+        frame.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.dataset.f === state.f) return;
+      state.f = btn.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+        b.classList.toggle("is-on", b === btn);
+      });
+      renderList();
+    });
+  });
+
+  /* 자정이 지나면 오늘 카드가 새 날짜로 바뀌도록 (저장은 하지 않음) */
+  setInterval(function(){
+    var now = ymdKST();
+    if(now !== todayKey){
+      todayKey = now;
+      if(BY_DATE[now]){ state.mo = BY_DATE[now].mo; el.plaque.textContent = state.mo + "월";
+        Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+          var on = parseInt(b.dataset.mo,10) === state.mo;
+          b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on ? "true":"false");
+        });
+        renderList();
+      }
+      renderToday();
+      renderProgress();
+    }
+  }, 60000);
+
+  /* ── 시작 ───────────────────────────────────── */
+  el.plaque.textContent = state.mo + "월";
+  renderProgress();
+  renderToday();
+  renderList();
+})();
+</script>
+</body>
+</html>
