@@ -61,10 +61,22 @@
   .hero-date{margin:0;font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;}
   .hero-year{margin:2px 0 10px;font-size:12px;letter-spacing:.16em;color:rgba(246,239,223,.62);}
   .hero-greet{margin:0;font-size:13.5px;color:rgba(246,239,223,.86);max-width:30ch;}
-  .hero-art{width:104px;flex:none;opacity:.9;margin-top:2px;}
-  @media(max-width:430px){ .hero-art{width:76px;} }
-  .hero-art .stroke{fill:none;stroke:var(--gold-soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-  .hero-art .fill{fill:rgba(176,138,62,.22);}
+  .hero-main > div{min-width:0;}
+  /* 히어로 사진 — 액자 틀 없이 네이비 배경에 자연스럽게 녹아들도록 */
+  .hero-photo-wrap{
+    position:relative;width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;
+    margin-top:1px;background:rgba(255,255,255,.04);
+    box-shadow:0 14px 28px -10px rgba(6,12,24,.6), 0 0 26px -8px rgba(176,138,62,.45);
+  }
+  .hero-photo{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-photo-wrap::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(232,216,180,.18), inset 0 -24px 30px -20px rgba(14,24,40,.8);
+    background:linear-gradient(180deg,rgba(22,35,58,0) 55%,rgba(22,35,58,.32) 100%);
+  }
+  @media(max-width:430px){
+    .hero-photo-wrap{width:74px;height:74px;border-radius:20px;}
+  }
   .hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
   .chip{
     display:inline-flex;align-items:center;gap:6px;
@@ -323,17 +335,7 @@
         <p class="hero-year" id="heroYear">2026년</p>
         <p class="hero-greet" id="heroGreet">오늘 하루도 차분히 챙겨볼게요.</p>
       </div>
-      <svg class="hero-art" viewBox="0 0 120 96" aria-hidden="true">
-        <path class="fill" d="M18 62h84v6H18z"/>
-        <path class="stroke" d="M12 62h96M20 62v14M100 62v14"/>
-        <path class="stroke" d="M40 62V40h30v22M42 46h26M42 52h26"/>
-        <path class="stroke" d="M55 40V22M55 22l-14 9M41 31v-5M55 22v-4"/>
-        <path class="stroke" d="M78 62v-9h14v9"/>
-        <path class="stroke" d="M64 62c0-6 4-9 8-9"/>
-        <circle class="stroke" cx="86" cy="34" r="5"/>
-        <path class="stroke" d="M86 39v7M83 46h6"/>
-        <path class="stroke" d="M28 62v-6h8v6"/>
-      </svg>
+      <div class="hero-photo-wrap" id="heroPhotoWrap"><img src="gongyoo-today.jpg?v=20261213" alt="공유" class="hero-photo" id="heroPhoto"></div>
     </div>
     <div class="hero-chips">
       <span class="chip">할 일 <b id="chipTasks">0 / 0</b></span>
@@ -593,6 +595,19 @@ document.getElementById('heroYear').textContent = TODAY.slice(0,4) + '년';
         : h < 22 ? '좋은 저녁이에요. 오늘 하루 정리해 볼까요.'
         : '늦은 밤이에요. 내일 것만 가볍게 준비해 두세요.';
   document.getElementById('heroGreet').textContent = g;
+})();
+
+/* 히어로 사진 — 매일 아침 06:45 자동 갱신 때 오늘 사진으로 바뀝니다 */
+(function heroPhoto(){
+  var img = document.getElementById('heroPhoto');
+  if(!img) return;
+  var POOL = 5;
+  var ANCHOR = Date.UTC(2026,11,13);              // 2026-12-13 = gongyoo-1
+  var p = TODAY.split('-');
+  var days = Math.round((Date.UTC(+p[0], +p[1]-1, +p[2]) - ANCHOR) / 86400000);
+  var idx = ((days % POOL) + POOL) % POOL + 1;
+  img.onerror = function(){ this.onerror = null; this.src = 'photos/gongyoo-' + idx + '.jpg'; };
+  img.src = 'gongyoo-today.jpg?v=' + TODAY.replace(/-/g,'');   // 날짜별 캐시 방지
 })();
 
 /* =========================================================
