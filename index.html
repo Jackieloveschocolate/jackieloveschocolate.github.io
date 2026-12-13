@@ -57,14 +57,14 @@
   .hero-top .rule{width:26px;height:1px;background:var(--gold);opacity:.8;}
   .brand{font-size:10px;letter-spacing:.24em;color:var(--gold-soft);font-weight:700;text-transform:uppercase;}
   .brand-ko{font-size:11px;letter-spacing:.18em;color:rgba(246,239,223,.62);}
-  .hero-main{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-  .hero-date{margin:0;font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;}
+  .hero-main{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .hero-date{margin:0;font-size:clamp(23px,6.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;}
   .hero-year{margin:2px 0 10px;font-size:12px;letter-spacing:.16em;color:rgba(246,239,223,.62);}
   .hero-greet{margin:0;font-size:13.5px;color:rgba(246,239,223,.86);max-width:30ch;}
   .hero-main > div{min-width:0;}
   /* 히어로 사진 — 액자 틀 없이 네이비 배경에 자연스럽게 녹아들도록 */
   .hero-photo-wrap{
-    position:relative;width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;
+    position:relative;width:156px;height:156px;flex:none;border-radius:30px;overflow:hidden;
     margin-top:1px;background:rgba(255,255,255,.04);
     box-shadow:0 14px 28px -10px rgba(6,12,24,.6), 0 0 26px -8px rgba(176,138,62,.45);
   }
@@ -74,8 +74,18 @@
     box-shadow:inset 0 0 0 1px rgba(232,216,180,.18), inset 0 -24px 30px -20px rgba(14,24,40,.8);
     background:linear-gradient(180deg,rgba(22,35,58,0) 55%,rgba(22,35,58,.32) 100%);
   }
+  @media(max-width:700px){
+    .hero-photo-wrap{width:132px;height:132px;border-radius:28px;}
+    .hero-date{font-size:clamp(22px,6vw,30px);}
+  }
   @media(max-width:430px){
-    .hero-photo-wrap{width:74px;height:74px;border-radius:20px;}
+    .hero-photo-wrap{width:clamp(116px,31vw,136px);height:clamp(116px,31vw,136px);border-radius:26px;}
+    .hero-date{font-size:clamp(20px,5.6vw,26px);}
+    .hero-main{gap:12px;}
+  }
+  @media(max-width:345px){
+    .hero-photo-wrap{width:100px;height:100px;border-radius:22px;}
+    .hero-date{font-size:19px;}
   }
   .hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
   .chip{
