@@ -1874,6 +1874,14 @@ html, body {
     renderMomAdmin();
   };
 
+  window.momResetPoke = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    setPokeDex(kid, {});
+    if (pokeKid === kid) renderPokeView();
+    momAdminNotice = "✅ " + kName + " 포켓몬 도감을 초기화했어요. (코인·도장 유지)";
+    renderMomAdmin();
+  };
+
   function renderMomAdmin() {
     var kid = momAdminKid;
     var kName = kid === "jiwon" ? "지원" : "지호";
@@ -1904,6 +1912,11 @@ html, body {
     html += '<div class="admin-box-title">🔄 오늘 도장 초기화</div>';
     html += '<span class="m-btn" onclick="momResetKid(\'jiwon\')">지원 초기화</span>';
     html += '<span class="m-btn" onclick="momResetKid(\'jiho\')">지호 초기화</span>';
+    html += '</div>';
+    html += '<div class="admin-box">';
+    html += '<div class="admin-box-title">🐾 포켓몬 도감 초기화</div>';
+    html += '<span class="m-btn" onclick="momResetPoke(\'jiwon\')">지원 포켓몬 초기화</span>';
+    html += '<span class="m-btn" onclick="momResetPoke(\'jiho\')">지호 포켓몬 초기화</span>';
     html += '</div>';
     showModal("🔐 엄마 전용 관리", html, '<span class="m-btn primary" onclick="closeModal()">닫기</span>');
   }
@@ -2407,6 +2420,12 @@ html, body {
     }
 
     writeStorage("routine_fix_v20261218_1", true);
+  }
+
+  /* ===== 1회성 보정 (2026-12-18): 지원이 포켓몬 도감만 초기화 ===== */
+  if (!readStorage("routine_fix_v20261218_2", false)) {
+    setPokeDex("jiwon", {});
+    writeStorage("routine_fix_v20261218_2", true);
   }
 
   renderDateLabel();
