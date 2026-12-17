@@ -35,7 +35,7 @@ html, body {
   border: 2px solid #F3E3D3;
   -webkit-border-radius: 16px;
   border-radius: 16px;
-  padding: 9px 15px;
+  padding: 8px 14px;
   margin-bottom: 10px;
   display: table;
   width: 100%;
@@ -46,29 +46,29 @@ html, body {
 .topbar-left {
   display: table-cell;
   vertical-align: middle;
-  width: 38%;
+  width: 34%;
 }
 .topbar-mid {
   display: table-cell;
   vertical-align: middle;
-  width: 24%;
+  width: 34%;
   text-align: center;
 }
 .topbar-right {
   display: table-cell;
   vertical-align: middle;
-  width: 38%;
+  width: 32%;
   text-align: right;
 }
 .app-title {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   color: #5C4338;
   margin: 0;
   line-height: 1.2;
 }
 .today-date {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #A07E6D;
   margin-top: 2px;
@@ -85,8 +85,8 @@ html, body {
 }
 .nav-tab {
   display: inline-block;
-  padding: 6px 11px;
-  font-size: 12.5px;
+  padding: 6px 9px;
+  font-size: 12px;
   font-weight: 800;
   color: #7D6457;
   -webkit-border-radius: 9px;
@@ -107,18 +107,18 @@ html, body {
   border: 1.5px solid #CFE6FA;
   -webkit-border-radius: 12px;
   border-radius: 12px;
-  padding: 5px 11px;
+  padding: 5px 10px;
   text-align: left;
   vertical-align: middle;
 }
 .weather-main {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: #2B597F;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .weather-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: #5E83A3;
   margin-top: 1px;
@@ -172,7 +172,7 @@ html, body {
 }
 .kid-char {
   display: table-cell;
-  width: 56px;
+  width: 54px;
   vertical-align: middle;
 }
 .kid-info {
@@ -182,18 +182,18 @@ html, body {
 }
 .kid-coin-cell {
   display: table-cell;
-  width: 118px;
+  width: 162px;
   vertical-align: middle;
   text-align: right;
 }
 .kid-name {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   color: #4A3B32;
   line-height: 1.2;
 }
 .kid-msg {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #8C7062;
   margin-top: 2px;
@@ -202,21 +202,36 @@ html, body {
   display: inline-block;
   background-color: #FFF3C4;
   border: 2px solid #F2CB57;
-  -webkit-border-radius: 20px;
-  border-radius: 20px;
-  padding: 6px 11px;
-  font-size: 14px;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  padding: 5px 9px;
+  font-size: 13px;
   font-weight: 800;
   color: #8A5D00;
   cursor: pointer;
+  vertical-align: middle;
 }
-.coin-btn:active {
-  background-color: #FFE793;
+.draw-mini-btn {
+  display: inline-block;
+  background-color: #FFE4E1;
+  border: 2px solid #F07167;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #B02A1E;
+  cursor: pointer;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.draw-mini-btn:active {
+  background-color: #FFD0CB;
 }
 
 /* 진행률 바 */
 .prog-wrap {
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 .prog-top {
   display: table;
@@ -290,7 +305,7 @@ html, body {
 .task-btn {
   display: table;
   width: 100%;
-  height: 46px;
+  height: 45px;
   background-color: #FAF6F2;
   border: 1.5px solid #E8DCD1;
   -webkit-border-radius: 12px;
@@ -355,11 +370,11 @@ html, body {
   display: block;
 }
 
-/* 기록 화면 (월별 / 연도별) */
-.history-view {
+/* 공통 서브 카드 (포켓몬 / 기록) */
+.sub-view {
   display: none;
 }
-.history-card {
+.panel-card {
   background-color: #FFFFFF;
   border: 2px solid #F3E3D3;
   -webkit-border-radius: 18px;
@@ -368,25 +383,25 @@ html, body {
   -webkit-box-shadow: 0 4px 12px rgba(120, 85, 60, 0.06);
   box-shadow: 0 4px 12px rgba(120, 85, 60, 0.06);
 }
-.hist-toolbar {
+.toolbar-row {
   display: table;
   width: 100%;
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1.5px dashed #EFE2D6;
 }
-.hist-left {
+.tb-left {
   display: table-cell;
   vertical-align: middle;
   width: 34%;
 }
-.hist-center {
+.tb-center {
   display: table-cell;
   vertical-align: middle;
   width: 32%;
   text-align: center;
 }
-.hist-right {
+.tb-right {
   display: table-cell;
   vertical-align: middle;
   width: 34%;
@@ -420,6 +435,95 @@ html, body {
   border-color: #F2CB57;
   color: #704900;
 }
+.gacha-big-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  -webkit-border-radius: 14px;
+  border-radius: 14px;
+  background-color: #FF6B6B;
+  border: 2px solid #D94848;
+  color: #FFFFFF;
+  cursor: pointer;
+  -webkit-box-shadow: 0 3px 0 #C93B3B;
+  box-shadow: 0 3px 0 #C93B3B;
+}
+.gacha-big-btn:active {
+  background-color: #E85959;
+}
+
+/* 포켓몬 도감 그리드 (6열) */
+.poke-grid {
+  width: 100%;
+  overflow: hidden;
+}
+.poke-cell-wrap {
+  float: left;
+  width: 16.666%;
+  padding: 4px;
+}
+.poke-cell {
+  background-color: #FAF6F2;
+  border: 1.5px solid #EFE2D6;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 7px 4px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.poke-cell.owned-common {
+  background-color: #FFFFFF;
+  border-color: #E2D5C8;
+}
+.poke-cell.owned-rare {
+  background-color: #F0F8FF;
+  border-color: #7CC0F5;
+}
+.poke-cell.owned-legend {
+  background-color: #FFF9DB;
+  border-color: #F2C94C;
+}
+.poke-img {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+.poke-cell.locked .poke-img {
+  opacity: 0.22;
+}
+.poke-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4A3B32;
+  margin-top: 2px;
+}
+.poke-cell.locked .poke-name {
+  color: #B8A99F;
+}
+.poke-meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8C7062;
+  margin-top: 1px;
+}
+.rarity-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  -webkit-border-radius: 6px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+.r-common { background-color: #EFE8E0; color: #6E5A4F; }
+.r-rare { background-color: #D6ECFF; color: #1E649B; }
+.r-legend { background-color: #FFE896; color: #8A5D00; }
+
+/* 기록 달력 / 연도별 */
 .period-title {
   display: inline-block;
   font-size: 17px;
@@ -441,8 +545,6 @@ html, body {
   cursor: pointer;
   vertical-align: middle;
 }
-
-/* 요약 바 */
 .sum-row {
   display: table;
   width: 100%;
@@ -472,8 +574,6 @@ html, body {
   color: #5C4338;
   margin-top: 2px;
 }
-
-/* 월별 달력 테이블 */
 .cal-table {
   width: 100%;
   border-collapse: separate;
@@ -490,7 +590,7 @@ html, body {
 .cal-table th.sun { color: #D9534F; }
 .cal-table th.sat { color: #3B82C4; }
 .cal-cell {
-  height: 60px;
+  height: 58px;
   vertical-align: top;
   background-color: #FAF6F2;
   border: 1.5px solid #EFE2D6;
@@ -528,12 +628,10 @@ html, body {
 .cal-badge {
   margin-top: 4px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: #7D6457;
 }
-
-/* 연도별 12개월 그리드 */
 .year-grid {
   width: 100%;
   overflow: hidden;
@@ -605,7 +703,7 @@ html, body {
 }
 .modal-box {
   width: 390px;
-  margin: 90px auto 0 auto;
+  margin: 75px auto 0 auto;
   background-color: #FFFFFF;
   border: 3px solid #F3D19C;
   -webkit-border-radius: 20px;
@@ -671,7 +769,8 @@ html, body {
     <div class="topbar-mid">
       <div class="nav-tabs">
         <span class="nav-tab active" id="tabToday" onclick="switchView('today')">📋 오늘 도장</span>
-        <span class="nav-tab" id="tabHist" onclick="switchView('history')">📅 월별·연도별</span>
+        <span class="nav-tab" id="tabPoke" onclick="switchView('poke')">🐾 포켓몬 도감</span>
+        <span class="nav-tab" id="tabHist" onclick="switchView('history')">📅 기록</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -693,7 +792,7 @@ html, body {
         <div class="kid-card jiwon">
           <div class="kid-head">
             <div class="kid-char">
-              <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <svg width="50" height="50" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="17" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
                 <circle cx="17" cy="18" r="4" fill="#FFD1DC"/>
                 <circle cx="47" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
@@ -713,13 +812,14 @@ html, body {
               <div class="kid-msg" id="msg_jiwon">오늘도 파이팅!</div>
             </div>
             <div class="kid-coin-cell">
-              <div class="coin-btn" id="coinBtn_jiwon" onclick="openCoinModal('jiwon')">💰 <span id="coin_jiwon">0</span></div>
+              <span class="coin-btn" onclick="openCoinModal('jiwon')">💰 <span id="coin_jiwon">0</span></span>
+              <span class="draw-mini-btn" onclick="drawPokemon('jiwon')">🔴 뽑기</span>
             </div>
           </div>
 
           <div class="prog-wrap">
             <div class="prog-top">
-              <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+              <span class="prog-lbl">오늘 미션 (올클리어 +200코인 · 뽑기 100코인)</span>
               <span class="prog-cnt" id="cnt_jiwon">0 / 13</span>
             </div>
             <div class="prog-track">
@@ -746,7 +846,7 @@ html, body {
         <div class="kid-card jiho">
           <div class="kid-head">
             <div class="kid-char">
-              <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <svg width="50" height="50" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                 <polygon points="12,24 18,9 28,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
                 <polygon points="52,24 46,9 36,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
                 <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
@@ -765,13 +865,14 @@ html, body {
               <div class="kid-msg" id="msg_jiho">힘차게 시작해 보자!</div>
             </div>
             <div class="kid-coin-cell">
-              <div class="coin-btn" id="coinBtn_jiho" onclick="openCoinModal('jiho')">💰 <span id="coin_jiho">0</span></div>
+              <span class="coin-btn" onclick="openCoinModal('jiho')">💰 <span id="coin_jiho">0</span></span>
+              <span class="draw-mini-btn" onclick="drawPokemon('jiho')">🔴 뽑기</span>
             </div>
           </div>
 
           <div class="prog-wrap">
             <div class="prog-top">
-              <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+              <span class="prog-lbl">오늘 미션 (올클리어 +200코인 · 뽑기 100코인)</span>
               <span class="prog-cnt" id="cnt_jiho">0 / 12</span>
             </div>
             <div class="prog-track">
@@ -796,26 +897,45 @@ html, body {
     </div>
 
     <div class="footer">
-      도장을 다 찍으면 자동으로 200코인이 쌓여요 ·
+      도장 올클리어 +200코인 · 포켓몬 뽑기 1회 100코인 ·
       <span class="footer-btn" onclick="resetToday('jiwon')">지원 오늘 초기화</span>
       <span class="footer-btn" onclick="resetToday('jiho')">지호 오늘 초기화</span>
     </div>
   </div>
 
-  <!-- 2. 월별 / 연도별 기록 뷰 -->
-  <div id="historyView" class="history-view">
-    <div class="history-card">
-      <div class="hist-toolbar">
-        <div class="hist-left">
+  <!-- 2. 포켓몬 도감 & 뽑기 뷰 -->
+  <div id="pokeView" class="sub-view">
+    <div class="panel-card">
+      <div class="toolbar-row">
+        <div class="tb-left">
+          <span class="pill-btn active-jiwon" id="pokeKid_jiwon" onclick="setPokeKid('jiwon')">🌸 지원 도감</span>
+          <span class="pill-btn" id="pokeKid_jiho" onclick="setPokeKid('jiho')">💙 지호 도감</span>
+        </div>
+        <div class="tb-center">
+          <span style="font-size:15px;font-weight:800;color:#5C4338;" id="pokeStatsText">도감 0 / 24종 · 보유 💰 0</span>
+        </div>
+        <div class="tb-right">
+          <span class="gacha-big-btn" onclick="drawCurrentPoke()">🔴 100코인 포켓몬 뽑기!</span>
+        </div>
+      </div>
+      <div class="poke-grid" id="pokeGrid"></div>
+    </div>
+  </div>
+
+  <!-- 3. 월별 / 연도별 기록 뷰 -->
+  <div id="historyView" class="sub-view">
+    <div class="panel-card">
+      <div class="toolbar-row">
+        <div class="tb-left">
           <span class="pill-btn active-jiwon" id="histKid_jiwon" onclick="setHistKid('jiwon')">🌸 지원</span>
           <span class="pill-btn" id="histKid_jiho" onclick="setHistKid('jiho')">💙 지호</span>
         </div>
-        <div class="hist-center">
+        <div class="tb-center">
           <span class="arrow-btn" onclick="movePeriod(-1)">◀</span>
           <span class="period-title" id="periodTitle">2026년 12월</span>
           <span class="arrow-btn" onclick="movePeriod(1)">▶</span>
         </div>
-        <div class="hist-right">
+        <div class="tb-right">
           <span class="pill-btn active-mode" id="histMode_month" onclick="setHistMode('month')">월별 달력</span>
           <span class="pill-btn" id="histMode_year" onclick="setHistMode('year')">연도별 보기</span>
         </div>
@@ -839,6 +959,8 @@ html, body {
 
 <script type="text/javascript">
 (function () {
+  var DRAW_COST = 100;
+
   var TASKS = {
     jiwon: {
       morning: [
@@ -879,6 +1001,33 @@ html, body {
     }
   };
 
+  var POKEMON_LIST = [
+    { id: 1, name: "이상해씨", tier: "common" },
+    { id: 4, name: "파이리", tier: "common" },
+    { id: 7, name: "꼬부기", tier: "common" },
+    { id: 25, name: "피카츄", tier: "common" },
+    { id: 39, name: "푸린", tier: "common" },
+    { id: 52, name: "나옹", tier: "common" },
+    { id: 54, name: "고라파덕", tier: "common" },
+    { id: 60, name: "발챙이", tier: "common" },
+    { id: 133, name: "이브이", tier: "common" },
+    { id: 143, name: "잠만보", tier: "common" },
+    { id: 172, name: "피츄", tier: "common" },
+    { id: 175, name: "토게피", tier: "common" },
+    { id: 196, name: "에브이", tier: "common" },
+    { id: 197, name: "블래키", tier: "common" },
+    { id: 6, name: "리자몽", tier: "rare" },
+    { id: 9, name: "거북왕", tier: "rare" },
+    { id: 94, name: "팬텀", tier: "rare" },
+    { id: 131, name: "라프라스", tier: "rare" },
+    { id: 149, name: "망나뇽", tier: "rare" },
+    { id: 448, name: "루카리오", tier: "rare" },
+    { id: 144, name: "프리져", tier: "legend" },
+    { id: 145, name: "썬더", tier: "legend" },
+    { id: 150, name: "뮤츠", tier: "legend" },
+    { id: 151, name: "뮤", tier: "legend" }
+  ];
+
   var nowDate = new Date();
   var histState = {
     kid: "jiwon",
@@ -886,6 +1035,7 @@ html, body {
     year: nowDate.getFullYear(),
     month: nowDate.getMonth() + 1
   };
+  var pokeKid = "jiwon";
 
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -947,6 +1097,14 @@ html, body {
 
   function setAwardedToday(kid, flag) {
     writeStorage("routine_award_" + kid + "_" + getTodayKey(), flag);
+  }
+
+  function getPokeDex(kid) {
+    return readStorage("routine_pokedex_" + kid, {});
+  }
+
+  function setPokeDex(kid, dex) {
+    writeStorage("routine_pokedex_" + kid, dex);
   }
 
   function getTotalCount(kid) {
@@ -1033,7 +1191,7 @@ html, body {
       var kName = kid === "jiwon" ? "지원" : "지호";
       showModal(
         "🎉 " + kName + " 오늘 미션 올클리어!",
-        "모든 도장을 다 찍어서 <b>+200 코인</b>을 받았어요!<br>현재 누적 코인: <b>" + newCoins + " 코인</b> ⭐",
+        "모든 도장을 다 찍어서 <b>+200 코인</b>을 받았어요!<br>현재 누적 코인: <b>" + newCoins + " 코인</b> ⭐<br>포켓몬 뽑기 <b>2번</b> 할 수 있어요!",
         '<span class="m-btn primary" onclick="closeModal()">야호!</span>'
       );
       return;
@@ -1047,9 +1205,8 @@ html, body {
     var c = getCoins(kid);
     showModal(
       "💰 " + kName + " 코인 저금통",
-      "현재 모은 코인은 <b>" + c + " 코인</b>이에요.<br>코인을 쓰거나 조정할 수 있어요.",
+      "현재 모은 코인은 <b>" + c + " 코인</b>이에요.<br>100코인으로 포켓몬을 뽑거나 코인을 조정할 수 있어요.",
       '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', -100)">-100 사용</span>' +
-      '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', -200)">-200 사용</span>' +
       '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', 100)">+100 보너스</span>' +
       '<span class="m-btn primary" onclick="closeModal()">닫기</span>'
     );
@@ -1059,6 +1216,7 @@ html, body {
     var c = getCoins(kid) + delta;
     setCoins(kid, c);
     renderKid(kid);
+    renderPokeView();
     openCoinModal(kid);
   };
 
@@ -1066,7 +1224,7 @@ html, body {
     var kName = kid === "jiwon" ? "지원" : "지호";
     showModal(
       "🔄 " + kName + " 오늘 도장 초기화",
-      "오늘 찍은 도장만 지우고 처음부터 다시 찍을까요?<br>(모아둔 코인은 그대로 유지돼요)",
+      "오늘 찍은 도장만 지우고 처음부터 다시 찍을까요?<br>(모아둔 코인과 포켓몬은 그대로 유지돼요)",
       '<span class="m-btn" onclick="closeModal()">취소</span>' +
       '<span class="m-btn primary" onclick="doResetToday(\'' + kid + '\')">초기화</span>'
     );
@@ -1078,22 +1236,137 @@ html, body {
     closeModal();
   };
 
-  /* ===== 월별 / 연도별 기록 기능 ===== */
-  window.switchView = function (view) {
-    if (view === "today") {
-      document.getElementById("todayView").style.display = "block";
-      document.getElementById("historyView").style.display = "none";
-      document.getElementById("tabToday").className = "nav-tab active";
-      document.getElementById("tabHist").className = "nav-tab";
-    } else {
-      document.getElementById("todayView").style.display = "none";
-      document.getElementById("historyView").style.display = "block";
-      document.getElementById("tabToday").className = "nav-tab";
-      document.getElementById("tabHist").className = "nav-tab active";
-      renderHistory();
+  /* ===== 포켓몬 뽑기 & 도감 ===== */
+  function tierLabel(tier) {
+    if (tier === "legend") return '<span class="rarity-tag r-legend">👑 전설</span>';
+    if (tier === "rare") return '<span class="rarity-tag r-rare">💎 희귀</span>';
+    return '<span class="rarity-tag r-common">⭐ 일반</span>';
+  }
+
+  function pickRandomPokemon() {
+    var r = Math.random() * 100;
+    var targetTier = "common";
+    if (r < 8) {
+      targetTier = "legend";
+    } else if (r < 30) {
+      targetTier = "rare";
     }
+    var pool = [];
+    var i;
+    for (i = 0; i < POKEMON_LIST.length; i++) {
+      if (POKEMON_LIST[i].tier === targetTier) {
+        pool.push(POKEMON_LIST[i]);
+      }
+    }
+    var idx = Math.floor(Math.random() * pool.length);
+    return pool[idx];
+  }
+
+  window.drawPokemon = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var coins = getCoins(kid);
+    if (coins < DRAW_COST) {
+      showModal(
+        "🔴 코인이 부족해요!",
+        kName + "의 현재 코인은 <b>" + coins + " 코인</b>이에요.<br>포켓몬 뽑기는 <b>" + DRAW_COST + " 코인</b>이 필요합니다!<br>오늘 미션을 완료하고 +200코인을 모아 봐요! 💪",
+        '<span class="m-btn primary" onclick="closeModal()">알겠어요</span>'
+      );
+      return;
+    }
+
+    setCoins(kid, coins - DRAW_COST);
+    var p = pickRandomPokemon();
+    var dex = getPokeDex(kid);
+    var pid = "" + p.id;
+    var isNew = !dex[pid];
+    dex[pid] = (dex[pid] || 0) + 1;
+    setPokeDex(kid, dex);
+
+    renderKid(kid);
+    if (pokeKid === kid) renderPokeView();
+
+    var badge = isNew ? "✨ <b>NEW! 도감에 새로 등록됐어요!</b>" : "🎉 또 만났어요! (총 <b>" + dex[pid] + "마리</b> 보유)";
+    var html = '<div style="margin:6px 0;">' + tierLabel(p.tier) + '</div>';
+    html += '<img src="poke/' + p.id + '.png" width="96" height="96" style="image-rendering:pixelated;" alt="' + p.name + '">';
+    html += '<div style="font-size:18px;font-weight:800;color:#4A3B32;margin:4px 0;">' + p.name + '</div>';
+    html += '<div>' + badge + '</div>';
+    html += '<div style="margin-top:6px;font-size:12px;">남은 코인: <b>' + getCoins(kid) + ' 코인</b></div>';
+
+    showModal(
+      "🔴 몬스터볼에서 짜잔!",
+      html,
+      '<span class="m-btn" onclick="drawPokemon(\'' + kid + '\')">한 번 더 뽑기</span>' +
+      '<span class="m-btn primary" onclick="closeModal()">좋아!</span>'
+    );
   };
 
+  window.drawCurrentPoke = function () {
+    drawPokemon(pokeKid);
+  };
+
+  window.setPokeKid = function (kid) {
+    pokeKid = kid;
+    renderPokeView();
+  };
+
+  function renderPokeView() {
+    document.getElementById("pokeKid_jiwon").className = "pill-btn" + (pokeKid === "jiwon" ? " active-jiwon" : "");
+    document.getElementById("pokeKid_jiho").className = "pill-btn" + (pokeKid === "jiho" ? " active-jiho" : "");
+
+    var dex = getPokeDex(pokeKid);
+    var ownedKinds = 0;
+    var i;
+    var html = "";
+    for (i = 0; i < POKEMON_LIST.length; i++) {
+      var p = POKEMON_LIST[i];
+      var cnt = dex["" + p.id] || 0;
+      if (cnt > 0) ownedKinds++;
+      var cls = "poke-cell " + (cnt > 0 ? "owned-" + p.tier : "locked");
+      html += '<div class="poke-cell-wrap">';
+      html += '<div class="' + cls + '" onclick="openPokeDetail(' + p.id + ')">';
+      html += '<div>' + tierLabel(p.tier) + '</div>';
+      html += '<img class="poke-img" src="poke/' + p.id + '.png" width="64" height="64" alt="">';
+      html += '<div class="poke-name">' + (cnt > 0 ? p.name : "???") + '</div>';
+      html += '<div class="poke-meta">' + (cnt > 0 ? cnt + "마리" : "미발견") + '</div>';
+      html += '</div></div>';
+    }
+    document.getElementById("pokeGrid").innerHTML = html;
+    document.getElementById("pokeStatsText").innerHTML = "도감 " + ownedKinds + " / " + POKEMON_LIST.length + "종 · 보유 💰 " + getCoins(pokeKid);
+  }
+
+  window.openPokeDetail = function (id) {
+    var dex = getPokeDex(pokeKid);
+    var cnt = dex["" + id] || 0;
+    if (cnt <= 0) return;
+    var p = null;
+    var i;
+    for (i = 0; i < POKEMON_LIST.length; i++) {
+      if (POKEMON_LIST[i].id === id) { p = POKEMON_LIST[i]; break; }
+    }
+    if (!p) return;
+    var kName = pokeKid === "jiwon" ? "지원" : "지호";
+    var html = '<div style="margin:6px 0;">' + tierLabel(p.tier) + '</div>';
+    html += '<img src="poke/' + p.id + '.png" width="96" height="96" style="image-rendering:pixelated;" alt="' + p.name + '">';
+    html += '<div style="font-size:17px;font-weight:800;color:#4A3B32;margin:6px 0;">' + p.name + '</div>';
+    html += '<div>' + kName + '의 도감에 <b>' + cnt + '마리</b> 있어요!</div>';
+    showModal("🐾 포켓몬 도감", html, '<span class="m-btn primary" onclick="closeModal()">닫기</span>');
+  };
+
+  /* ===== 화면 전환 ===== */
+  window.switchView = function (view) {
+    document.getElementById("todayView").style.display = view === "today" ? "block" : "none";
+    document.getElementById("pokeView").style.display = view === "poke" ? "block" : "none";
+    document.getElementById("historyView").style.display = view === "history" ? "block" : "none";
+
+    document.getElementById("tabToday").className = "nav-tab" + (view === "today" ? " active" : "");
+    document.getElementById("tabPoke").className = "nav-tab" + (view === "poke" ? " active" : "");
+    document.getElementById("tabHist").className = "nav-tab" + (view === "history" ? " active" : "");
+
+    if (view === "poke") renderPokeView();
+    if (view === "history") renderHistory();
+  };
+
+  /* ===== 월별 / 연도별 기록 기능 ===== */
   window.setHistKid = function (kid) {
     histState.kid = kid;
     renderHistory();
