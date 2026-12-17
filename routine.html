@@ -46,18 +46,18 @@ html, body {
 .topbar-left {
   display: table-cell;
   vertical-align: middle;
-  width: 34%;
+  width: 26%;
 }
 .topbar-mid {
   display: table-cell;
   vertical-align: middle;
-  width: 34%;
+  width: 43%;
   text-align: center;
 }
 .topbar-right {
   display: table-cell;
   vertical-align: middle;
-  width: 32%;
+  width: 31%;
   text-align: right;
 }
 .today-date {
@@ -129,11 +129,12 @@ html, body {
   -webkit-border-radius: 12px;
   border-radius: 12px;
   border: 1.5px solid #EADBC9;
+  white-space: nowrap;
 }
 .nav-tab {
   display: inline-block;
-  padding: 6px 9px;
-  font-size: 12px;
+  padding: 6px 7px;
+  font-size: 11.5px;
   font-weight: 800;
   color: #7D6457;
   -webkit-border-radius: 9px;
@@ -802,6 +803,405 @@ html, body {
   max-height: 220px;
   overflow-y: auto;
 }
+
+/* 코인 적립 / 사용 내역 */
+.coin-log-empty {
+  text-align: center;
+  padding: 26px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #A89486;
+  line-height: 1.6;
+}
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.log-table th {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #8C7062;
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 2px solid #EFE2D6;
+}
+.log-td {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5C4338;
+  padding: 8px 8px;
+  border-bottom: 1px dashed #EFE2D6;
+  vertical-align: middle;
+  word-break: break-all;
+}
+.log-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9A8478;
+}
+.log-plus { color: #1E8E3E; font-weight: 800; }
+.log-minus { color: #D93025; font-weight: 800; }
+
+/* 저금통 모달 미니 내역 */
+.coin-modal-bal {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5C4338;
+  margin-bottom: 8px;
+}
+.mini-log-title {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #9C7B5E;
+  margin: 4px 0 2px 0;
+}
+.mini-log {
+  border-top: 1.5px dashed #EFE2D6;
+  margin-bottom: 4px;
+}
+.mini-log-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-bottom: 1px dashed #F1E7DD;
+}
+.mini-log-date {
+  display: table-cell;
+  width: 84px;
+  vertical-align: middle;
+  padding: 5px 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9A8478;
+  text-align: left;
+}
+.mini-log-txt {
+  display: table-cell;
+  vertical-align: middle;
+  padding: 5px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5C4338;
+  text-align: left;
+  word-break: break-all;
+}
+.mini-log-delta {
+  display: table-cell;
+  width: 48px;
+  vertical-align: middle;
+  padding: 5px 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: right;
+}
+.mini-log-empty {
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #A89486;
+}
+
+/* 엄마 전용 관리 (비밀번호) */
+.pw-input {
+  display: block;
+  width: 160px;
+  margin: 8px auto 4px auto;
+  padding: 8px 10px;
+  border: 2px solid #E5D4C3;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 6px;
+  color: #4A3B32;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background-color: #FFFDF8;
+}
+.pw-err {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #D93025;
+}
+.admin-kid-row {
+  margin-bottom: 8px;
+}
+.admin-balance {
+  font-size: 14px;
+  font-weight: 800;
+  color: #5C4338;
+  margin-bottom: 6px;
+}
+.admin-notice {
+  display: inline-block;
+  background-color: #FFF7D6;
+  border: 1.5px solid #F2CB57;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7A5200;
+  margin-bottom: 6px;
+}
+.admin-box {
+  text-align: left;
+  background-color: #FAF6F2;
+  border: 1.5px solid #EFE2D6;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-top: 8px;
+}
+.admin-box-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8C7062;
+  margin-bottom: 6px;
+}
+.admin-quick {
+  display: inline-block;
+  background-color: #FFFFFF;
+  border: 1.5px solid #E5D4C3;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7D6457;
+  cursor: pointer;
+  margin-right: 4px;
+  margin-bottom: 5px;
+}
+.admin-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 7px 9px;
+  border: 1.5px solid #E5D4C3;
+  -webkit-border-radius: 9px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4A3B32;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background-color: #FFFFFF;
+}
+
+/* ===== 스마트폰(세로 화면 700px 이하) 대응 — iPad 1 가로(1024px)에는 적용 안 됨 ===== */
+@media screen and (max-width: 700px) {
+  .wrap {
+    padding: 8px 8px 14px 8px;
+  }
+  /* 상단 헤더: 날짜 → 탭 → 날씨 세로 배치 */
+  .topbar {
+    display: block;
+    padding: 8px 10px;
+  }
+  .topbar-left,
+  .topbar-mid,
+  .topbar-right {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  .topbar-mid {
+    margin: 6px 0;
+  }
+  .today-date {
+    font-size: 15px;
+  }
+  .nav-tabs {
+    white-space: normal;
+  }
+  .nav-tab {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  /* 엄마 메모 */
+  .mom-memo {
+    display: block;
+    padding: 8px 10px;
+  }
+  .mom-memo-lbl,
+  .mom-memo-txt,
+  .mom-memo-edit {
+    display: block;
+    width: auto;
+    text-align: left;
+  }
+  .mom-memo-edit {
+    margin-top: 2px;
+  }
+
+  /* 지원 / 지호 가로 2분할 → 위아래 세로 배치 */
+  .board-table,
+  .col-left,
+  .col-right {
+    display: block;
+    width: 100%;
+  }
+  .col-left {
+    padding-right: 0;
+    margin-bottom: 10px;
+  }
+  .col-right {
+    padding-left: 0;
+  }
+  .kid-card {
+    padding: 10px 10px 11px 10px;
+  }
+  .kid-head {
+    display: block;
+  }
+  .kid-char {
+    display: inline-block;
+    width: 46px;
+    vertical-align: middle;
+  }
+  .kid-char svg {
+    width: 42px;
+    height: 42px;
+  }
+  .kid-info {
+    display: inline-block;
+    width: 70%;
+    padding-left: 6px;
+    vertical-align: middle;
+  }
+  .kid-coin-cell {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-top: 6px;
+  }
+  .kid-name {
+    font-size: 17px;
+  }
+  .task-btn {
+    height: auto;
+    min-height: 42px;
+  }
+
+  /* 서브 뷰 툴바 세로 배치 */
+  .panel-card {
+    padding: 10px 10px 12px 10px;
+  }
+  .toolbar-row,
+  .tb-left,
+  .tb-center,
+  .tb-right {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  .tb-center {
+    margin: 6px 0 0 0;
+    text-align: left;
+  }
+  .tb-right {
+    text-align: left;
+    margin-top: 4px;
+  }
+  .pill-btn {
+    margin-bottom: 4px;
+  }
+
+  /* 요약 박스 2 x 2 */
+  .sum-row {
+    display: block;
+  }
+  .sum-box {
+    display: inline-block;
+    width: 50%;
+    padding: 0 3px 6px 3px;
+    vertical-align: top;
+  }
+  .sum-lbl {
+    font-size: 11px;
+  }
+  .sum-val {
+    font-size: 15px;
+  }
+
+  /* 포켓몬 도감 6열 → 3열 */
+  .poke-cell-wrap {
+    width: 33.333%;
+  }
+  .poke-img {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* 연도별 카드 4열 → 2열 */
+  .month-card-wrap {
+    width: 50%;
+  }
+
+  /* 기록 달력 */
+  .cal-table {
+    border-spacing: 2px;
+  }
+  .cal-table th {
+    font-size: 10px;
+  }
+  .cal-cell {
+    height: 48px;
+    padding: 3px 2px;
+  }
+  .cal-day {
+    font-size: 11px;
+  }
+  .cal-badge {
+    font-size: 9px;
+    word-break: break-all;
+  }
+  .detail-tags {
+    max-height: 180px;
+  }
+
+  /* 코인 내역 표 */
+  .log-table {
+    table-layout: auto;
+  }
+  .log-table th {
+    font-size: 10px;
+    padding: 4px 3px;
+  }
+  .log-td {
+    font-size: 11px;
+    padding: 6px 3px;
+  }
+  .log-time {
+    font-size: 9.5px;
+  }
+  .coin-log-empty {
+    padding: 18px 6px;
+    font-size: 12px;
+  }
+
+  /* 모달 */
+  .modal-box {
+    width: 92%;
+    max-width: 390px;
+    margin: 30px auto 0 auto;
+    padding: 14px 12px 12px 12px;
+  }
+  .m-btn {
+    font-size: 12.5px;
+    padding: 8px 11px;
+  }
+  .admin-notice {
+    display: block;
+  }
+  .pw-input {
+    width: 140px;
+  }
+}
 </style>
 </head>
 <body>
@@ -817,6 +1217,7 @@ html, body {
         <span class="nav-tab active" id="tabToday" onclick="switchView('today')">📋 오늘 도장</span>
         <span class="nav-tab" id="tabPoke" onclick="switchView('poke')">🐾 포켓몬 도감</span>
         <span class="nav-tab" id="tabHist" onclick="switchView('history')">📅 기록</span>
+        <span class="nav-tab" id="tabCoin" onclick="switchView('coin')">🪙 코인 내역</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -1020,6 +1421,26 @@ html, body {
     </div>
   </div>
 
+  <!-- 4. 코인 적립 / 사용 내역 뷰 -->
+  <div id="coinView" class="sub-view">
+    <div class="panel-card">
+      <div class="toolbar-row">
+        <div class="tb-left">
+          <span class="pill-btn active-jiwon" id="coinKid_jiwon" onclick="setCoinKid('jiwon')">🌸 지원</span>
+          <span class="pill-btn" id="coinKid_jiho" onclick="setCoinKid('jiho')">💙 지호</span>
+        </div>
+        <div class="tb-center">
+          <span style="font-size:15px;font-weight:800;color:#5C4338;">🪙 코인 적립·사용 내역</span>
+        </div>
+        <div class="tb-right">
+          <span class="pill-btn active-mode" onclick="openMomAdmin()">🔐 엄마 관리</span>
+        </div>
+      </div>
+      <div class="sum-row" id="coinLogSummary"></div>
+      <div id="coinLogBody"></div>
+    </div>
+  </div>
+
 </div>
 
 <!-- 모달 -->
@@ -1110,6 +1531,14 @@ html, body {
     month: nowDate.getMonth() + 1
   };
   var pokeKid = "jiwon";
+  var coinKid = "jiwon";
+  var currentView = "today";
+  var COIN_LOG_MAX = 100;
+  var MOM_PW = "0114";
+  var momPendingType = "";
+  var momPendingKid = "jiwon";
+  var momAdminKid = "jiwon";
+  var momAdminNotice = "";
 
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -1141,6 +1570,66 @@ html, body {
     try {
       localStorage.setItem(key, JSON.stringify(val));
     } catch (e) {}
+  }
+
+  function escHtml(s) {
+    return ("" + s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function nowDateTime() {
+    var d = new Date();
+    return {
+      date: d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()),
+      time: pad2(d.getHours()) + ":" + pad2(d.getMinutes())
+    };
+  }
+
+  function getCoinLog(kid) {
+    var v = readStorage("routine_coin_log_" + kid, []);
+    if (!v || typeof v.length !== "number") return [];
+    return v;
+  }
+
+  function addCoinLog(kid, text, delta, balance, dateStr) {
+    var log = getCoinLog(kid);
+    var dt = nowDateTime();
+    var entry = {
+      date: dateStr ? dateStr : dt.date,
+      time: dateStr ? "" : dt.time,
+      text: "" + text,
+      delta: delta,
+      balance: balance
+    };
+    log.unshift(entry);
+    if (log.length > COIN_LOG_MAX) log = log.slice(0, COIN_LOG_MAX);
+    writeStorage("routine_coin_log_" + kid, log);
+  }
+
+  function shortLogDate(dateStr) {
+    var s = "" + dateStr;
+    if (s.length >= 10) return s.substring(5, 10);
+    return s;
+  }
+
+  function recentLogHtml(kid, limit) {
+    var log = getCoinLog(kid);
+    if (!log.length) return '<div class="mini-log-empty">아직 코인 내역이 없어요.</div>';
+    var html = '<div class="mini-log">';
+    var n = log.length < limit ? log.length : limit;
+    var i;
+    for (i = 0; i < n; i++) {
+      var e = log[i];
+      var dtxt = shortLogDate(e.date) + (e.time ? " " + e.time : "");
+      var sign = e.delta > 0 ? "+" : "";
+      var cls = e.delta >= 0 ? "log-plus" : "log-minus";
+      html += '<div class="mini-log-row">';
+      html += '<div class="mini-log-date">' + escHtml(dtxt) + '</div>';
+      html += '<div class="mini-log-txt">' + escHtml(e.text) + '</div>';
+      html += '<div class="mini-log-delta ' + cls + '">' + sign + e.delta + '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
   }
 
   function getCoins(kid) {
@@ -1261,6 +1750,7 @@ html, body {
       setAwardedToday(kid, true);
       var newCoins = getCoins(kid) + 200;
       setCoins(kid, newCoins);
+      addCoinLog(kid, "오늘 미션 올클리어", 200, newCoins);
       renderKid(kid);
       var kName = kid === "jiwon" ? "지원" : "지호";
       showModal(
@@ -1277,27 +1767,168 @@ html, body {
   window.openCoinModal = function (kid) {
     var kName = kid === "jiwon" ? "지원" : "지호";
     var c = getCoins(kid);
+    var html = '<div class="coin-modal-bal">현재 보유 코인: <b>💰 ' + c + ' 코인</b></div>';
+    html += '<div class="mini-log-title">최근 내역</div>';
+    html += recentLogHtml(kid, 5);
     showModal(
       "💰 " + kName + " 코인 저금통",
-      "현재 모은 코인은 <b>" + c + " 코인</b>이에요.<br>오늘 미션을 모두 완료하면 <b>+200 코인</b>이 자동으로 쌓여요!<br>(포켓몬 뽑기 1회 = 100 코인)",
+      html,
+      '<span class="m-btn" onclick="openMomAdmin(\'' + kid + '\')">🔐 엄마 관리</span>' +
+      '<span class="m-btn" onclick="goCoinHistory(\'' + kid + '\')">🪙 내역 전체 보기</span>' +
       '<span class="m-btn primary" onclick="closeModal()">닫기</span>'
     );
   };
 
+  /* ===== 엄마 전용 관리 (비밀번호 0114) ===== */
+  function askMomPw(title, desc, type, kid, errMsg) {
+    momPendingType = type;
+    if (kid) momPendingKid = kid;
+    var html = desc || "";
+    if (errMsg) html += '<div class="pw-err">' + escHtml(errMsg) + '</div>';
+    html += '<input type="password" id="momPwInput" class="pw-input" maxlength="4" placeholder="••••" onkeydown="if(event.keyCode===13)submitMomPw()">';
+    showModal(
+      title,
+      html,
+      '<span class="m-btn" onclick="closeModal()">취소</span>' +
+      '<span class="m-btn primary" onclick="submitMomPw()">확인</span>'
+    );
+    try {
+      var inp = document.getElementById("momPwInput");
+      if (inp) inp.focus();
+    } catch (e) {}
+  }
+
+  window.submitMomPw = function () {
+    var el = document.getElementById("momPwInput");
+    var val = el ? ("" + el.value).replace(/^\s+|\s+$/g, "") : "";
+    var type = momPendingType;
+    var kid = momPendingKid;
+    if (val !== MOM_PW) {
+      if (type === "resetToday") {
+        var kName = kid === "jiwon" ? "지원" : "지호";
+        askMomPw("🔐 엄마 확인", "🔄 " + kName + " 오늘 도장을 초기화하려면 비밀번호가 필요해요.<br>(코인과 포켓몬은 그대로 유지돼요)", "resetToday", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+      } else {
+        askMomPw("🔐 엄마 전용 관리", "엄마만 쓸 수 있는 관리 기능이에요.<br>비밀번호 4자리를 입력해 주세요.", "admin", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+      }
+      return;
+    }
+    if (type === "resetToday") {
+      doResetToday(kid);
+    } else {
+      momAdminKid = kid || momAdminKid || "jiwon";
+      momAdminNotice = "";
+      renderMomAdmin();
+    }
+  };
+
+  window.openMomAdmin = function (kid) {
+    var k = kid || coinKid || "jiwon";
+    askMomPw("🔐 엄마 전용 관리", "엄마만 쓸 수 있는 관리 기능이에요.<br>비밀번호 4자리를 입력해 주세요.", "admin", k, "");
+  };
+
+  window.setMomAdminKid = function (kid) {
+    momAdminKid = kid;
+    momAdminNotice = "";
+    renderMomAdmin();
+  };
+
+  window.momQuick = function (v) {
+    var el = document.getElementById("momCoinAmount");
+    if (el) el.value = "" + v;
+  };
+
+  window.momApplyCoin = function (sign) {
+    var kid = momAdminKid;
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var amtEl = document.getElementById("momCoinAmount");
+    var reasonEl = document.getElementById("momCoinReason");
+    var raw = amtEl ? ("" + amtEl.value).replace(/[^0-9]/g, "") : "";
+    var amt = parseInt(raw, 10);
+    if (!raw || isNaN(amt) || amt <= 0) {
+      momAdminNotice = "⚠️ 금액을 숫자로 입력해 주세요.";
+      renderMomAdmin();
+      return;
+    }
+    var reason = reasonEl ? ("" + reasonEl.value).replace(/^\s+|\s+$/g, "") : "";
+    var cur = getCoins(kid);
+    if (sign < 0 && amt > cur) {
+      momAdminNotice = "⚠️ " + kName + "의 보유 코인(" + cur + "코인)보다 많이 차감할 수 없어요.";
+      renderMomAdmin();
+      return;
+    }
+    var delta = sign > 0 ? amt : -amt;
+    var after = cur + delta;
+    setCoins(kid, after);
+    addCoinLog(kid, "엄마 관리: " + (reason ? reason : (sign > 0 ? "코인 적립" : "코인 차감")), delta, after);
+    renderKid(kid);
+    if (currentView === "coin") renderCoinView();
+    momAdminNotice = "✅ " + kName + " 코인 " + (delta > 0 ? "+" : "") + delta + " 반영! (현재 " + after + " 코인)";
+    renderMomAdmin();
+  };
+
+  window.momResetKid = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    setDoneMap(kid, {});
+    renderKid(kid);
+    momAdminNotice = "✅ " + kName + " 오늘 도장을 초기화했어요. (코인·포켓몬 유지)";
+    renderMomAdmin();
+  };
+
+  function renderMomAdmin() {
+    var kid = momAdminKid;
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var c = getCoins(kid);
+    var html = "";
+    html += '<div class="admin-kid-row">';
+    html += '<span class="pill-btn' + (kid === "jiwon" ? " active-jiwon" : "") + '" onclick="setMomAdminKid(\'jiwon\')">🌸 지원</span>';
+    html += '<span class="pill-btn' + (kid === "jiho" ? " active-jiho" : "") + '" onclick="setMomAdminKid(\'jiho\')">💙 지호</span>';
+    html += '</div>';
+    html += '<div class="admin-balance">' + kName + ' 현재 코인: <b>💰 ' + c + ' 코인</b></div>';
+    if (momAdminNotice) {
+      html += '<div class="admin-notice">' + escHtml(momAdminNotice) + '</div>';
+    }
+    html += '<div class="admin-box">';
+    html += '<div class="admin-box-title">💰 코인 조정 (사유와 함께 기록돼요)</div>';
+    html += '<div>';
+    html += '<span class="admin-quick" onclick="momQuick(50)">+50</span>';
+    html += '<span class="admin-quick" onclick="momQuick(100)">+100</span>';
+    html += '<span class="admin-quick" onclick="momQuick(200)">+200</span>';
+    html += '<span class="admin-quick" onclick="momQuick(500)">+500</span>';
+    html += '</div>';
+    html += '<input type="text" id="momCoinAmount" class="admin-input" placeholder="금액 (숫자만)" maxlength="6">';
+    html += '<input type="text" id="momCoinReason" class="admin-input" placeholder="사유 (예: 심부름 칭찬, 약속 어김)" maxlength="30">';
+    html += '<span class="m-btn primary" onclick="momApplyCoin(1)">+ 적립</span>';
+    html += '<span class="m-btn" onclick="momApplyCoin(-1)">- 차감</span>';
+    html += '</div>';
+    html += '<div class="admin-box">';
+    html += '<div class="admin-box-title">🔄 오늘 도장 초기화</div>';
+    html += '<span class="m-btn" onclick="momResetKid(\'jiwon\')">지원 초기화</span>';
+    html += '<span class="m-btn" onclick="momResetKid(\'jiho\')">지호 초기화</span>';
+    html += '</div>';
+    showModal("🔐 엄마 전용 관리", html, '<span class="m-btn primary" onclick="closeModal()">닫기</span>');
+  }
+
   window.resetToday = function (kid) {
     var kName = kid === "jiwon" ? "지원" : "지호";
-    showModal(
-      "🔄 " + kName + " 오늘 도장 초기화",
-      "오늘 찍은 도장만 지우고 처음부터 다시 찍을까요?<br>(모아둔 코인과 포켓몬은 그대로 유지돼요)",
-      '<span class="m-btn" onclick="closeModal()">취소</span>' +
-      '<span class="m-btn primary" onclick="doResetToday(\'' + kid + '\')">초기화</span>'
+    askMomPw(
+      "🔐 엄마 확인",
+      "🔄 " + kName + " 오늘 도장을 초기화하려면 비밀번호가 필요해요.<br>(코인과 포켓몬은 그대로 유지돼요)",
+      "resetToday",
+      kid,
+      ""
     );
   };
 
   window.doResetToday = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
     setDoneMap(kid, {});
     renderKid(kid);
-    closeModal();
+    if (currentView === "coin") renderCoinView();
+    showModal(
+      "🔄 " + kName + " 오늘 도장 초기화 완료",
+      "오늘 찍은 도장을 모두 지웠어요.<br>이제 처음부터 다시 찍을 수 있어요!",
+      '<span class="m-btn primary" onclick="closeModal()">확인</span>'
+    );
   };
 
   /* ===== 포켓몬 뽑기 & 도감 ===== */
@@ -1340,6 +1971,7 @@ html, body {
 
     setCoins(kid, coins - DRAW_COST);
     var p = pickRandomPokemon();
+    addCoinLog(kid, "포켓몬 뽑기 - " + p.name, -DRAW_COST, coins - DRAW_COST);
     var dex = getPokeDex(kid);
     var pid = "" + p.id;
     var isNew = !dex[pid];
@@ -1418,16 +2050,20 @@ html, body {
 
   /* ===== 화면 전환 ===== */
   window.switchView = function (view) {
+    currentView = view;
     document.getElementById("todayView").style.display = view === "today" ? "block" : "none";
     document.getElementById("pokeView").style.display = view === "poke" ? "block" : "none";
     document.getElementById("historyView").style.display = view === "history" ? "block" : "none";
+    document.getElementById("coinView").style.display = view === "coin" ? "block" : "none";
 
     document.getElementById("tabToday").className = "nav-tab" + (view === "today" ? " active" : "");
     document.getElementById("tabPoke").className = "nav-tab" + (view === "poke" ? " active" : "");
     document.getElementById("tabHist").className = "nav-tab" + (view === "history" ? " active" : "");
+    document.getElementById("tabCoin").className = "nav-tab" + (view === "coin" ? " active" : "");
 
     if (view === "poke") renderPokeView();
     if (view === "history") renderHistory();
+    if (view === "coin") renderCoinView();
   };
 
   /* ===== 월별 / 연도별 기록 기능 ===== */
@@ -1595,6 +2231,66 @@ html, body {
     document.getElementById("histBody").innerHTML = cardsHtml;
   }
 
+  /* ===== 코인 적립 / 사용 내역 ===== */
+  window.setCoinKid = function (kid) {
+    coinKid = kid;
+    renderCoinView();
+  };
+
+  window.goCoinHistory = function (kid) {
+    if (kid) coinKid = kid;
+    closeModal();
+    switchView("coin");
+  };
+
+  function renderCoinView() {
+    document.getElementById("coinKid_jiwon").className = "pill-btn" + (coinKid === "jiwon" ? " active-jiwon" : "");
+    document.getElementById("coinKid_jiho").className = "pill-btn" + (coinKid === "jiho" ? " active-jiho" : "");
+
+    var log = getCoinLog(coinKid);
+    var earned = 0;
+    var used = 0;
+    var i;
+    for (i = 0; i < log.length; i++) {
+      var d = log[i].delta;
+      if (typeof d !== "number") continue;
+      if (d > 0) earned += d;
+      else if (d < 0) used += (0 - d);
+    }
+
+    var sumHtml = "";
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">현재 보유 코인</div><div class="sum-val">💰 ' + getCoins(coinKid) + '</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">적립 합계</div><div class="sum-val" style="color:#1E8E3E;">+' + earned + '</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">사용 합계</div><div class="sum-val" style="color:#D93025;">-' + used + '</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">기록 건수</div><div class="sum-val">' + log.length + '건</div></div></div>';
+    document.getElementById("coinLogSummary").innerHTML = sumHtml;
+
+    if (!log.length) {
+      document.getElementById("coinLogBody").innerHTML = '<div class="coin-log-empty">아직 코인 적립·사용 내역이 없어요.<br>오늘 미션을 모두 완료하면 +200코인이 쌓여요!</div>';
+      return;
+    }
+
+    var html = '<table class="log-table"><thead><tr>';
+    html += '<th style="width:23%;">날짜 · 시각</th>';
+    html += '<th>내용</th>';
+    html += '<th style="width:13%;text-align:right;">변동</th>';
+    html += '<th style="width:16%;text-align:right;">남은 코인</th>';
+    html += '</tr></thead><tbody>';
+    for (i = 0; i < log.length; i++) {
+      var e = log[i];
+      var sign = e.delta > 0 ? "+" : "";
+      var cls = e.delta >= 0 ? "log-plus" : "log-minus";
+      html += '<tr>';
+      html += '<td class="log-td"><b>' + escHtml(e.date) + '</b>' + (e.time ? '<br><span class="log-time">' + escHtml(e.time) + '</span>' : '') + '</td>';
+      html += '<td class="log-td">' + escHtml(e.text) + '</td>';
+      html += '<td class="log-td ' + cls + '" style="text-align:right;">' + sign + e.delta + '</td>';
+      html += '<td class="log-td" style="text-align:right;">' + e.balance + '</td>';
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById("coinLogBody").innerHTML = html;
+  }
+
   window.openDayDetail = function (kid, dateStr) {
     var kName = kid === "jiwon" ? "지원" : "지호";
     var map = getDoneMapByDate(kid, dateStr);
@@ -1682,6 +2378,35 @@ html, body {
     setPokeDex("jiwon", {});
     setPokeDex("jiho", {});
     writeStorage("routine_reset_v20261217_2", true);
+  }
+
+  /* ===== 1회성 보정 (2026-12-18): 지원이 오늘 리셋 + 어제(12-17) 코인 +200 ===== */
+  if (!readStorage("routine_fix_v20261218_1", false)) {
+    var fixKids = ["jiwon", "jiho"];
+    var fi;
+    for (fi = 0; fi < fixKids.length; fi++) {
+      var fk = fixKids[fi];
+      var cBefore = getCoins(fk);
+      var cAfter = cBefore + 200;
+      setCoins(fk, cAfter);
+      writeStorage("routine_award_" + fk + "_2026-12-17", true);
+      addCoinLog(fk, "어제(12/17) 미션 완료", 200, cAfter, "2026-12-17");
+    }
+
+    // 지원이 오늘(12-18) 도장 및 보상 상태 초기화
+    var jwAwardKey = "routine_award_jiwon_2026-12-18";
+    var hadJwAwardToday = readStorage(jwAwardKey, false) === true;
+    writeStorage("routine_done_jiwon_2026-12-18", {});
+    writeStorage(jwAwardKey, false);
+    if (hadJwAwardToday) {
+      var jwBefore = getCoins("jiwon");
+      var jwAfter = jwBefore - 200;
+      if (jwAfter < 0) jwAfter = 0;
+      setCoins("jiwon", jwAfter);
+      addCoinLog("jiwon", "오늘(12/18) 올클리어 보상 초기화", jwAfter - jwBefore, jwAfter);
+    }
+
+    writeStorage("routine_fix_v20261218_1", true);
   }
 
   renderDateLabel();
