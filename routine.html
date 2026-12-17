@@ -133,8 +133,8 @@ html, body {
 }
 .nav-tab {
   display: inline-block;
-  padding: 6px 7px;
-  font-size: 11.5px;
+  padding: 6px 5px;
+  font-size: 11px;
   font-weight: 800;
   color: #7D6457;
   -webkit-border-radius: 9px;
@@ -991,6 +991,177 @@ html, body {
   background-color: #FFFFFF;
 }
 
+/* ===== 📚 우리집 서재 (읽은 책 · 푼 문제지 → 코인 지급) ===== */
+.lib-guide {
+  background-color: #FFF8E7;
+  border: 1.5px solid #F0DCA8;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A6100;
+  line-height: 1.45;
+  margin-bottom: 13px;
+}
+.lib-stat {
+  font-size: 14px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.lib-shelf-head {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 2px 0 7px 0;
+}
+.lib-shelf-title {
+  display: table-cell;
+  vertical-align: middle;
+  font-size: 15px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.lib-shelf-count {
+  display: table-cell;
+  width: 46%;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #8C7062;
+}
+.lib-grid {
+  font-size: 0;
+  overflow: hidden;
+}
+.lib-item {
+  display: inline-block;
+  width: 49.9%;
+  padding: 0 5px 10px 5px;
+  vertical-align: top;
+}
+.lib-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #EFE2D6;
+  border-left: 7px solid #DCCFC1;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 9px 11px 10px 10px;
+  min-height: 92px;
+}
+.lib-card.b1 { border-left-color: #E8A33D; }
+.lib-card.b2 { border-left-color: #4A9FDB; }
+.lib-card.b3 { border-left-color: #E87A9C; }
+.lib-card.b4 { border-left-color: #5FB36F; }
+.lib-card.b5 { border-left-color: #8E78D0; }
+.lib-card.b6 { border-left-color: #4BB8AE; }
+.lib-card.b7 { border-left-color: #E08A56; }
+.lib-card.b8 { border-left-color: #A08468; }
+.lib-card.given {
+  background-color: #F8F7F4;
+  border-top-color: #E8E3DC;
+  border-right-color: #E8E3DC;
+  border-bottom-color: #E8E3DC;
+}
+.lib-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #4A3B32;
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+.lib-card.given .lib-title {
+  color: #8B8078;
+}
+.lib-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8C7062;
+  margin-top: 3px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+.lib-tags {
+  margin-top: 5px;
+}
+.lib-cat {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  -webkit-border-radius: 6px;
+  border-radius: 6px;
+  margin-right: 5px;
+}
+.lib-cat.b1 { background-color: #FFF0D6; color: #8A5A00; }
+.lib-cat.b2 { background-color: #E3F1FF; color: #1B5E93; }
+.lib-cat.b3 { background-color: #FFE6EE; color: #A23355; }
+.lib-cat.b4 { background-color: #E4F7E7; color: #1F6B33; }
+.lib-cat.b5 { background-color: #EFE7FF; color: #5A3D99; }
+.lib-cat.b6 { background-color: #E0F7F5; color: #1F6C66; }
+.lib-cat.b7 { background-color: #FFEDE3; color: #9A4B21; }
+.lib-cat.b8 { background-color: #F1EAE1; color: #6B5645; }
+.lib-date {
+  font-size: 10px;
+  font-weight: 700;
+  color: #A08C7E;
+}
+.lib-act {
+  margin-top: 7px;
+}
+.lib-coin-btn {
+  display: inline-block;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background-color: #FFF3C4;
+  border: 1.5px solid #F2CB57;
+  color: #704900;
+  cursor: pointer;
+}
+.lib-coin-btn:active {
+  background-color: #FFE284;
+}
+.lib-coin-btn.work {
+  background-color: #E7F4FF;
+  border-color: #64B5F6;
+  color: #20639B;
+}
+.lib-coin-btn.work:active {
+  background-color: #D3EBFF;
+}
+.lib-done {
+  display: inline-block;
+  padding: 9px 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1E8E3E;
+}
+.lib-plank {
+  height: 10px;
+  background-color: #E9D6BE;
+  border-top: 2px solid #F8EDE1;
+  border-bottom: 2px solid #C9AE8D;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  margin: -4px 0 18px 0;
+}
+.lib-empty {
+  background-color: #FAF6F2;
+  border: 1.5px dashed #E5D4C3;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 16px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #9A8677;
+  text-align: center;
+  line-height: 1.5;
+}
+
 /* ===== 스마트폰(세로 화면 700px 이하) 대응 — iPad 1 가로(1024px)에는 적용 안 됨 ===== */
 @media screen and (max-width: 700px) {
   .wrap {
@@ -1201,6 +1372,25 @@ html, body {
   .pw-input {
     width: 140px;
   }
+
+  /* 서재: 카드 1열 */
+  .lib-item {
+    width: 100%;
+  }
+  .lib-guide {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .lib-stat {
+    font-size: 12.5px;
+  }
+  .lib-shelf-title {
+    font-size: 14px;
+  }
+  .lib-shelf-count {
+    width: 42%;
+    font-size: 11px;
+  }
 }
 </style>
 </head>
@@ -1218,6 +1408,7 @@ html, body {
         <span class="nav-tab" id="tabPoke" onclick="switchView('poke')">🐾 포켓몬 도감</span>
         <span class="nav-tab" id="tabHist" onclick="switchView('history')">📅 기록</span>
         <span class="nav-tab" id="tabCoin" onclick="switchView('coin')">🪙 코인 내역</span>
+        <span class="nav-tab" id="tabLib" onclick="switchView('library')">📚 서재</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -1441,6 +1632,44 @@ html, body {
     </div>
   </div>
 
+  <!-- 5. 우리집 서재 (읽은 책 · 푼 문제지 → 코인 지급) 뷰 -->
+  <div id="libraryView" class="sub-view">
+    <div class="panel-card">
+      <div class="toolbar-row">
+        <div class="tb-left">
+          <span class="pill-btn active-jiwon" id="libKid_jiwon" onclick="setLibKid('jiwon')">🌸 지원</span>
+          <span class="pill-btn" id="libKid_jiho" onclick="setLibKid('jiho')">💙 지호</span>
+        </div>
+        <div class="tb-center">
+          <span class="lib-stat" id="libStats">📖 읽은 책 0권 · 📝 푼 문제지 0권</span>
+        </div>
+        <div class="tb-right">
+          <span class="lib-stat" id="libCoins" style="font-size:13px;color:#7D6457;">💰 0 코인</span>
+        </div>
+      </div>
+
+      <div class="lib-guide">📖 책 완독 +300코인 · 📝 문제지 완북 +500코인 (엄마 확인 후 지급)</div>
+
+      <div class="lib-shelf-head">
+        <div class="lib-shelf-title">📖 읽은 책 선반</div>
+        <div class="lib-shelf-count" id="libBookCount"></div>
+      </div>
+      <div class="lib-grid" id="libBookGrid"></div>
+      <div class="lib-plank"></div>
+
+      <div class="lib-shelf-head">
+        <div class="lib-shelf-title">📝 푼 문제지 선반</div>
+        <div class="lib-shelf-count" id="libWorkCount"></div>
+      </div>
+      <div class="lib-grid" id="libWorkGrid"></div>
+      <div class="lib-plank"></div>
+
+      <div class="footer" style="margin-top:2px;">
+        2026-12-18 기준 · 새 책과 문제지는 ‘📖 내가 읽었어요’·‘📚 내가 풀었어요’ 앱에 올려 주세요
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- 모달 -->
@@ -1523,6 +1752,43 @@ html, body {
     { id: 151, name: "뮤", tier: "legend" }
   ];
 
+  /* ===== 📚 우리집 서재 데이터 (2026-12-18 08:22 기준 · 내가 읽었어요 / 내가 풀었어요) ===== */
+  var LIBRARY_BOOKS = [
+    { id: "bk_e0f582c9caa5", child: "jiwon", title: "마법천자문 28 (한곳으로 모여라! 모일 회)", author: "김성재, 올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_02f4733d17d3", child: "jiwon", title: "마법천자문 27 (환하게 비추어라! 비출 조)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_acbbded071c1", child: "jiwon", title: "마법천자문 26 (포효하는 맹수! 사나울 맹)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_299f3f76dfa8", child: "jiwon", title: "마법천자문 25 (빈틈없이 막아라! 방패 순)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_fb39f9de8e6c", child: "jiwon", title: "마법천자문 24 (구석구석 찾아라! 찾을 방)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_418244bbcdb4", child: "jiwon", title: "마법천자문 23 (꼭꼭 숨겨라! 숨길 비)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_9d5f84fb0eb0", child: "jiwon", title: "마법천자문 22 (한계를 뛰어넘어라! 뛰어넘을 초)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_bc7d3f450af4", child: "jiwon", title: "마법천자문 21 (하나가 되는 마음! 마음 심)", author: "올댓스토리", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_e10787096a21", child: "jiwon", title: "마법천자문 20 (내 모든 걸 너에게! 남길 유)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_f37b7ca65577", child: "jiwon", title: "마법천자문 19 (찍어라! 도장 인)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_981fedc531d4", child: "jiwon", title: "마법천자문 18 (오라, 환상의 세계로! 꿈 몽)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_b999a187679b", child: "jiwon", title: "마법천자문 17 (거듭해서! 다시 재)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_005bd584e1b6", child: "jiwon", title: "마법천자문 16 (서로를 생각하는 마음! 정 정)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_daccdf91511b", child: "jiwon", title: "마법천자문 15 (간절히 바라는 마음! 바랄 희)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_d1eb85712ff9", child: "jiwon", title: "마법천자문 14 (부모님을 향한 마음! 효도 효)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_47e6f4710c40", child: "jiwon", title: "마법천자문 13 (모두에게 알려라! 알릴 고)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_7f3094b89b42", child: "jiwon", title: "마법천자문 12 (끊임없는 배움! 배울 학)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_6bad80ea1dde", child: "jiwon", title: "마법천자문 11 (참는 마음! 참을 인)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_8dc0ab3ea540", child: "jiwon", title: "마법천자문 10 (강철의 주먹! 주먹 권)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_03309aa71094", child: "jiwon", title: "마법천자문 9 (믿는 마음! 믿을 신)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_8efdcf686841", child: "jiwon", title: "마법천자문 8 (타올라라! 불꽃 염)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_93cd024dab8d", child: "jiwon", title: "마법천자문 7 (쏘아라! 쏠 사)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_26c13bea3d54", child: "jiwon", title: "마법천자문 6 (지어라! 이름 명)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_c79440d1fbf6", child: "jiwon", title: "마법천자문 5 (열려라! 열 개)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_bb31ed27dcf1", child: "jiwon", title: "마법천자문 4 (울려라! 소리 음)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_791e6cf079ab", child: "jiwon", title: "마법천자문 3 (비춰라! 빛 광)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_a2a43876a7ad", child: "jiwon", title: "마법천자문 2 (솟아라! 뿔 각)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" },
+    { id: "bk_48369ed39464", child: "jiwon", title: "마법천자문 1 (불어라 바람 풍)", author: "스튜디오 시리얼", publisher: "아울북", category: "한자·학습만화", grade: "5학년", date: "2026-12-15" }
+  ];
+
+  var LIBRARY_WORKBOOKS = [
+    { id: "rec_742172ca811e", child: "jiwon", title: "디딤돌 초등수학 기본+응용 5-2", publisher: "디딤돌", subject: "수학", date: "" },
+    { id: "rec_f57e697085a4", child: "jiho", title: "탑 시크릿 시험대비 수학 1-2", publisher: "아이스크림 홈런", subject: "수학", date: "" }
+  ];
+
   var nowDate = new Date();
   var histState = {
     kid: "jiwon",
@@ -1539,6 +1805,10 @@ html, body {
   var momPendingKid = "jiwon";
   var momAdminKid = "jiwon";
   var momAdminNotice = "";
+  var LIB_BOOK_REWARD = 300;
+  var LIB_WORK_REWARD = 500;
+  var libKid = "jiwon";
+  var momPendingLib = null;
 
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -1807,6 +2077,8 @@ html, body {
       if (type === "resetToday") {
         var kName = kid === "jiwon" ? "지원" : "지호";
         askMomPw("🔐 엄마 확인", "🔄 " + kName + " 오늘 도장을 초기화하려면 비밀번호가 필요해요.<br>(코인과 포켓몬은 그대로 유지돼요)", "resetToday", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+      } else if (type === "libAward") {
+        askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib ? momPendingLib : { kind: "book", id: "", kid: kid, title: "" }), "libAward", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       } else {
         askMomPw("🔐 엄마 전용 관리", "엄마만 쓸 수 있는 관리 기능이에요.<br>비밀번호 4자리를 입력해 주세요.", "admin", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       }
@@ -1814,6 +2086,8 @@ html, body {
     }
     if (type === "resetToday") {
       doResetToday(kid);
+    } else if (type === "libAward") {
+      doAwardLibrary();
     } else {
       momAdminKid = kid || momAdminKid || "jiwon";
       momAdminNotice = "";
@@ -2061,6 +2335,196 @@ html, body {
     showModal("🐾 포켓몬 도감", html, '<span class="m-btn primary" onclick="closeModal()">닫기</span>');
   };
 
+  /* ===== 📚 우리집 서재 — 받은 기록 · 그리기 · 코인 지급 ===== */
+  var LIB_BAND_MAP = {
+    "한자·학습만화": "b1",
+    "수학": "b2",
+    "국어": "b3",
+    "과학": "b4",
+    "사회": "b5",
+    "영어": "b6",
+    "동화·소설": "b7",
+    "위인·역사": "b8"
+  };
+
+  function libBand(text) {
+    var t = "" + (text || "");
+    if (LIB_BAND_MAP.hasOwnProperty(t)) return LIB_BAND_MAP[t];
+    var sum = 0;
+    var i;
+    for (i = 0; i < t.length; i++) sum += t.charCodeAt(i);
+    return "b" + (sum % 8 + 1);
+  }
+
+  function libKidName(kid) {
+    return kid === "jiho" ? "지호" : "지원";
+  }
+
+  function libGivenMap(kid) {
+    var v = readStorage("routine_lib_given_" + kid, {});
+    if (!v || typeof v !== "object") return {};
+    return v;
+  }
+
+  function isLibGiven(kid, kind, id) {
+    return libGivenMap(kid)[kind + ":" + id] === true;
+  }
+
+  function markLibGiven(kid, kind, id) {
+    var m = libGivenMap(kid);
+    m[kind + ":" + id] = true;
+    writeStorage("routine_lib_given_" + kid, m);
+  }
+
+  function libItemsFor(kid, kind) {
+    var src = kind === "book" ? LIBRARY_BOOKS : LIBRARY_WORKBOOKS;
+    var out = [];
+    var i;
+    for (i = 0; i < src.length; i++) {
+      if (src[i].child === kid) out.push(src[i]);
+    }
+    return out;
+  }
+
+  function libFindItem(kid, kind, id) {
+    var items = libItemsFor(kid, kind);
+    var i;
+    for (i = 0; i < items.length; i++) {
+      if (items[i].id === id) return items[i];
+    }
+    return null;
+  }
+
+  function libCardHtml(item, kind, kid) {
+    var isBook = kind === "book";
+    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
+    var given = isLibGiven(kid, kind, item.id);
+    var tag = isBook ? (item.category || "책") : (item.subject || "문제지");
+    var band = libBand(tag);
+    var sub = [];
+    if (isBook) {
+      if (item.author) sub.push(item.author);
+      if (item.publisher) sub.push(item.publisher);
+      if (item.grade) sub.push(item.grade);
+    } else if (item.publisher) {
+      sub.push(item.publisher);
+    }
+
+    var html = '<div class="lib-item">';
+    html += '<div class="lib-card ' + band + (given ? " given" : "") + '">';
+    html += '<div class="lib-title">' + escHtml(item.title) + '</div>';
+    if (sub.length) html += '<div class="lib-sub">' + escHtml(sub.join(" · ")) + '</div>';
+    html += '<div class="lib-tags"><span class="lib-cat ' + band + '">' + escHtml(tag) + '</span>';
+    html += '<span class="lib-date">' + (item.date ? escHtml(item.date) + (isBook ? " 완독" : " 완북") : "") + '</span></div>';
+    html += '<div class="lib-act">';
+    if (given) {
+      html += '<span class="lib-done">🪙 지급됨 (+' + reward + ')</span>';
+    } else {
+      html += '<span class="lib-coin-btn' + (isBook ? "" : " work") + '" onclick="awardLibrary(\'' + kind + '\',\'' + item.id + '\')">🪙 +' + reward + ' 주기</span>';
+    }
+    html += '</div></div></div>';
+    return html;
+  }
+
+  function libGridHtml(items, kind, kid) {
+    if (!items.length) {
+      if (kind === "book") {
+        return '<div class="lib-empty">아직 등록된 책이 없어요.<br>‘📖 내가 읽었어요’ 앱에서 책 사진을 올리면 여기에 쌓여요.</div>';
+      }
+      return '<div class="lib-empty">아직 등록된 문제지가 없어요.<br>‘📚 내가 풀었어요’ 앱에서 문제지 사진을 올리면 여기에 쌓여요.</div>';
+    }
+    var html = "";
+    var i;
+    for (i = 0; i < items.length; i++) html += libCardHtml(items[i], kind, kid);
+    return html;
+  }
+
+  function renderLibrary() {
+    document.getElementById("libKid_jiwon").className = "pill-btn" + (libKid === "jiwon" ? " active-jiwon" : "");
+    document.getElementById("libKid_jiho").className = "pill-btn" + (libKid === "jiho" ? " active-jiho" : "");
+
+    var books = libItemsFor(libKid, "book");
+    var works = libItemsFor(libKid, "work");
+    var bGiven = 0;
+    var wGiven = 0;
+    var i;
+    for (i = 0; i < books.length; i++) {
+      if (isLibGiven(libKid, "book", books[i].id)) bGiven++;
+    }
+    for (i = 0; i < works.length; i++) {
+      if (isLibGiven(libKid, "work", works[i].id)) wGiven++;
+    }
+
+    document.getElementById("libStats").innerHTML = "📖 읽은 책 <b>" + books.length + "권</b> · 📝 푼 문제지 <b>" + works.length + "권</b>";
+    document.getElementById("libCoins").innerHTML = "💰 " + libKidName(libKid) + " " + getCoins(libKid) + " 코인";
+    document.getElementById("libBookCount").innerHTML = books.length + "권 · 지급 " + bGiven + "권";
+    document.getElementById("libWorkCount").innerHTML = works.length + "권 · 지급 " + wGiven + "권";
+    document.getElementById("libBookGrid").innerHTML = libGridHtml(books, "book", libKid);
+    document.getElementById("libWorkGrid").innerHTML = libGridHtml(works, "work", libKid);
+  }
+
+  window.setLibKid = function (kid) {
+    libKid = kid;
+    renderLibrary();
+  };
+
+  function libAwardDesc(p) {
+    var isBook = p.kind === "book";
+    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
+    return "‘<b>" + escHtml(p.title) + "</b>’<br>" + libKidName(p.kid) + "에게 <b>+" + reward + "코인</b>을 지급하려면 엄마 비밀번호가 필요해요.<br>코인 내역에 ‘" + (isBook ? "책 완독" : "문제지 완북") + ": " + escHtml(p.title) + "’으로 기록돼요.";
+  }
+
+  window.awardLibrary = function (kind, id) {
+    var item = libFindItem(libKid, kind, id);
+    if (!item) return;
+    if (isLibGiven(libKid, kind, id)) {
+      showModal(
+        "🪙 이미 지급한 항목이에요",
+        "‘" + escHtml(item.title) + "’은(는) 이미 코인을 지급했어요.<br>같은 책·문제지는 한 번만 지급돼요.",
+        '<span class="m-btn primary" onclick="closeModal()">확인</span>'
+      );
+      return;
+    }
+    momPendingLib = { kind: kind, id: id, kid: libKid, title: item.title };
+    askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib), "libAward", libKid, "");
+  };
+
+  function doAwardLibrary() {
+    var p = momPendingLib;
+    momPendingLib = null;
+    if (!p) {
+      closeModal();
+      return;
+    }
+    var isBook = p.kind === "book";
+    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
+    var kName = libKidName(p.kid);
+    if (isLibGiven(p.kid, p.kind, p.id)) {
+      showModal(
+        "🪙 이미 지급한 항목이에요",
+        "‘" + escHtml(p.title) + "’은(는) 이미 코인을 지급했어요.<br>같은 책·문제지는 한 번만 지급돼요.",
+        '<span class="m-btn primary" onclick="closeModal()">확인</span>'
+      );
+      return;
+    }
+    var before = getCoins(p.kid);
+    var after = before + reward;
+    setCoins(p.kid, after);
+    addCoinLog(p.kid, (isBook ? "책 완독: " : "문제지 완북: ") + p.title, reward, after);
+    markLibGiven(p.kid, p.kind, p.id);
+    if (currentView === "library") renderLibrary();
+    renderKid(p.kid);
+    if (currentView === "coin") renderCoinView();
+
+    showModal(
+      "🪙 " + kName + " +" + reward + "코인 지급!",
+      '<div style="font-size:13px;font-weight:800;color:#5C4338;margin-bottom:6px;">' + (isBook ? "📖 책 완독" : "📝 문제지 완북") + ': ' + escHtml(p.title) + '</div>' +
+      '<div>' + kName + ' 코인: <b>' + before + ' → ' + after + ' 코인</b></div>' +
+      '<div style="margin-top:4px;font-size:12px;color:#8C7062;">코인 내역에 기록했어요.</div>',
+      '<span class="m-btn primary" onclick="closeModal()">좋아!</span>'
+    );
+  }
+
   /* ===== 화면 전환 ===== */
   window.switchView = function (view) {
     currentView = view;
@@ -2068,15 +2532,18 @@ html, body {
     document.getElementById("pokeView").style.display = view === "poke" ? "block" : "none";
     document.getElementById("historyView").style.display = view === "history" ? "block" : "none";
     document.getElementById("coinView").style.display = view === "coin" ? "block" : "none";
+    document.getElementById("libraryView").style.display = view === "library" ? "block" : "none";
 
     document.getElementById("tabToday").className = "nav-tab" + (view === "today" ? " active" : "");
     document.getElementById("tabPoke").className = "nav-tab" + (view === "poke" ? " active" : "");
     document.getElementById("tabHist").className = "nav-tab" + (view === "history" ? " active" : "");
     document.getElementById("tabCoin").className = "nav-tab" + (view === "coin" ? " active" : "");
+    document.getElementById("tabLib").className = "nav-tab" + (view === "library" ? " active" : "");
 
     if (view === "poke") renderPokeView();
     if (view === "history") renderHistory();
     if (view === "coin") renderCoinView();
+    if (view === "library") renderLibrary();
   };
 
   /* ===== 월별 / 연도별 기록 기능 ===== */
