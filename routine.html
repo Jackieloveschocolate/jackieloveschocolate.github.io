@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리집 루틴">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>우리집 루틴 스탬프판 · 지원 &amp; 지호</title>
+<style>
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFF9F2;
+  color: #4A3B32;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 10px 14px 16px 14px;
+}
+
+/* 상단 헤더 */
+.topbar {
+  background-color: #FFFFFF;
+  border: 2px solid #F3E3D3;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  -webkit-box-shadow: 0 3px 10px rgba(120, 85, 60, 0.06);
+  box-shadow: 0 3px 10px rgba(120, 85, 60, 0.06);
+}
+.topbar-left {
+  display: table-cell;
+  vertical-align: middle;
+  width: 46%;
+}
+.topbar-right {
+  display: table-cell;
+  vertical-align: middle;
+  width: 54%;
+  text-align: right;
+}
+.app-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #5C4338;
+  margin: 0;
+  line-height: 1.25;
+}
+.today-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: #A07E6D;
+  margin-top: 2px;
+}
+
+/* 날씨 박스 */
+.weather-pill {
+  display: inline-block;
+  background-color: #EEF7FF;
+  border: 1.5px solid #CFE6FA;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 6px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+.weather-main {
+  font-size: 14px;
+  font-weight: 800;
+  color: #2B597F;
+  line-height: 1.3;
+}
+.weather-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5E83A3;
+  margin-top: 1px;
+}
+
+/* 가로 2분할 보드 */
+.board-table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.col-left {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  padding-right: 7px;
+}
+.col-right {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  padding-left: 7px;
+}
+
+/* 어린이 카드 */
+.kid-card {
+  background-color: #FFFFFF;
+  -webkit-border-radius: 18px;
+  border-radius: 18px;
+  padding: 12px 13px 13px 13px;
+  -webkit-box-shadow: 0 4px 12px rgba(120, 85, 60, 0.07);
+  box-shadow: 0 4px 12px rgba(120, 85, 60, 0.07);
+}
+.kid-card.jiwon {
+  border: 2.5px solid #F9C6D3;
+  background-color: #FFFDFD;
+}
+.kid-card.jiho {
+  border: 2.5px solid #B7DDF8;
+  background-color: #FCFEFF;
+}
+
+/* 카드 헤더 */
+.kid-head {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1.5px dashed #EFE2D6;
+}
+.kid-char {
+  display: table-cell;
+  width: 56px;
+  vertical-align: middle;
+}
+.kid-info {
+  display: table-cell;
+  vertical-align: middle;
+  padding-left: 8px;
+}
+.kid-coin-cell {
+  display: table-cell;
+  width: 118px;
+  vertical-align: middle;
+  text-align: right;
+}
+.kid-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #4A3B32;
+  line-height: 1.2;
+}
+.kid-msg {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8C7062;
+  margin-top: 2px;
+}
+.coin-btn {
+  display: inline-block;
+  background-color: #FFF3C4;
+  border: 2px solid #F2CB57;
+  -webkit-border-radius: 20px;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #8A5D00;
+  cursor: pointer;
+}
+.coin-btn:active {
+  background-color: #FFE793;
+}
+
+/* 진행률 바 */
+.prog-wrap {
+  margin-bottom: 10px;
+}
+.prog-top {
+  display: table;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7D6457;
+  margin-bottom: 4px;
+}
+.prog-lbl {
+  display: table-cell;
+  text-align: left;
+}
+.prog-cnt {
+  display: table-cell;
+  text-align: right;
+}
+.prog-track {
+  width: 100%;
+  height: 12px;
+  background-color: #F3EAE2;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 12px;
+  width: 0%;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+}
+.jiwon .prog-fill {
+  background-color: #F48FB1;
+}
+.jiho .prog-fill {
+  background-color: #64B5F6;
+}
+
+/* 섹션 (아침 / 저녁) */
+.sec-box {
+  margin-bottom: 9px;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 7px;
+}
+.sec-title.morning {
+  background-color: #FFF0D1;
+  color: #A05D00;
+}
+.sec-title.evening {
+  background-color: #E8E6FA;
+  color: #49428E;
+}
+
+/* 미션 버튼 그리드 (2열) */
+.task-grid {
+  width: 100%;
+  overflow: hidden;
+}
+.task-item-wrap {
+  float: left;
+  width: 50%;
+  padding: 3px;
+}
+.task-btn {
+  display: table;
+  width: 100%;
+  height: 46px;
+  background-color: #FAF6F2;
+  border: 1.5px solid #E8DCD1;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.task-btn:active {
+  background-color: #F1E7DD;
+}
+.task-btn.done.jiwon-done {
+  background-color: #FFEAF0;
+  border-color: #F48FB1;
+}
+.task-btn.done.jiho-done {
+  background-color: #E7F4FF;
+  border-color: #64B5F6;
+}
+.task-ico {
+  display: table-cell;
+  width: 24px;
+  vertical-align: middle;
+  font-size: 17px;
+  text-align: center;
+}
+.task-txt {
+  display: table-cell;
+  vertical-align: middle;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #4A3B32;
+  padding-left: 4px;
+  line-height: 1.15;
+}
+.task-btn.done .task-txt {
+  color: #7D6860;
+}
+.task-stamp {
+  display: table-cell;
+  width: 26px;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 16px;
+}
+
+/* 올클리어 배지 */
+.clear-banner {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background-color: #FFF5C8;
+  border: 2px solid #F2C94C;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #8A5D00;
+}
+.clear-banner.show {
+  display: block;
+}
+
+/* 하단 바 */
+.footer {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #9A8478;
+}
+.footer-btn {
+  display: inline-block;
+  background-color: #FFFFFF;
+  border: 1px solid #DFCFC0;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7D6457;
+  cursor: pointer;
+  margin: 0 4px;
+}
+
+/* 코인 관리 & 축하 모달 */
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(50, 35, 25, 0.45);
+  z-index: 999;
+}
+.modal-bg.show {
+  display: block;
+}
+.modal-box {
+  width: 340px;
+  margin: 120px auto 0 auto;
+  background-color: #FFFFFF;
+  border: 3px solid #F3D19C;
+  -webkit-border-radius: 20px;
+  border-radius: 20px;
+  padding: 18px 18px 16px 18px;
+  text-align: center;
+  -webkit-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #5C4338;
+  margin-bottom: 6px;
+}
+.modal-desc {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7D6457;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+.m-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 4px;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid #E5D4C3;
+  background-color: #FAF6F2;
+  color: #5C4338;
+}
+.m-btn.primary {
+  background-color: #FFE082;
+  border-color: #F2C94C;
+  color: #704900;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 상단 헤더 -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="app-title">🌟 우리집 치이카와 루틴 스탬프판</div>
+      <div class="today-date" id="todayLabel">오늘 날짜 불러오는 중...</div>
+    </div>
+    <div class="topbar-right">
+      <!-- ===== ROUTINE-WEATHER-START ===== -->
+      <div class="weather-pill" data-block="routine-weather">
+        <div class="weather-main">☁️ 평택시 7°C (체감 -1°C) · 흐림</div>
+        <div class="weather-sub">최저 5°C / 최고 7°C · 미세먼지 좋음 · 따뜻한 외투 챙기기!</div>
+      </div>
+      <!-- ===== ROUTINE-WEATHER-END ===== -->
+    </div>
+  </div>
+
+  <!-- 가로 2분할 보드 -->
+  <div class="board-table">
+
+    <!-- 왼쪽: 지원 -->
+    <div class="col-left">
+      <div class="kid-card jiwon">
+        <div class="kid-head">
+          <div class="kid-char">
+            <!-- 치이카와풍 캐릭터 (지원) -->
+            <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="17" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+              <circle cx="17" cy="18" r="4" fill="#FFD1DC"/>
+              <circle cx="47" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+              <circle cx="47" cy="18" r="4" fill="#FFD1DC"/>
+              <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+              <circle cx="24" cy="33" r="2.6" fill="#4A3B32"/>
+              <circle cx="40" cy="33" r="2.6" fill="#4A3B32"/>
+              <circle cx="23.2" cy="32" r="0.9" fill="#FFFFFF"/>
+              <circle cx="39.2" cy="32" r="0.9" fill="#FFFFFF"/>
+              <ellipse cx="18" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <ellipse cx="46" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <path d="M28 38 Q32 42 36 38" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kid-info">
+            <div class="kid-name">지원 (치이카와)</div>
+            <div class="kid-msg" id="msg_jiwon">오늘도 파이팅!</div>
+          </div>
+          <div class="kid-coin-cell">
+            <div class="coin-btn" id="coinBtn_jiwon" onclick="openCoinModal('jiwon')">💰 <span id="coin_jiwon">0</span></div>
+          </div>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-top">
+            <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+            <span class="prog-cnt" id="cnt_jiwon">0 / 13</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" id="bar_jiwon"></div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-title morning">🌞 아침 할 일</div>
+          <div class="task-grid" id="morning_jiwon"></div>
+        </div>
+
+        <div class="sec-box" style="margin-bottom:0;">
+          <div class="sec-title evening">🌙 저녁 할 일</div>
+          <div class="task-grid" id="evening_jiwon"></div>
+        </div>
+
+        <div class="clear-banner" id="clear_jiwon">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 지호 -->
+    <div class="col-right">
+      <div class="kid-card jiho">
+        <div class="kid-head">
+          <div class="kid-char">
+            <!-- 하치와레풍 캐릭터 (지호) -->
+            <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="12,24 18,9 28,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="52,24 46,9 36,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+              <path d="M12 29 Q22 15 32 23 Q42 15 52 29 Q47 16 32 16 Q17 16 12 29 Z" fill="#7CC0F5"/>
+              <circle cx="24" cy="34" r="2.6" fill="#4A3B32"/>
+              <circle cx="40" cy="34" r="2.6" fill="#4A3B32"/>
+              <circle cx="23.2" cy="33" r="0.9" fill="#FFFFFF"/>
+              <circle cx="39.2" cy="33" r="0.9" fill="#FFFFFF"/>
+              <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <path d="M28 39 Q32 43 36 39" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kid-info">
+            <div class="kid-name">지호 (하치와레)</div>
+            <div class="kid-msg" id="msg_jiho">힘차게 시작해 보자!</div>
+          </div>
+          <div class="kid-coin-cell">
+            <div class="coin-btn" id="coinBtn_jiho" onclick="openCoinModal('jiho')">💰 <span id="coin_jiho">0</span></div>
+          </div>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-top">
+            <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+            <span class="prog-cnt" id="cnt_jiho">0 / 12</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" id="bar_jiho"></div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-title morning">🌞 아침 할 일</div>
+          <div class="task-grid" id="morning_jiho"></div>
+        </div>
+
+        <div class="sec-box" style="margin-bottom:0;">
+          <div class="sec-title evening">🌙 저녁 할 일</div>
+          <div class="task-grid" id="evening_jiho"></div>
+        </div>
+
+        <div class="clear-banner" id="clear_jiho">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    도장을 다 찍으면 자동으로 200코인이 쌓여요 ·
+    <span class="footer-btn" onclick="resetToday('jiwon')">지원 오늘 초기화</span>
+    <span class="footer-btn" onclick="resetToday('jiho')">지호 오늘 초기화</span>
+  </div>
+</div>
+
+<!-- 코인 관리 / 축하 모달 -->
+<div class="modal-bg" id="modalBg" onclick="closeModal()">
+  <div class="modal-box" onclick="stopProp(event)">
+    <div class="modal-title" id="modalTitle">알림</div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div id="modalBtns"></div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  var TASKS = {
+    jiwon: {
+      morning: [
+        { id: "m1", icon: "🍚", label: "밥먹기" },
+        { id: "m2", icon: "📰", label: "아침신문 읽기" },
+        { id: "m3", icon: "🪥", label: "양치" },
+        { id: "m4", icon: "🧼", label: "세수" },
+        { id: "m5", icon: "👕", label: "옷입기" },
+        { id: "m6", icon: "🎒", label: "가방챙기기" },
+        { id: "m7", icon: "💻", label: "홈런하기" }
+      ],
+      evening: [
+        { id: "e1", icon: "🫧", label: "손씻기" },
+        { id: "e2", icon: "✏️", label: "공부1" },
+        { id: "e3", icon: "📘", label: "공부2" },
+        { id: "e4", icon: "🍚", label: "밥먹기" },
+        { id: "e5", icon: "🛁", label: "씻기" },
+        { id: "e6", icon: "📖", label: "성경읽기" }
+      ]
+    },
+    jiho: {
+      morning: [
+        { id: "m1", icon: "🍚", label: "밥먹기" },
+        { id: "m2", icon: "📰", label: "아침신문 읽기" },
+        { id: "m3", icon: "🪥", label: "양치" },
+        { id: "m4", icon: "🧼", label: "세수" },
+        { id: "m5", icon: "👕", label: "옷입기" },
+        { id: "m6", icon: "🎒", label: "가방챙기기" }
+      ],
+      evening: [
+        { id: "e1", icon: "🫧", label: "손씻기" },
+        { id: "e2", icon: "✏️", label: "공부1" },
+        { id: "e3", icon: "📘", label: "공부2" },
+        { id: "e4", icon: "🍚", label: "밥먹기" },
+        { id: "e5", icon: "🛁", label: "씻기" },
+        { id: "e6", icon: "📖", label: "성경읽기" }
+      ]
+    }
+  };
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function getTodayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function renderDateLabel() {
+    var d = new Date();
+    var wds = ["일", "월", "화", "수", "목", "금", "토"];
+    var txt = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + wds[d.getDay()] + ")";
+    document.getElementById("todayLabel").innerHTML = txt;
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  function getCoins(kid) {
+    var v = readStorage("routine_coins_" + kid, 0);
+    return typeof v === "number" ? v : 0;
+  }
+
+  function setCoins(kid, amount) {
+    if (amount < 0) amount = 0;
+    writeStorage("routine_coins_" + kid, amount);
+  }
+
+  function getDoneMap(kid) {
+    var today = getTodayKey();
+    return readStorage("routine_done_" + kid + "_" + today, {});
+  }
+
+  function setDoneMap(kid, map) {
+    var today = getTodayKey();
+    writeStorage("routine_done_" + kid + "_" + today, map);
+  }
+
+  function isAwardedToday(kid) {
+    var today = getTodayKey();
+    return readStorage("routine_award_" + kid + "_" + today, false) === true;
+  }
+
+  function setAwardedToday(kid, flag) {
+    var today = getTodayKey();
+    writeStorage("routine_award_" + kid + "_" + today, flag);
+  }
+
+  function renderKid(kid) {
+    var doneMap = getDoneMap(kid);
+    var mList = TASKS[kid].morning;
+    var eList = TASKS[kid].evening;
+    var total = mList.length + eList.length;
+    var doneCnt = 0;
+
+    function buildGrid(list, containerId) {
+      var html = "";
+      var i;
+      for (i = 0; i < list.length; i++) {
+        var t = list[i];
+        var isDone = doneMap[t.id] === true;
+        if (isDone) doneCnt++;
+        var cls = "task-btn";
+        if (isDone) cls += " done " + kid + "-done";
+        html += '<div class="task-item-wrap">';
+        html += '<div class="' + cls + '" onclick="toggleTask(\'' + kid + '\',\'' + t.id + '\')">';
+        html += '<span class="task-ico">' + t.icon + '</span>';
+        html += '<span class="task-txt">' + t.label + '</span>';
+        html += '<span class="task-stamp">' + (isDone ? "⭐" : "⭕") + '</span>';
+        html += '</div></div>';
+      }
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    buildGrid(mList, "morning_" + kid);
+    buildGrid(eList, "evening_" + kid);
+
+    var pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
+    document.getElementById("cnt_" + kid).innerHTML = doneCnt + " / " + total;
+    document.getElementById("bar_" + kid).style.width = pct + "%";
+    document.getElementById("coin_" + kid).innerHTML = getCoins(kid);
+
+    var msgEl = document.getElementById("msg_" + kid);
+    var clearEl = document.getElementById("clear_" + kid);
+    if (doneCnt === total) {
+      msgEl.innerHTML = "우와! 오늘 미션 대성공! ⭐";
+      clearEl.className = "clear-banner show";
+    } else if (doneCnt >= Math.floor(total / 2)) {
+      msgEl.innerHTML = "절반 넘었어! " + (total - doneCnt) + "개만 더!";
+      clearEl.className = "clear-banner";
+    } else if (doneCnt > 0) {
+      msgEl.innerHTML = "좋아좋아! 차근차근 해보자!";
+      clearEl.className = "clear-banner";
+    } else {
+      msgEl.innerHTML = kid === "jiwon" ? "오늘도 파이팅!" : "힘차게 시작해 보자!";
+      clearEl.className = "clear-banner";
+    }
+  }
+
+  window.toggleTask = function (kid, taskId) {
+    var doneMap = getDoneMap(kid);
+    if (doneMap[taskId] === true) {
+      delete doneMap[taskId];
+    } else {
+      doneMap[taskId] = true;
+    }
+    setDoneMap(kid, doneMap);
+
+    var total = TASKS[kid].morning.length + TASKS[kid].evening.length;
+    var cnt = 0;
+    var k;
+    for (k in doneMap) {
+      if (doneMap.hasOwnProperty(k) && doneMap[k] === true) cnt++;
+    }
+
+    if (cnt === total && !isAwardedToday(kid)) {
+      setAwardedToday(kid, true);
+      var newCoins = getCoins(kid) + 200;
+      setCoins(kid, newCoins);
+      renderKid(kid);
+      var kName = kid === "jiwon" ? "지원" : "지호";
+      showModal(
+        "🎉 " + kName + " 오늘 미션 올클리어!",
+        "모든 도장을 다 찍어서 <b>+200 코인</b>을 받았어요!<br>현재 누적 코인: <b>" + newCoins + " 코인</b> ⭐",
+        '<span class="m-btn primary" onclick="closeModal()">야호!</span>'
+      );
+      return;
+    }
+
+    renderKid(kid);
+  };
+
+  window.openCoinModal = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var c = getCoins(kid);
+    showModal(
+      "💰 " + kName + " 코인 저금통",
+      "현재 모은 코인은 <b>" + c + " 코인</b>이에요.<br>코인을 쓰거나 조정할 수 있어요.",
+      '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', -100)">-100 사용</span>' +
+      '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', -200)">-200 사용</span>' +
+      '<span class="m-btn" onclick="changeCoin(\'' + kid + '\', 100)">+100 보너스</span>' +
+      '<span class="m-btn primary" onclick="closeModal()">닫기</span>'
+    );
+  };
+
+  window.changeCoin = function (kid, delta) {
+    var c = getCoins(kid) + delta;
+    setCoins(kid, c);
+    renderKid(kid);
+    openCoinModal(kid);
+  };
+
+  window.resetToday = function (kid) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    showModal(
+      "🔄 " + kName + " 오늘 도장 초기화",
+      "오늘 찍은 도장만 지우고 처음부터 다시 찍을까요?<br>(모아둔 코인은 그대로 유지돼요)",
+      '<span class="m-btn" onclick="closeModal()">취소</span>' +
+      '<span class="m-btn primary" onclick="doResetToday(\'' + kid + '\')">초기화</span>'
+    );
+  };
+
+  window.doResetToday = function (kid) {
+    setDoneMap(kid, {});
+    renderKid(kid);
+    closeModal();
+  };
+
+  function showModal(title, descHtml, btnsHtml) {
+    document.getElementById("modalTitle").innerHTML = title;
+    document.getElementById("modalDesc").innerHTML = descHtml;
+    document.getElementById("modalBtns").innerHTML = btnsHtml;
+    document.getElementById("modalBg").className = "modal-bg show";
+  }
+
+  window.closeModal = function () {
+    document.getElementById("modalBg").className = "modal-bg";
+  };
+
+  window.stopProp = function (e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+  };
+
+  renderDateLabel();
+  renderKid("jiwon");
+  renderKid("jiho");
+})();
+</script>
+</body>
+</html>
