@@ -35,8 +35,8 @@ html, body {
   border: 2px solid #F3E3D3;
   -webkit-border-radius: 16px;
   border-radius: 16px;
-  padding: 10px 16px;
-  margin-bottom: 12px;
+  padding: 9px 15px;
+  margin-bottom: 10px;
   display: table;
   width: 100%;
   table-layout: fixed;
@@ -46,26 +46,58 @@ html, body {
 .topbar-left {
   display: table-cell;
   vertical-align: middle;
-  width: 46%;
+  width: 38%;
+}
+.topbar-mid {
+  display: table-cell;
+  vertical-align: middle;
+  width: 24%;
+  text-align: center;
 }
 .topbar-right {
   display: table-cell;
   vertical-align: middle;
-  width: 54%;
+  width: 38%;
   text-align: right;
 }
 .app-title {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   color: #5C4338;
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 .today-date {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #A07E6D;
   margin-top: 2px;
+}
+
+/* 뷰 전환 탭 */
+.nav-tabs {
+  display: inline-block;
+  background-color: #F7EFE7;
+  padding: 3px;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #EADBC9;
+}
+.nav-tab {
+  display: inline-block;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #7D6457;
+  -webkit-border-radius: 9px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.nav-tab.active {
+  background-color: #FFFFFF;
+  color: #5C4338;
+  -webkit-box-shadow: 0 2px 5px rgba(120, 85, 60, 0.12);
+  box-shadow: 0 2px 5px rgba(120, 85, 60, 0.12);
 }
 
 /* 날씨 박스 */
@@ -75,12 +107,12 @@ html, body {
   border: 1.5px solid #CFE6FA;
   -webkit-border-radius: 12px;
   border-radius: 12px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   text-align: left;
   vertical-align: middle;
 }
 .weather-main {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #2B597F;
   line-height: 1.3;
@@ -323,6 +355,219 @@ html, body {
   display: block;
 }
 
+/* 기록 화면 (월별 / 연도별) */
+.history-view {
+  display: none;
+}
+.history-card {
+  background-color: #FFFFFF;
+  border: 2px solid #F3E3D3;
+  -webkit-border-radius: 18px;
+  border-radius: 18px;
+  padding: 14px 16px;
+  -webkit-box-shadow: 0 4px 12px rgba(120, 85, 60, 0.06);
+  box-shadow: 0 4px 12px rgba(120, 85, 60, 0.06);
+}
+.hist-toolbar {
+  display: table;
+  width: 100%;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed #EFE2D6;
+}
+.hist-left {
+  display: table-cell;
+  vertical-align: middle;
+  width: 34%;
+}
+.hist-center {
+  display: table-cell;
+  vertical-align: middle;
+  width: 32%;
+  text-align: center;
+}
+.hist-right {
+  display: table-cell;
+  vertical-align: middle;
+  width: 34%;
+  text-align: right;
+}
+.pill-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #E5D4C3;
+  background-color: #FAF6F2;
+  color: #7D6457;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.pill-btn.active-jiwon {
+  background-color: #FFEAF0;
+  border-color: #F48FB1;
+  color: #A13B5E;
+}
+.pill-btn.active-jiho {
+  background-color: #E7F4FF;
+  border-color: #64B5F6;
+  color: #20639B;
+}
+.pill-btn.active-mode {
+  background-color: #FFF3C4;
+  border-color: #F2CB57;
+  color: #704900;
+}
+.period-title {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 800;
+  color: #5C4338;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+.arrow-btn {
+  display: inline-block;
+  padding: 5px 11px;
+  font-size: 14px;
+  font-weight: 800;
+  background-color: #FAF6F2;
+  border: 1.5px solid #E5D4C3;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  color: #5C4338;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* 요약 바 */
+.sum-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 12px;
+}
+.sum-box {
+  display: table-cell;
+  padding: 0 5px;
+}
+.sum-inner {
+  background-color: #FAF6F2;
+  border: 1.5px solid #EFE2D6;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.sum-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8C7062;
+}
+.sum-val {
+  font-size: 17px;
+  font-weight: 800;
+  color: #5C4338;
+  margin-top: 2px;
+}
+
+/* 월별 달력 테이블 */
+.cal-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 5px;
+  table-layout: fixed;
+}
+.cal-table th {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8C7062;
+  padding: 4px 0;
+  text-align: center;
+}
+.cal-table th.sun { color: #D9534F; }
+.cal-table th.sat { color: #3B82C4; }
+.cal-cell {
+  height: 60px;
+  vertical-align: top;
+  background-color: #FAF6F2;
+  border: 1.5px solid #EFE2D6;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.cal-cell.empty {
+  background-color: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+.cal-cell.all-jiwon {
+  background-color: #FFEAF0;
+  border-color: #F48FB1;
+}
+.cal-cell.all-jiho {
+  background-color: #E7F4FF;
+  border-color: #64B5F6;
+}
+.cal-cell.partial {
+  background-color: #FFF8E1;
+  border-color: #F3D19C;
+}
+.cal-cell.today-mark {
+  border-width: 2.5px;
+  border-color: #8C5A3C;
+}
+.cal-day {
+  font-size: 12px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.cal-badge {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #7D6457;
+}
+
+/* 연도별 12개월 그리드 */
+.year-grid {
+  width: 100%;
+  overflow: hidden;
+}
+.month-card-wrap {
+  float: left;
+  width: 25%;
+  padding: 5px;
+}
+.month-card {
+  background-color: #FAF6F2;
+  border: 1.5px solid #EFE2D6;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.month-card.has-data {
+  background-color: #FFFDF8;
+  border-color: #E8D2B5;
+}
+.month-card-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #5C4338;
+  margin-bottom: 5px;
+}
+.month-card-line {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7D6457;
+  line-height: 1.45;
+}
+
 /* 하단 바 */
 .footer {
   margin-top: 10px;
@@ -344,7 +589,7 @@ html, body {
   margin: 0 4px;
 }
 
-/* 코인 관리 & 축하 모달 */
+/* 모달 */
 .modal-bg {
   display: none;
   position: fixed;
@@ -359,8 +604,8 @@ html, body {
   display: block;
 }
 .modal-box {
-  width: 340px;
-  margin: 120px auto 0 auto;
+  width: 390px;
+  margin: 90px auto 0 auto;
   background-color: #FFFFFF;
   border: 3px solid #F3D19C;
   -webkit-border-radius: 20px;
@@ -374,14 +619,14 @@ html, body {
   font-size: 18px;
   font-weight: 800;
   color: #5C4338;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .modal-desc {
   font-size: 13px;
   font-weight: 600;
   color: #7D6457;
   margin-bottom: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 .m-btn {
   display: inline-block;
@@ -401,6 +646,17 @@ html, body {
   border-color: #F2C94C;
   color: #704900;
 }
+.detail-tags {
+  text-align: left;
+  background-color: #FAF6F2;
+  padding: 10px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  max-height: 220px;
+  overflow-y: auto;
+}
 </style>
 </head>
 <body>
@@ -409,139 +665,170 @@ html, body {
   <!-- 상단 헤더 -->
   <div class="topbar">
     <div class="topbar-left">
-      <div class="app-title">🌟 우리집 치이카와 루틴 스탬프판</div>
+      <div class="app-title">🌟 우리집 치이카와 루틴판</div>
       <div class="today-date" id="todayLabel">오늘 날짜 불러오는 중...</div>
+    </div>
+    <div class="topbar-mid">
+      <div class="nav-tabs">
+        <span class="nav-tab active" id="tabToday" onclick="switchView('today')">📋 오늘 도장</span>
+        <span class="nav-tab" id="tabHist" onclick="switchView('history')">📅 월별·연도별</span>
+      </div>
     </div>
     <div class="topbar-right">
       <!-- ===== ROUTINE-WEATHER-START ===== -->
       <div class="weather-pill" data-block="routine-weather">
         <div class="weather-main">☁️ 평택시 7°C (체감 -1°C) · 흐림</div>
-        <div class="weather-sub">최저 5°C / 최고 7°C · 미세먼지 좋음 · 따뜻한 외투 챙기기!</div>
+        <div class="weather-sub">최저 5°C / 최고 7°C · 미세먼지 좋음 · 따뜻한 외투!</div>
       </div>
       <!-- ===== ROUTINE-WEATHER-END ===== -->
     </div>
   </div>
 
-  <!-- 가로 2분할 보드 -->
-  <div class="board-table">
+  <!-- 1. 오늘 도장판 뷰 -->
+  <div id="todayView">
+    <div class="board-table">
 
-    <!-- 왼쪽: 지원 -->
-    <div class="col-left">
-      <div class="kid-card jiwon">
-        <div class="kid-head">
-          <div class="kid-char">
-            <!-- 치이카와풍 캐릭터 (지원) -->
-            <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="17" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
-              <circle cx="17" cy="18" r="4" fill="#FFD1DC"/>
-              <circle cx="47" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
-              <circle cx="47" cy="18" r="4" fill="#FFD1DC"/>
-              <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
-              <circle cx="24" cy="33" r="2.6" fill="#4A3B32"/>
-              <circle cx="40" cy="33" r="2.6" fill="#4A3B32"/>
-              <circle cx="23.2" cy="32" r="0.9" fill="#FFFFFF"/>
-              <circle cx="39.2" cy="32" r="0.9" fill="#FFFFFF"/>
-              <ellipse cx="18" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <ellipse cx="46" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <path d="M28 38 Q32 42 36 38" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
+      <!-- 왼쪽: 지원 -->
+      <div class="col-left">
+        <div class="kid-card jiwon">
+          <div class="kid-head">
+            <div class="kid-char">
+              <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="17" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+                <circle cx="17" cy="18" r="4" fill="#FFD1DC"/>
+                <circle cx="47" cy="18" r="8" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+                <circle cx="47" cy="18" r="4" fill="#FFD1DC"/>
+                <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+                <circle cx="24" cy="33" r="2.6" fill="#4A3B32"/>
+                <circle cx="40" cy="33" r="2.6" fill="#4A3B32"/>
+                <circle cx="23.2" cy="32" r="0.9" fill="#FFFFFF"/>
+                <circle cx="39.2" cy="32" r="0.9" fill="#FFFFFF"/>
+                <ellipse cx="18" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
+                <ellipse cx="46" cy="39" rx="4" ry="2.5" fill="#FFB3C6"/>
+                <path d="M28 38 Q32 42 36 38" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="kid-info">
+              <div class="kid-name">지원 (치이카와)</div>
+              <div class="kid-msg" id="msg_jiwon">오늘도 파이팅!</div>
+            </div>
+            <div class="kid-coin-cell">
+              <div class="coin-btn" id="coinBtn_jiwon" onclick="openCoinModal('jiwon')">💰 <span id="coin_jiwon">0</span></div>
+            </div>
           </div>
-          <div class="kid-info">
-            <div class="kid-name">지원 (치이카와)</div>
-            <div class="kid-msg" id="msg_jiwon">오늘도 파이팅!</div>
+
+          <div class="prog-wrap">
+            <div class="prog-top">
+              <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+              <span class="prog-cnt" id="cnt_jiwon">0 / 13</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" id="bar_jiwon"></div>
+            </div>
           </div>
-          <div class="kid-coin-cell">
-            <div class="coin-btn" id="coinBtn_jiwon" onclick="openCoinModal('jiwon')">💰 <span id="coin_jiwon">0</span></div>
+
+          <div class="sec-box">
+            <div class="sec-title morning">🌞 아침 할 일</div>
+            <div class="task-grid" id="morning_jiwon"></div>
           </div>
+
+          <div class="sec-box" style="margin-bottom:0;">
+            <div class="sec-title evening">🌙 저녁 할 일</div>
+            <div class="task-grid" id="evening_jiwon"></div>
+          </div>
+
+          <div class="clear-banner" id="clear_jiwon">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
         </div>
-
-        <div class="prog-wrap">
-          <div class="prog-top">
-            <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
-            <span class="prog-cnt" id="cnt_jiwon">0 / 13</span>
-          </div>
-          <div class="prog-track">
-            <div class="prog-fill" id="bar_jiwon"></div>
-          </div>
-        </div>
-
-        <div class="sec-box">
-          <div class="sec-title morning">🌞 아침 할 일</div>
-          <div class="task-grid" id="morning_jiwon"></div>
-        </div>
-
-        <div class="sec-box" style="margin-bottom:0;">
-          <div class="sec-title evening">🌙 저녁 할 일</div>
-          <div class="task-grid" id="evening_jiwon"></div>
-        </div>
-
-        <div class="clear-banner" id="clear_jiwon">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
       </div>
+
+      <!-- 오른쪽: 지호 -->
+      <div class="col-right">
+        <div class="kid-card jiho">
+          <div class="kid-head">
+            <div class="kid-char">
+              <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="12,24 18,9 28,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="52,24 46,9 36,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
+                <path d="M12 29 Q22 15 32 23 Q42 15 52 29 Q47 16 32 16 Q17 16 12 29 Z" fill="#7CC0F5"/>
+                <circle cx="24" cy="34" r="2.6" fill="#4A3B32"/>
+                <circle cx="40" cy="34" r="2.6" fill="#4A3B32"/>
+                <circle cx="23.2" cy="33" r="0.9" fill="#FFFFFF"/>
+                <circle cx="39.2" cy="33" r="0.9" fill="#FFFFFF"/>
+                <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
+                <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
+                <path d="M28 39 Q32 43 36 39" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="kid-info">
+              <div class="kid-name">지호 (하치와레)</div>
+              <div class="kid-msg" id="msg_jiho">힘차게 시작해 보자!</div>
+            </div>
+            <div class="kid-coin-cell">
+              <div class="coin-btn" id="coinBtn_jiho" onclick="openCoinModal('jiho')">💰 <span id="coin_jiho">0</span></div>
+            </div>
+          </div>
+
+          <div class="prog-wrap">
+            <div class="prog-top">
+              <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
+              <span class="prog-cnt" id="cnt_jiho">0 / 12</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" id="bar_jiho"></div>
+            </div>
+          </div>
+
+          <div class="sec-box">
+            <div class="sec-title morning">🌞 아침 할 일</div>
+            <div class="task-grid" id="morning_jiho"></div>
+          </div>
+
+          <div class="sec-box" style="margin-bottom:0;">
+            <div class="sec-title evening">🌙 저녁 할 일</div>
+            <div class="task-grid" id="evening_jiho"></div>
+          </div>
+
+          <div class="clear-banner" id="clear_jiho">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- 오른쪽: 지호 -->
-    <div class="col-right">
-      <div class="kid-card jiho">
-        <div class="kid-head">
-          <div class="kid-char">
-            <!-- 하치와레풍 캐릭터 (지호) -->
-            <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="12,24 18,9 28,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
-              <polygon points="52,24 46,9 36,19" fill="#7CC0F5" stroke="#5C4338" stroke-width="2.5" stroke-linejoin="round"/>
-              <ellipse cx="32" cy="36" rx="22" ry="20" fill="#FFFFFF" stroke="#5C4338" stroke-width="2.5"/>
-              <path d="M12 29 Q22 15 32 23 Q42 15 52 29 Q47 16 32 16 Q17 16 12 29 Z" fill="#7CC0F5"/>
-              <circle cx="24" cy="34" r="2.6" fill="#4A3B32"/>
-              <circle cx="40" cy="34" r="2.6" fill="#4A3B32"/>
-              <circle cx="23.2" cy="33" r="0.9" fill="#FFFFFF"/>
-              <circle cx="39.2" cy="33" r="0.9" fill="#FFFFFF"/>
-              <ellipse cx="18" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <ellipse cx="46" cy="40" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <path d="M28 39 Q32 43 36 39" fill="none" stroke="#5C4338" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="kid-info">
-            <div class="kid-name">지호 (하치와레)</div>
-            <div class="kid-msg" id="msg_jiho">힘차게 시작해 보자!</div>
-          </div>
-          <div class="kid-coin-cell">
-            <div class="coin-btn" id="coinBtn_jiho" onclick="openCoinModal('jiho')">💰 <span id="coin_jiho">0</span></div>
-          </div>
-        </div>
-
-        <div class="prog-wrap">
-          <div class="prog-top">
-            <span class="prog-lbl">오늘 미션 진행률 (모두 완료 시 +200코인!)</span>
-            <span class="prog-cnt" id="cnt_jiho">0 / 12</span>
-          </div>
-          <div class="prog-track">
-            <div class="prog-fill" id="bar_jiho"></div>
-          </div>
-        </div>
-
-        <div class="sec-box">
-          <div class="sec-title morning">🌞 아침 할 일</div>
-          <div class="task-grid" id="morning_jiho"></div>
-        </div>
-
-        <div class="sec-box" style="margin-bottom:0;">
-          <div class="sec-title evening">🌙 저녁 할 일</div>
-          <div class="task-grid" id="evening_jiho"></div>
-        </div>
-
-        <div class="clear-banner" id="clear_jiho">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
-      </div>
+    <div class="footer">
+      도장을 다 찍으면 자동으로 200코인이 쌓여요 ·
+      <span class="footer-btn" onclick="resetToday('jiwon')">지원 오늘 초기화</span>
+      <span class="footer-btn" onclick="resetToday('jiho')">지호 오늘 초기화</span>
     </div>
-
   </div>
 
-  <div class="footer">
-    도장을 다 찍으면 자동으로 200코인이 쌓여요 ·
-    <span class="footer-btn" onclick="resetToday('jiwon')">지원 오늘 초기화</span>
-    <span class="footer-btn" onclick="resetToday('jiho')">지호 오늘 초기화</span>
+  <!-- 2. 월별 / 연도별 기록 뷰 -->
+  <div id="historyView" class="history-view">
+    <div class="history-card">
+      <div class="hist-toolbar">
+        <div class="hist-left">
+          <span class="pill-btn active-jiwon" id="histKid_jiwon" onclick="setHistKid('jiwon')">🌸 지원</span>
+          <span class="pill-btn" id="histKid_jiho" onclick="setHistKid('jiho')">💙 지호</span>
+        </div>
+        <div class="hist-center">
+          <span class="arrow-btn" onclick="movePeriod(-1)">◀</span>
+          <span class="period-title" id="periodTitle">2026년 12월</span>
+          <span class="arrow-btn" onclick="movePeriod(1)">▶</span>
+        </div>
+        <div class="hist-right">
+          <span class="pill-btn active-mode" id="histMode_month" onclick="setHistMode('month')">월별 달력</span>
+          <span class="pill-btn" id="histMode_year" onclick="setHistMode('year')">연도별 보기</span>
+        </div>
+      </div>
+
+      <div class="sum-row" id="histSummary"></div>
+      <div id="histBody"></div>
+    </div>
   </div>
+
 </div>
 
-<!-- 코인 관리 / 축하 모달 -->
+<!-- 모달 -->
 <div class="modal-bg" id="modalBg" onclick="closeModal()">
   <div class="modal-box" onclick="stopProp(event)">
     <div class="modal-title" id="modalTitle">알림</div>
@@ -592,6 +879,14 @@ html, body {
     }
   };
 
+  var nowDate = new Date();
+  var histState = {
+    kid: "jiwon",
+    mode: "month",
+    year: nowDate.getFullYear(),
+    month: nowDate.getMonth() + 1
+  };
+
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
   }
@@ -634,24 +929,37 @@ html, body {
     writeStorage("routine_coins_" + kid, amount);
   }
 
+  function getDoneMapByDate(kid, dateStr) {
+    return readStorage("routine_done_" + kid + "_" + dateStr, {});
+  }
+
   function getDoneMap(kid) {
-    var today = getTodayKey();
-    return readStorage("routine_done_" + kid + "_" + today, {});
+    return getDoneMapByDate(kid, getTodayKey());
   }
 
   function setDoneMap(kid, map) {
-    var today = getTodayKey();
-    writeStorage("routine_done_" + kid + "_" + today, map);
+    writeStorage("routine_done_" + kid + "_" + getTodayKey(), map);
   }
 
   function isAwardedToday(kid) {
-    var today = getTodayKey();
-    return readStorage("routine_award_" + kid + "_" + today, false) === true;
+    return readStorage("routine_award_" + kid + "_" + getTodayKey(), false) === true;
   }
 
   function setAwardedToday(kid, flag) {
-    var today = getTodayKey();
-    writeStorage("routine_award_" + kid + "_" + today, flag);
+    writeStorage("routine_award_" + kid + "_" + getTodayKey(), flag);
+  }
+
+  function getTotalCount(kid) {
+    return TASKS[kid].morning.length + TASKS[kid].evening.length;
+  }
+
+  function countDone(map) {
+    var cnt = 0;
+    var k;
+    for (k in map) {
+      if (map.hasOwnProperty(k) && map[k] === true) cnt++;
+    }
+    return cnt;
   }
 
   function renderKid(kid) {
@@ -714,12 +1022,8 @@ html, body {
     }
     setDoneMap(kid, doneMap);
 
-    var total = TASKS[kid].morning.length + TASKS[kid].evening.length;
-    var cnt = 0;
-    var k;
-    for (k in doneMap) {
-      if (doneMap.hasOwnProperty(k) && doneMap[k] === true) cnt++;
-    }
+    var total = getTotalCount(kid);
+    var cnt = countDone(doneMap);
 
     if (cnt === total && !isAwardedToday(kid)) {
       setAwardedToday(kid, true);
@@ -772,6 +1076,215 @@ html, body {
     setDoneMap(kid, {});
     renderKid(kid);
     closeModal();
+  };
+
+  /* ===== 월별 / 연도별 기록 기능 ===== */
+  window.switchView = function (view) {
+    if (view === "today") {
+      document.getElementById("todayView").style.display = "block";
+      document.getElementById("historyView").style.display = "none";
+      document.getElementById("tabToday").className = "nav-tab active";
+      document.getElementById("tabHist").className = "nav-tab";
+    } else {
+      document.getElementById("todayView").style.display = "none";
+      document.getElementById("historyView").style.display = "block";
+      document.getElementById("tabToday").className = "nav-tab";
+      document.getElementById("tabHist").className = "nav-tab active";
+      renderHistory();
+    }
+  };
+
+  window.setHistKid = function (kid) {
+    histState.kid = kid;
+    renderHistory();
+  };
+
+  window.setHistMode = function (mode) {
+    histState.mode = mode;
+    renderHistory();
+  };
+
+  window.movePeriod = function (delta) {
+    if (histState.mode === "month") {
+      histState.month += delta;
+      if (histState.month < 1) {
+        histState.month = 12;
+        histState.year -= 1;
+      } else if (histState.month > 12) {
+        histState.month = 1;
+        histState.year += 1;
+      }
+    } else {
+      histState.year += delta;
+    }
+    renderHistory();
+  };
+
+  window.jumpToMonth = function (year, month) {
+    histState.year = year;
+    histState.month = month;
+    histState.mode = "month";
+    renderHistory();
+  };
+
+  function getMonthStats(kid, year, month) {
+    var daysInMonth = new Date(year, month, 0).getDate();
+    var totalTasks = getTotalCount(kid);
+    var allClearDays = 0;
+    var activeDays = 0;
+    var sumDone = 0;
+    var d;
+    for (d = 1; d <= daysInMonth; d++) {
+      var dateStr = year + "-" + pad2(month) + "-" + pad2(d);
+      var map = getDoneMapByDate(kid, dateStr);
+      var cnt = countDone(map);
+      if (cnt > 0) {
+        activeDays++;
+        sumDone += cnt;
+      }
+      if (cnt === totalTasks) {
+        allClearDays++;
+      }
+    }
+    return {
+      daysInMonth: daysInMonth,
+      totalTasks: totalTasks,
+      allClearDays: allClearDays,
+      activeDays: activeDays,
+      sumDone: sumDone,
+      coins: allClearDays * 200
+    };
+  }
+
+  function renderHistory() {
+    var kid = histState.kid;
+    var mode = histState.mode;
+    var year = histState.year;
+    var month = histState.month;
+
+    document.getElementById("histKid_jiwon").className = "pill-btn" + (kid === "jiwon" ? " active-jiwon" : "");
+    document.getElementById("histKid_jiho").className = "pill-btn" + (kid === "jiho" ? " active-jiho" : "");
+    document.getElementById("histMode_month").className = "pill-btn" + (mode === "month" ? " active-mode" : "");
+    document.getElementById("histMode_year").className = "pill-btn" + (mode === "year" ? " active-mode" : "");
+
+    if (mode === "month") {
+      document.getElementById("periodTitle").innerHTML = year + "년 " + month + "월";
+      renderMonthView(kid, year, month);
+    } else {
+      document.getElementById("periodTitle").innerHTML = year + "년 전체";
+      renderYearView(kid, year);
+    }
+  }
+
+  function renderMonthView(kid, year, month) {
+    var st = getMonthStats(kid, year, month);
+    var avgPct = st.activeDays > 0 ? Math.round((st.sumDone / (st.activeDays * st.totalTasks)) * 100) : 0;
+
+    var sumHtml = "";
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">이달 올클리어</div><div class="sum-val">⭐ ' + st.allClearDays + '일</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">도장 찍은 날</div><div class="sum-val">' + st.activeDays + '일</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">이달 획득 코인</div><div class="sum-val">💰 ' + st.coins + '</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">실천한 날 달성률</div><div class="sum-val">' + avgPct + '%</div></div></div>';
+    document.getElementById("histSummary").innerHTML = sumHtml;
+
+    var firstDay = new Date(year, month - 1, 1).getDay();
+    var todayStr = getTodayKey();
+    var html = '<table class="cal-table"><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody><tr>';
+    var i;
+    for (i = 0; i < firstDay; i++) {
+      html += '<td class="cal-cell empty"></td>';
+    }
+    var col = firstDay;
+    var d;
+    for (d = 1; d <= st.daysInMonth; d++) {
+      if (col === 7) {
+        html += '</tr><tr>';
+        col = 0;
+      }
+      var dateStr = year + "-" + pad2(month) + "-" + pad2(d);
+      var map = getDoneMapByDate(kid, dateStr);
+      var cnt = countDone(map);
+      var cls = "cal-cell";
+      if (cnt === st.totalTasks) {
+        cls += " all-" + kid;
+      } else if (cnt > 0) {
+        cls += " partial";
+      }
+      if (dateStr === todayStr) {
+        cls += " today-mark";
+      }
+      var badge = cnt === st.totalTasks ? "⭐ 올클리어" : (cnt > 0 ? cnt + " / " + st.totalTasks : "-");
+      html += '<td class="' + cls + '" onclick="openDayDetail(\'' + kid + '\',\'' + dateStr + '\')">';
+      html += '<div class="cal-day">' + d + '</div>';
+      html += '<div class="cal-badge">' + badge + '</div>';
+      html += '</td>';
+      col++;
+    }
+    while (col < 7 && col > 0) {
+      html += '<td class="cal-cell empty"></td>';
+      col++;
+    }
+    html += '</tr></tbody></table>';
+    document.getElementById("histBody").innerHTML = html;
+  }
+
+  function renderYearView(kid, year) {
+    var yAllClear = 0;
+    var yActive = 0;
+    var yCoins = 0;
+    var cardsHtml = '<div class="year-grid">';
+    var m;
+    for (m = 1; m <= 12; m++) {
+      var st = getMonthStats(kid, year, m);
+      yAllClear += st.allClearDays;
+      yActive += st.activeDays;
+      yCoins += st.coins;
+      var cls = "month-card" + (st.activeDays > 0 ? " has-data" : "");
+      cardsHtml += '<div class="month-card-wrap"><div class="' + cls + '" onclick="jumpToMonth(' + year + ',' + m + ')">';
+      cardsHtml += '<div class="month-card-title">' + m + '월</div>';
+      cardsHtml += '<div class="month-card-line">⭐ 올클리어: <b>' + st.allClearDays + '일</b></div>';
+      cardsHtml += '<div class="month-card-line">📅 기록한 날: ' + st.activeDays + '일</div>';
+      cardsHtml += '<div class="month-card-line">💰 코인: ' + st.coins + '</div>';
+      cardsHtml += '</div></div>';
+    }
+    cardsHtml += '</div>';
+
+    var sumHtml = "";
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">' + year + '년 올클리어</div><div class="sum-val">⭐ ' + yAllClear + '일</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">도장 찍은 날</div><div class="sum-val">' + yActive + '일</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">연간 획득 코인</div><div class="sum-val">💰 ' + yCoins + '</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">현재 보유 코인</div><div class="sum-val">🏦 ' + getCoins(kid) + '</div></div></div>';
+    document.getElementById("histSummary").innerHTML = sumHtml;
+    document.getElementById("histBody").innerHTML = cardsHtml;
+  }
+
+  window.openDayDetail = function (kid, dateStr) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var map = getDoneMapByDate(kid, dateStr);
+    var mList = TASKS[kid].morning;
+    var eList = TASKS[kid].evening;
+    var total = mList.length + eList.length;
+    var cnt = countDone(map);
+
+    var html = '<div class="detail-tags">';
+    html += '<b>🌞 아침:</b> ';
+    var i;
+    for (i = 0; i < mList.length; i++) {
+      var t = mList[i];
+      html += (map[t.id] === true ? "✅" : "⬜") + t.label + " ";
+    }
+    html += '<br><br><b>🌙 저녁:</b> ';
+    for (i = 0; i < eList.length; i++) {
+      var t2 = eList[i];
+      html += (map[t2.id] === true ? "✅" : "⬜") + t2.label + " ";
+    }
+    html += '</div>';
+
+    showModal(
+      "📅 " + dateStr + " · " + kName + " (" + cnt + "/" + total + ")",
+      html,
+      '<span class="m-btn primary" onclick="closeModal()">닫기</span>'
+    );
   };
 
   function showModal(title, descHtml, btnsHtml) {
