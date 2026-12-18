@@ -1162,6 +1162,184 @@ html, body {
   line-height: 1.5;
 }
 
+/* ===== 🏆 우리집 합산 목표 배너 (5,000 올레분식 / 10,000 마라탕) ===== */
+.goal-banner {
+  background-color: #FFFFFF;
+  border: 2px solid #F2D08A;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  padding: 8px 13px 10px 13px;
+  margin-bottom: 10px;
+  -webkit-box-shadow: 0 3px 10px rgba(120, 85, 60, 0.06);
+  box-shadow: 0 3px 10px rgba(120, 85, 60, 0.06);
+}
+.goal-head {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 3px;
+}
+.goal-title {
+  display: table-cell;
+  vertical-align: middle;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #8A5D00;
+}
+.goal-sum {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.goal-item {
+  padding: 5px 0 1px 0;
+}
+.goal-line {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 3px;
+}
+.goal-name {
+  display: table-cell;
+  vertical-align: middle;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.goal-item.achieved .goal-name {
+  color: #1E8E3E;
+}
+.goal-right {
+  display: table-cell;
+  width: 110px;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7D6457;
+}
+.goal-track {
+  height: 12px;
+  background-color: #F5EBDD;
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.goal-fill {
+  height: 12px;
+  width: 0%;
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+}
+.goal-fill.g5 { background-color: #F4A340; }
+.goal-fill.g10 { background-color: #E8574A; }
+.goal-badge {
+  display: none;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background-color: #FFF5C8;
+  border: 1.5px solid #F2C94C;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A5D00;
+}
+.goal-badge.show {
+  display: block;
+}
+
+/* ===== 오늘 적립 현황 (하루 최대 1,000코인) ===== */
+.daily-earned {
+  margin-top: 3px;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #8C7062;
+}
+
+/* ===== 📖 오늘의 독서 ===== */
+.sec-title.reading {
+  background-color: #E6F4EA;
+  color: #1E6B3A;
+}
+.read-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #BFE0C8;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #2E7D32;
+}
+.read-btn {
+  display: table;
+  width: 100%;
+  height: 45px;
+  background-color: #F3FAF4;
+  border: 1.5px solid #CBE7D1;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.read-btn:active {
+  background-color: #E0F2E5;
+}
+.read-ico {
+  display: table-cell;
+  width: 24px;
+  vertical-align: middle;
+  font-size: 17px;
+  text-align: center;
+}
+.read-txt {
+  display: table-cell;
+  vertical-align: middle;
+  padding-left: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2F4F3A;
+  line-height: 1.15;
+}
+.read-coin {
+  display: table-cell;
+  width: 46px;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1E8E3E;
+}
+
+/* ===== 엄마 관리: 벌점 버튼 ===== */
+.admin-daily {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #8C7062;
+  margin-bottom: 6px;
+}
+.m-btn.penalty {
+  background-color: #FFF1F0;
+  border-color: #F3B6B0;
+  color: #B3261E;
+  margin-right: 4px;
+  margin-bottom: 5px;
+}
+.penalty-box {
+  border-color: #F3C6C1;
+  background-color: #FFF8F7;
+}
+
 /* ===== 스마트폰(세로 화면 700px 이하) 대응 — iPad 1 가로(1024px)에는 적용 안 됨 ===== */
 @media screen and (max-width: 700px) {
   .wrap {
@@ -1256,6 +1434,17 @@ html, body {
   .task-btn {
     height: auto;
     min-height: 42px;
+  }
+  .read-btn {
+    height: auto;
+    min-height: 42px;
+  }
+  .goal-right {
+    width: 86px;
+    font-size: 11px;
+  }
+  .goal-name {
+    font-size: 12px;
   }
 
   /* 서브 뷰 툴바 세로 배치 */
@@ -1429,6 +1618,30 @@ html, body {
       <div class="mom-memo-edit">✏️ 쓰기</div>
     </div>
 
+    <!-- 🏆 우리집 합산 목표 (지원 + 지호 현재 코인 합계) -->
+    <div class="goal-banner" id="goalBanner">
+      <div class="goal-head">
+        <div class="goal-title">🏆 우리집 합산 목표</div>
+        <div class="goal-sum" id="goalSum">합산 0코인</div>
+      </div>
+      <div class="goal-item" id="goalItem5">
+        <div class="goal-line">
+          <div class="goal-name">5,000 달성 → 🍢 올레분식</div>
+          <div class="goal-right" id="goalRight5">0 / 5,000</div>
+        </div>
+        <div class="goal-track"><div class="goal-fill g5" id="goalBar5"></div></div>
+        <div class="goal-badge" id="goalBadge5">🎉 올레분식 달성!</div>
+      </div>
+      <div class="goal-item" id="goalItem10">
+        <div class="goal-line">
+          <div class="goal-name">10,000 달성 → 🍲 마라탕</div>
+          <div class="goal-right" id="goalRight10">0 / 10,000</div>
+        </div>
+        <div class="goal-track"><div class="goal-fill g10" id="goalBar10"></div></div>
+        <div class="goal-badge" id="goalBadge10">🎉 마라탕 달성!</div>
+      </div>
+    </div>
+
     <div class="board-table">
 
       <!-- 왼쪽: 지원 -->
@@ -1476,6 +1689,7 @@ html, body {
             <div class="prog-track">
               <div class="prog-fill" id="bar_jiwon"></div>
             </div>
+            <div class="daily-earned" id="daily_jiwon">오늘 적립: 0 / 1,000</div>
           </div>
 
           <div class="sec-box">
@@ -1483,9 +1697,14 @@ html, body {
             <div class="task-grid" id="morning_jiwon"></div>
           </div>
 
-          <div class="sec-box" style="margin-bottom:0;">
+          <div class="sec-box">
             <div class="sec-title evening">🌙 저녁 할 일</div>
             <div class="task-grid" id="evening_jiwon"></div>
+          </div>
+
+          <div class="sec-box" style="margin-bottom:0;">
+            <div class="sec-title reading">📖 오늘의 독서 <span class="read-badge" id="readcnt_jiwon">오늘 0회 읽음</span></div>
+            <div class="task-grid" id="reading_jiwon"></div>
           </div>
 
           <div class="clear-banner" id="clear_jiwon">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
@@ -1544,6 +1763,7 @@ html, body {
             <div class="prog-track">
               <div class="prog-fill" id="bar_jiho"></div>
             </div>
+            <div class="daily-earned" id="daily_jiho">오늘 적립: 0 / 1,000</div>
           </div>
 
           <div class="sec-box">
@@ -1551,9 +1771,14 @@ html, body {
             <div class="task-grid" id="morning_jiho"></div>
           </div>
 
-          <div class="sec-box" style="margin-bottom:0;">
+          <div class="sec-box">
             <div class="sec-title evening">🌙 저녁 할 일</div>
             <div class="task-grid" id="evening_jiho"></div>
+          </div>
+
+          <div class="sec-box" style="margin-bottom:0;">
+            <div class="sec-title reading">📖 오늘의 독서 <span class="read-badge" id="readcnt_jiho">오늘 0회 읽음</span></div>
+            <div class="task-grid" id="reading_jiho"></div>
           </div>
 
           <div class="clear-banner" id="clear_jiho">🎉 오늘 미션 올클리어! +200 코인 획득 완료! 🎉</div>
@@ -1563,7 +1788,7 @@ html, body {
     </div>
 
     <div class="footer">
-      도장 올클리어 +200코인 · 포켓몬 뽑기 1회 100코인 ·
+      도장 올클리어 +200코인 · 포켓몬 뽑기 1회 100코인 · 하루 최대 적립 1,000코인 ·
       <span class="footer-btn" onclick="resetToday('jiwon')">지원 오늘 초기화</span>
       <span class="footer-btn" onclick="resetToday('jiho')">지호 오늘 초기화</span>
     </div>
@@ -1648,7 +1873,7 @@ html, body {
         </div>
       </div>
 
-      <div class="lib-guide">📖 책 완독 +300코인 · 📝 문제지 완북 +500코인 (엄마 확인 후 지급)</div>
+      <div class="lib-guide" id="libGuide">📖 독서: 어린이도서 +150 · Why 시리즈 +100 · 만화 +50 · 📝 문제지 완북 +500코인 (엄마 확인 후 지급 · 하루 최대 1,000코인)</div>
 
       <div class="lib-shelf-head">
         <div class="lib-shelf-title">📖 읽은 책 선반</div>
@@ -1684,6 +1909,29 @@ html, body {
 <script type="text/javascript">
 (function () {
   var DRAW_COST = 100;
+  var DAILY_CAP = 1000;
+  var GOAL_5 = 5000;
+  var GOAL_10 = 10000;
+
+  /* 📖 오늘의 독서 세분화 (2026-12-18) — 아이별 코인 기준 */
+  var READ_OPTIONS = {
+    jiwon: [
+      { key: "children", icon: "📚", label: "어린이도서", coins: 150 },
+      { key: "why", icon: "❓", label: "Why 시리즈", coins: 100 },
+      { key: "comic", icon: "😆", label: "만화", coins: 50 }
+    ],
+    jiho: [
+      { key: "story", icon: "📖", label: "이야기책", coins: 150 },
+      { key: "picture", icon: "🖼️", label: "그림책", coins: 100 },
+      { key: "comic", icon: "😆", label: "만화", coins: 50 }
+    ]
+  };
+
+  /* ⚠️ 벌점 (엄마 비밀번호 0114 보호 · 하루 적립 한도와 별개) */
+  var PENALTIES = {
+    lie: { label: "거짓말", amount: 500 },
+    warn3: { label: "3번 경고", amount: 100 }
+  };
 
   var TASKS = {
     jiwon: {
@@ -1805,10 +2053,10 @@ html, body {
   var momPendingKid = "jiwon";
   var momAdminKid = "jiwon";
   var momAdminNotice = "";
-  var LIB_BOOK_REWARD = 300;
   var LIB_WORK_REWARD = 500;
   var libKid = "jiwon";
   var momPendingLib = null;
+  var libPickBookId = "";
 
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -1912,6 +2160,124 @@ html, body {
     writeStorage("routine_coins_" + kid, amount);
   }
 
+  function fmtNum(n) {
+    var s = "" + n;
+    var out = "";
+    var i;
+    for (i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return out;
+  }
+
+  /* ===== 하루 최대 적립 1,000코인 (아이별 · 엄마 수동 조정/벌점은 별개) ===== */
+  function dailyEarnedKey(kid) {
+    return "routine_daily_earned_" + kid + "_" + getTodayKey();
+  }
+
+  function isEarningLogText(text) {
+    var t = "" + text;
+    if (t.indexOf("엄마 관리") === 0) return false;
+    if (t.indexOf("벌점") === 0) return false;
+    if (t.indexOf("포켓몬 뽑기") === 0) return false;
+    return true;
+  }
+
+  function getDailyEarned(kid) {
+    var key = dailyEarnedKey(kid);
+    var v = readStorage(key, null);
+    if (typeof v === "number" && !isNaN(v)) {
+      if (v < 0) v = 0;
+      if (v > DAILY_CAP) v = DAILY_CAP;
+      return v;
+    }
+    // 저장된 값이 없으면 오늘 코인 내역에서 적립 항목을 합산해 초기화
+    var today = getTodayKey();
+    var log = getCoinLog(kid);
+    var sum = 0;
+    var i;
+    for (i = 0; i < log.length; i++) {
+      var e = log[i];
+      if (!e || e.date !== today) continue;
+      if (typeof e.delta !== "number") continue;
+      if (!isEarningLogText(e.text)) continue;
+      sum += e.delta;
+    }
+    if (sum < 0) sum = 0;
+    if (sum > DAILY_CAP) sum = DAILY_CAP;
+    writeStorage(key, sum);
+    return sum;
+  }
+
+  function setDailyEarned(kid, val) {
+    if (val < 0) val = 0;
+    if (val > DAILY_CAP) val = DAILY_CAP;
+    writeStorage(dailyEarnedKey(kid), val);
+  }
+
+  /* 적립(미션·독서·서재)에만 적용 — 하루 1,000코인을 넘으면 남은 한도만 지급 */
+  function grantEarnedCoins(kid, text, amount) {
+    var earned = getDailyEarned(kid);
+    var remain = DAILY_CAP - earned;
+    var before = getCoins(kid);
+    if (remain <= 0) {
+      return { credited: 0, requested: amount, partial: false, capped: true, earned: earned, before: before, after: before };
+    }
+    var credit = amount;
+    var partial = false;
+    if (credit > remain) {
+      credit = remain;
+      partial = true;
+    }
+    var after = before + credit;
+    setCoins(kid, after);
+    setDailyEarned(kid, earned + credit);
+    var logText = text;
+    if (partial) logText = text + " (하루 한도 적용)";
+    addCoinLog(kid, logText, credit, after);
+    return { credited: credit, requested: amount, partial: partial, capped: false, earned: earned + credit, before: before, after: after };
+  }
+
+  function showDailyCapModal(kid, title) {
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    showModal(
+      title || "🌙 오늘은 여기까지!",
+      "오늘 최대 1,000코인까지 다 모았어요!<br>" + kName + "의 오늘 적립: <b>" + fmtNum(getDailyEarned(kid)) + " / 1,000</b><br>내일 다시 모을 수 있어요! 현재 보유: <b>" + fmtNum(getCoins(kid)) + " 코인</b>",
+      '<span class="m-btn primary" onclick="closeModal()">알겠어요</span>'
+    );
+  }
+
+  /* ===== 📖 오늘의 독서 횟수 기록 ===== */
+  function readMapKey(kid) {
+    return "routine_read_" + kid + "_" + getTodayKey();
+  }
+
+  function getReadMap(kid) {
+    var v = readStorage(readMapKey(kid), {});
+    if (!v || typeof v !== "object") return {};
+    return v;
+  }
+
+  function getReadTotal(kid) {
+    var m = getReadMap(kid);
+    var n = 0;
+    var k;
+    for (k in m) {
+      if (m.hasOwnProperty(k) && typeof m[k] === "number") n += m[k];
+    }
+    return n;
+  }
+
+  function findReadOption(kid, key) {
+    var list = READ_OPTIONS[kid] || [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].key === key) return list[i];
+    }
+    return null;
+  }
+
   function getDoneMapByDate(kid, dateStr) {
     return readStorage("routine_done_" + kid + "_" + dateStr, {});
   }
@@ -1986,6 +2352,10 @@ html, body {
     document.getElementById("cnt_" + kid).innerHTML = doneCnt + " / " + total;
     document.getElementById("bar_" + kid).style.width = pct + "%";
     document.getElementById("coin_" + kid).innerHTML = getCoins(kid);
+    var dailyEl = document.getElementById("daily_" + kid);
+    if (dailyEl) dailyEl.innerHTML = "오늘 적립: <b>" + fmtNum(getDailyEarned(kid)) + " / 1,000</b>";
+    renderReading(kid);
+    renderGoalBanner();
 
     var msgEl = document.getElementById("msg_" + kid);
     var clearEl = document.getElementById("clear_" + kid);
@@ -2004,6 +2374,80 @@ html, body {
     }
   }
 
+  function renderReading(kid) {
+    var list = READ_OPTIONS[kid] || [];
+    var html = "";
+    var i;
+    for (i = 0; i < list.length; i++) {
+      var o = list[i];
+      html += '<div class="task-item-wrap">';
+      html += '<div class="read-btn" onclick="addReading(\'' + kid + '\',\'' + o.key + '\')">';
+      html += '<span class="read-ico">' + o.icon + '</span>';
+      html += '<span class="read-txt">' + o.label + '</span>';
+      html += '<span class="read-coin">+' + o.coins + '</span>';
+      html += '</div></div>';
+    }
+    var grid = document.getElementById("reading_" + kid);
+    if (grid) grid.innerHTML = html;
+    var badge = document.getElementById("readcnt_" + kid);
+    if (badge) badge.innerHTML = "오늘 " + getReadTotal(kid) + "회 읽음";
+  }
+
+  window.addReading = function (kid, key) {
+    var opt = findReadOption(kid, key);
+    if (!opt) return;
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var r = grantEarnedCoins(kid, "오늘의 독서: " + opt.label, opt.coins);
+    if (r.credited <= 0) {
+      showDailyCapModal(kid, "📖 " + kName + " 오늘의 독서");
+      return;
+    }
+    var rm = getReadMap(kid);
+    rm[key] = (rm[key] || 0) + 1;
+    writeStorage(readMapKey(kid), rm);
+    renderKid(kid);
+
+    var desc = "";
+    if (r.partial) {
+      desc += "오늘 한도가 얼마 남지 않아서 <b>+" + r.credited + "코인</b>만 적립됐어요.<br>(원래 +" + opt.coins + " 중 남은 한도만)";
+    } else {
+      desc += "<b>" + opt.label + "</b> 읽었어요! <b>+" + opt.coins + "코인</b> 적립!";
+    }
+    desc += "<br>현재 보유: <b>" + fmtNum(r.after) + " 코인</b>";
+    desc += "<br>오늘 적립: <b>" + fmtNum(r.earned) + " / 1,000</b> · 오늘 읽은 횟수: <b>" + getReadTotal(kid) + "회</b>";
+    if (r.earned >= DAILY_CAP) desc += "<br>오늘 최대 1,000코인까지 다 모았어요!";
+    showModal(
+      "📖 오늘의 독서 · " + opt.label,
+      desc,
+      '<span class="m-btn primary" onclick="closeModal()">좋아!</span>'
+    );
+  };
+
+  function renderGoalBanner() {
+    var sumEl = document.getElementById("goalSum");
+    if (!sumEl) return;
+    var sum = getCoins("jiwon") + getCoins("jiho");
+    sumEl.innerHTML = "합산 <b>" + fmtNum(sum) + "코인</b>";
+    renderGoalItem(5, GOAL_5, sum);
+    renderGoalItem(10, GOAL_10, sum);
+  }
+
+  function renderGoalItem(idNum, goal, sum) {
+    var pct = Math.round((sum / goal) * 100);
+    if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+    var bar = document.getElementById("goalBar" + idNum);
+    if (bar) bar.style.width = pct + "%";
+    var shown = sum > goal ? goal : sum;
+    var right = document.getElementById("goalRight" + idNum);
+    if (right) right.innerHTML = fmtNum(shown) + " / " + fmtNum(goal);
+    var achieved = sum >= goal;
+    var badge = document.getElementById("goalBadge" + idNum);
+    if (badge) badge.className = "goal-badge" + (achieved ? " show" : "");
+    var item = document.getElementById("goalItem" + idNum);
+    if (item) item.className = "goal-item" + (achieved ? " achieved" : "");
+  }
+
   window.toggleTask = function (kid, taskId) {
     var doneMap = getDoneMap(kid);
     if (doneMap[taskId] === true) {
@@ -2018,14 +2462,24 @@ html, body {
 
     if (cnt === total && !isAwardedToday(kid)) {
       setAwardedToday(kid, true);
-      var newCoins = getCoins(kid) + 200;
-      setCoins(kid, newCoins);
-      addCoinLog(kid, "오늘 미션 올클리어", 200, newCoins);
-      renderKid(kid);
       var kName = kid === "jiwon" ? "지원" : "지호";
+      var mr = grantEarnedCoins(kid, "오늘 미션 올클리어", 200);
+      renderKid(kid);
+      if (mr.credited <= 0) {
+        showModal(
+          "🎉 " + kName + " 오늘 미션 올클리어!",
+          "모든 도장을 다 찍었어요! ⭐<br>하지만 오늘 최대 1,000코인까지 다 모았어요!<br>현재 누적 코인: <b>" + fmtNum(mr.after) + " 코인</b>",
+          '<span class="m-btn primary" onclick="closeModal()">야호!</span>'
+        );
+        return;
+      }
+      var awardLine = mr.partial
+        ? "모든 도장을 다 찍어서 <b>+" + mr.credited + " 코인</b>을 받았어요!<br>(오늘 한도가 얼마 남지 않아 원래 +200 중 <b>+" + mr.credited + "</b>만 적립)"
+        : "모든 도장을 다 찍어서 <b>+200 코인</b>을 받았어요!";
+      var capLine = mr.earned >= DAILY_CAP ? "<br>오늘 최대 1,000코인까지 다 모았어요!" : "";
       showModal(
         "🎉 " + kName + " 오늘 미션 올클리어!",
-        "모든 도장을 다 찍어서 <b>+200 코인</b>을 받았어요!<br>현재 누적 코인: <b>" + newCoins + " 코인</b> ⭐<br>포켓몬 뽑기 <b>2번</b> 할 수 있어요!",
+        awardLine + "<br>현재 누적 코인: <b>" + fmtNum(mr.after) + " 코인</b> ⭐<br>오늘 적립: <b>" + fmtNum(mr.earned) + " / 1,000</b>" + capLine + "<br>포켓몬 뽑기 <b>" + Math.floor(mr.after / DRAW_COST) + "번</b> 할 수 있어요!",
         '<span class="m-btn primary" onclick="closeModal()">야호!</span>'
       );
       return;
@@ -2078,7 +2532,7 @@ html, body {
         var kName = kid === "jiwon" ? "지원" : "지호";
         askMomPw("🔐 엄마 확인", "🔄 " + kName + " 오늘 도장을 초기화하려면 비밀번호가 필요해요.<br>(코인과 포켓몬은 그대로 유지돼요)", "resetToday", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       } else if (type === "libAward") {
-        askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib ? momPendingLib : { kind: "book", id: "", kid: kid, title: "" }), "libAward", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+        askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib ? momPendingLib : { kind: "book", id: "", kid: kid, title: "", label: "", coins: 0 }), "libAward", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       } else {
         askMomPw("🔐 엄마 전용 관리", "엄마만 쓸 수 있는 관리 기능이에요.<br>비밀번호 4자리를 입력해 주세요.", "admin", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       }
@@ -2140,6 +2594,24 @@ html, body {
     renderMomAdmin();
   };
 
+  /* ⚠️ 벌점 차감 — 엄마 관리 모달(비밀번호 0114 인증 후)에서만 누를 수 있고 하루 적립 한도와 별개 */
+  window.momPenalty = function (type) {
+    var p = PENALTIES[type];
+    if (!p) return;
+    var kid = momAdminKid;
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    var before = getCoins(kid);
+    var deducted = p.amount;
+    if (deducted > before) deducted = before;
+    var after = before - deducted;
+    setCoins(kid, after);
+    addCoinLog(kid, "벌점: " + p.label + " (-" + p.amount + ")", -deducted, after);
+    renderKid(kid);
+    if (currentView === "coin") renderCoinView();
+    momAdminNotice = "⚠️ " + kName + " 벌점: " + p.label + " (-" + p.amount + "코인)" + (deducted < p.amount ? " · 보유 코인이 " + fmtNum(before) + "코인이라 " + fmtNum(deducted) + "코인만 차감" : "") + " → 현재 " + fmtNum(after) + "코인";
+    renderMomAdmin();
+  };
+
   window.momResetKid = function (kid) {
     var kName = kid === "jiwon" ? "지원" : "지호";
     setDoneMap(kid, {});
@@ -2166,6 +2638,7 @@ html, body {
     html += '<span class="pill-btn' + (kid === "jiho" ? " active-jiho" : "") + '" onclick="setMomAdminKid(\'jiho\')">💙 지호</span>';
     html += '</div>';
     html += '<div class="admin-balance">' + kName + ' 현재 코인: <b>💰 ' + c + ' 코인</b></div>';
+    html += '<div class="admin-daily">오늘 적립: ' + fmtNum(getDailyEarned(kid)) + ' / 1,000 · 아래 수동 조정·벌점은 한도와 별개에요</div>';
     if (momAdminNotice) {
       html += '<div class="admin-notice">' + escHtml(momAdminNotice) + '</div>';
     }
@@ -2181,6 +2654,11 @@ html, body {
     html += '<input type="text" id="momCoinReason" class="admin-input" placeholder="사유 (예: 심부름 칭찬, 약속 어김)" maxlength="30">';
     html += '<span class="m-btn primary" onclick="momApplyCoin(1)">+ 적립</span>';
     html += '<span class="m-btn" onclick="momApplyCoin(-1)">- 차감</span>';
+    html += '</div>';
+    html += '<div class="admin-box penalty-box">';
+    html += '<div class="admin-box-title">⚠️ 벌점 차감 — 대상: ' + kName + ' (하루 적립 한도와 별개)</div>';
+    html += '<span class="m-btn penalty" onclick="momPenalty(\'lie\')">거짓말 (-500코인)</span>';
+    html += '<span class="m-btn penalty" onclick="momPenalty(\'warn3\')">3번 경고 (-100코인)</span>';
     html += '</div>';
     html += '<div class="admin-box">';
     html += '<div class="admin-box-title">🔄 오늘 도장 초기화</div>';
@@ -2367,12 +2845,19 @@ html, body {
   }
 
   function isLibGiven(kid, kind, id) {
-    return libGivenMap(kid)[kind + ":" + id] === true;
+    var v = libGivenMap(kid)[kind + ":" + id];
+    return v === true || (v !== null && typeof v === "object");
   }
 
-  function markLibGiven(kid, kind, id) {
+  function libGivenInfo(kid, kind, id) {
+    var v = libGivenMap(kid)[kind + ":" + id];
+    if (v !== null && typeof v === "object") return v;
+    return null;
+  }
+
+  function markLibGiven(kid, kind, id, info) {
     var m = libGivenMap(kid);
-    m[kind + ":" + id] = true;
+    m[kind + ":" + id] = info ? info : true;
     writeStorage("routine_lib_given_" + kid, m);
   }
 
@@ -2397,8 +2882,9 @@ html, body {
 
   function libCardHtml(item, kind, kid) {
     var isBook = kind === "book";
-    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
+    var reward = LIB_WORK_REWARD;
     var given = isLibGiven(kid, kind, item.id);
+    var info = isBook ? libGivenInfo(kid, kind, item.id) : null;
     var tag = isBook ? (item.category || "책") : (item.subject || "문제지");
     var band = libBand(tag);
     var sub = [];
@@ -2418,9 +2904,17 @@ html, body {
     html += '<span class="lib-date">' + (item.date ? escHtml(item.date) + (isBook ? " 완독" : " 완북") : "") + '</span></div>';
     html += '<div class="lib-act">';
     if (given) {
-      html += '<span class="lib-done">🪙 지급됨 (+' + reward + ')</span>';
+      if (isBook && info && info.label && typeof info.coins === "number") {
+        html += '<span class="lib-done">🪙 지급됨 (+' + info.coins + ' · ' + escHtml(info.label) + ')</span>';
+      } else if (isBook) {
+        html += '<span class="lib-done">🪙 지급됨</span>';
+      } else {
+        html += '<span class="lib-done">🪙 지급됨 (+' + reward + ')</span>';
+      }
+    } else if (isBook) {
+      html += '<span class="lib-coin-btn" onclick="awardLibrary(\'book\',\'' + item.id + '\')">🪙 코인 주기</span>';
     } else {
-      html += '<span class="lib-coin-btn' + (isBook ? "" : " work") + '" onclick="awardLibrary(\'' + kind + '\',\'' + item.id + '\')">🪙 +' + reward + ' 주기</span>';
+      html += '<span class="lib-coin-btn work" onclick="awardLibrary(\'work\',\'' + item.id + '\')">🪙 +' + reward + ' 주기</span>';
     }
     html += '</div></div></div>';
     return html;
@@ -2459,6 +2953,14 @@ html, body {
     document.getElementById("libCoins").innerHTML = "💰 " + libKidName(libKid) + " " + getCoins(libKid) + " 코인";
     document.getElementById("libBookCount").innerHTML = books.length + "권 · 지급 " + bGiven + "권";
     document.getElementById("libWorkCount").innerHTML = works.length + "권 · 지급 " + wGiven + "권";
+    var guideEl = document.getElementById("libGuide");
+    if (guideEl) {
+      var ropts = READ_OPTIONS[libKid] || [];
+      var gparts = [];
+      var gi;
+      for (gi = 0; gi < ropts.length; gi++) gparts.push(ropts[gi].label + " +" + ropts[gi].coins);
+      guideEl.innerHTML = "📖 독서: " + gparts.join(" · ") + " · 📝 문제지 완북 +500코인 (엄마 확인 후 지급 · 하루 최대 1,000코인)";
+    }
     document.getElementById("libBookGrid").innerHTML = libGridHtml(books, "book", libKid);
     document.getElementById("libWorkGrid").innerHTML = libGridHtml(works, "work", libKid);
   }
@@ -2470,9 +2972,45 @@ html, body {
 
   function libAwardDesc(p) {
     var isBook = p.kind === "book";
-    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
-    return "‘<b>" + escHtml(p.title) + "</b>’<br>" + libKidName(p.kid) + "에게 <b>+" + reward + "코인</b>을 지급하려면 엄마 비밀번호가 필요해요.<br>코인 내역에 ‘" + (isBook ? "책 완독" : "문제지 완북") + ": " + escHtml(p.title) + "’으로 기록돼요.";
+    var coins = isBook ? (p.coins || 0) : LIB_WORK_REWARD;
+    var html = "‘<b>" + escHtml(p.title) + "</b>’<br>" + libKidName(p.kid) + "에게 <b>+" + coins + "코인</b>을 지급하려면 엄마 비밀번호가 필요해요.";
+    if (isBook && p.label) html += "<br>독서 종류: <b>" + escHtml(p.label) + "</b> (+" + coins + "코인)";
+    html += "<br>코인 내역에 ‘" + (isBook ? "책 완독: " : "문제지 완북: ") + escHtml(p.title) + "’으로 기록돼요.";
+    html += "<br><span style=\"font-size:11px;color:#8C7062;\">하루 최대 1,000코인 한도가 적용돼요.</span>";
+    return html;
   }
+
+  function openLibBookPicker(item) {
+    libPickBookId = item.id;
+    var ropts = READ_OPTIONS[libKid] || [];
+    var html = '<div style="font-size:13px;font-weight:800;color:#5C4338;margin-bottom:4px;">‘' + escHtml(item.title) + '’</div>';
+    html += '<div style="font-size:12px;color:#7D6457;margin-bottom:6px;">책 종류를 골라 주세요. (하루 최대 1,000코인)</div>';
+    var btns = "";
+    var i;
+    for (i = 0; i < ropts.length; i++) {
+      var o = ropts[i];
+      btns += '<span class="m-btn" onclick="chooseLibBook(\'' + item.id + '\',\'' + o.key + '\')">' + o.label + ' (+' + o.coins + ')</span>';
+    }
+    btns += '<span class="m-btn primary" onclick="closeModal()">취소</span>';
+    showModal("📖 " + libKidName(libKid) + " 독서 종류 선택", html, btns);
+  }
+
+  window.chooseLibBook = function (id, optKey) {
+    var item = libFindItem(libKid, "book", id);
+    if (!item) return;
+    if (isLibGiven(libKid, "book", id)) {
+      showModal(
+        "🪙 이미 지급한 항목이에요",
+        "‘" + escHtml(item.title) + "’은(는) 이미 코인을 지급했어요.<br>같은 책·문제지는 한 번만 지급돼요.",
+        '<span class="m-btn primary" onclick="closeModal()">확인</span>'
+      );
+      return;
+    }
+    var opt = findReadOption(libKid, optKey);
+    if (!opt) return;
+    momPendingLib = { kind: "book", id: id, kid: libKid, title: item.title, label: opt.label, coins: opt.coins };
+    askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib), "libAward", libKid, "");
+  };
 
   window.awardLibrary = function (kind, id) {
     var item = libFindItem(libKid, kind, id);
@@ -2485,7 +3023,11 @@ html, body {
       );
       return;
     }
-    momPendingLib = { kind: kind, id: id, kid: libKid, title: item.title };
+    if (kind === "book") {
+      openLibBookPicker(item);
+      return;
+    }
+    momPendingLib = { kind: kind, id: id, kid: libKid, title: item.title, label: "", coins: LIB_WORK_REWARD };
     askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib), "libAward", libKid, "");
   };
 
@@ -2497,7 +3039,7 @@ html, body {
       return;
     }
     var isBook = p.kind === "book";
-    var reward = isBook ? LIB_BOOK_REWARD : LIB_WORK_REWARD;
+    var reward = isBook ? (p.coins || 0) : LIB_WORK_REWARD;
     var kName = libKidName(p.kid);
     if (isLibGiven(p.kid, p.kind, p.id)) {
       showModal(
@@ -2507,20 +3049,24 @@ html, body {
       );
       return;
     }
-    var before = getCoins(p.kid);
-    var after = before + reward;
-    setCoins(p.kid, after);
-    addCoinLog(p.kid, (isBook ? "책 완독: " : "문제지 완북: ") + p.title, reward, after);
-    markLibGiven(p.kid, p.kind, p.id);
+    var r = grantEarnedCoins(p.kid, (isBook ? "책 완독: " : "문제지 완북: ") + p.title, reward);
+    if (r.credited <= 0) {
+      showDailyCapModal(p.kid, "🪙 " + kName + " 코인 지급");
+      return;
+    }
+    markLibGiven(p.kid, p.kind, p.id, isBook ? { label: p.label, coins: reward } : true);
     if (currentView === "library") renderLibrary();
     renderKid(p.kid);
     if (currentView === "coin") renderCoinView();
 
+    var noteHtml = r.partial
+      ? '<div style="margin-top:4px;font-size:12px;color:#B26A00;font-weight:800;">오늘 한도가 얼마 남지 않아 +' + r.credited + '코인만 적립됐어요 (원래 +' + reward + ').<br>오늘 최대 1,000코인까지 다 모았어요!</div>'
+      : '<div style="margin-top:4px;font-size:12px;color:#8C7062;">코인 내역에 기록했어요. · 오늘 적립 ' + fmtNum(r.earned) + ' / 1,000</div>';
     showModal(
-      "🪙 " + kName + " +" + reward + "코인 지급!",
-      '<div style="font-size:13px;font-weight:800;color:#5C4338;margin-bottom:6px;">' + (isBook ? "📖 책 완독" : "📝 문제지 완북") + ': ' + escHtml(p.title) + '</div>' +
-      '<div>' + kName + ' 코인: <b>' + before + ' → ' + after + ' 코인</b></div>' +
-      '<div style="margin-top:4px;font-size:12px;color:#8C7062;">코인 내역에 기록했어요.</div>',
+      "🪙 " + kName + " +" + r.credited + "코인 지급!",
+      '<div style="font-size:13px;font-weight:800;color:#5C4338;margin-bottom:6px;">' + (isBook ? "📖 책 완독" : "📝 문제지 완북") + (isBook && p.label ? " · " + escHtml(p.label) : "") + ': ' + escHtml(p.title) + '</div>' +
+      '<div>' + kName + ' 코인: <b>' + fmtNum(r.before) + ' → ' + fmtNum(r.after) + ' 코인</b></div>' +
+      noteHtml,
       '<span class="m-btn primary" onclick="closeModal()">좋아!</span>'
     );
   }
