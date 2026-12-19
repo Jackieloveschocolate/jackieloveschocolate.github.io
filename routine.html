@@ -845,6 +845,134 @@ html, body {
 .log-plus { color: #1E8E3E; font-weight: 800; }
 .log-minus { color: #D93025; font-weight: 800; }
 
+/* ===== 🔻 코인 차감 항목 카드 (코인 내역 탭에서 바로 보기) ===== */
+.deduct-card {
+  background-color: #FFF8F7;
+  border: 1.5px solid #F3C6C1;
+  -webkit-border-radius: 14px;
+  border-radius: 14px;
+  padding: 10px 12px 6px 12px;
+  margin-bottom: 12px;
+}
+.deduct-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #B3261E;
+  margin-bottom: 2px;
+  text-align: left;
+}
+.deduct-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9A6B63;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  text-align: left;
+}
+.deduct-grid {
+  width: 100%;
+  overflow: hidden;
+}
+.deduct-item {
+  float: left;
+  width: 50%;
+  padding: 3px 4px;
+}
+.deduct-inner {
+  background-color: #FFFFFF;
+  border: 1.5px solid #F1DAD6;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  padding: 7px 9px 8px 9px;
+}
+.deduct-head {
+  display: table;
+  width: 100%;
+}
+.deduct-name {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5C4338;
+}
+.deduct-amt {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 800;
+  color: #D93025;
+  white-space: nowrap;
+  padding-left: 4px;
+}
+.deduct-amt.small {
+  font-size: 11.5px;
+}
+.deduct-desc {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8C7062;
+  margin-top: 2px;
+  line-height: 1.35;
+  text-align: left;
+}
+.deduct-btn {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  -webkit-border-radius: 9px;
+  border-radius: 9px;
+  border: 1.5px solid #F3B6B0;
+  background-color: #FFF1F0;
+  color: #B3261E;
+  cursor: pointer;
+}
+.deduct-btn.mom {
+  border-color: #F2CB57;
+  background-color: #FFF3C4;
+  color: #704900;
+}
+
+/* ===== 코인 내역 필터 (전체 / 적립 / 차감) ===== */
+.log-filter-row {
+  margin-bottom: 8px;
+  text-align: left;
+}
+.log-filter-row .pill-btn {
+  margin-bottom: 3px;
+}
+.pill-btn.active-plus {
+  background-color: #E8F5E9;
+  border-color: #81C784;
+  color: #1E7E34;
+}
+.pill-btn.active-minus {
+  background-color: #FDECEA;
+  border-color: #F28B82;
+  color: #B3261E;
+}
+.sum-click {
+  cursor: pointer;
+}
+.sum-inner.sum-active-plus {
+  background-color: #E8F5E9;
+  border-color: #81C784;
+}
+.sum-inner.sum-active-minus {
+  background-color: #FDECEA;
+  border-color: #F28B82;
+}
+.sum-hint {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #A89486;
+  margin-top: 2px;
+}
+
 /* 저금통 모달 미니 내역 */
 .coin-modal-bal {
   font-size: 14px;
@@ -1522,6 +1650,14 @@ html, body {
     font-size: 12px;
   }
 
+  /* 코인 차감 항목 카드: 1열 */
+  .deduct-item {
+    width: 100%;
+  }
+  .deduct-title {
+    font-size: 13px;
+  }
+
   /* 모달 */
   .modal-box {
     width: 92%;
@@ -1825,6 +1961,55 @@ html, body {
         </div>
       </div>
       <div class="sum-row" id="coinLogSummary"></div>
+
+      <!-- 🔻 코인 차감 항목 (코인 내역 탭에서 바로 보기) -->
+      <div class="deduct-card" id="coinDeductCard">
+        <div class="deduct-title">🔻 코인 차감 항목</div>
+        <div class="deduct-sub" id="deductTarget">현재 대상: 🌸 지원 · 벌점 차감 버튼은 엄마 비밀번호 확인 후 적용돼요</div>
+        <div class="deduct-grid">
+          <div class="deduct-item">
+            <div class="deduct-inner">
+              <div class="deduct-head">
+                <span class="deduct-name">⚡ 포켓몬 뽑기</span>
+                <span class="deduct-amt">-100코인</span>
+              </div>
+              <div class="deduct-desc">도감 탭에서 1회 뽑기 시 자동 차감</div>
+            </div>
+          </div>
+          <div class="deduct-item">
+            <div class="deduct-inner">
+              <div class="deduct-head">
+                <span class="deduct-name">🤥 거짓말</span>
+                <span class="deduct-amt">-500코인</span>
+              </div>
+              <div class="deduct-desc">엄마 비밀번호 확인 후 바로 차감</div>
+              <span class="deduct-btn" onclick="coinQuickPenalty('lie')">거짓말 (-500코인)</span>
+            </div>
+          </div>
+          <div class="deduct-item">
+            <div class="deduct-inner">
+              <div class="deduct-head">
+                <span class="deduct-name">⚠️ 3번 경고</span>
+                <span class="deduct-amt">-100코인</span>
+              </div>
+              <div class="deduct-desc">엄마 비밀번호 확인 후 바로 차감</div>
+              <span class="deduct-btn" onclick="coinQuickPenalty('warn3')">3번 경고 (-100코인)</span>
+            </div>
+          </div>
+          <div class="deduct-item">
+            <div class="deduct-inner">
+              <div class="deduct-head">
+                <span class="deduct-name">👩 엄마 직접 차감</span>
+                <span class="deduct-amt small">원하는 만큼</span>
+              </div>
+              <div class="deduct-desc">엄마 관리에서 금액·사유를 적어 차감</div>
+              <span class="deduct-btn mom" onclick="openMomAdmin()">🔐 직접 차감</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="log-filter-row" id="coinLogFilter"></div>
       <div id="coinLogBody"></div>
     </div>
   </div>
@@ -2000,11 +2185,13 @@ html, body {
   };
   var pokeKid = "jiwon";
   var coinKid = "jiwon";
+  var coinFilter = "all";
   var currentView = "today";
   var COIN_LOG_MAX = 100;
   var MOM_PW = "0114";
   var momPendingType = "";
   var momPendingKid = "jiwon";
+  var momPendingPenalty = "";
   var momAdminKid = "jiwon";
   var momAdminNotice = "";
   var LIB_WORK_REWARD = 500;
@@ -2416,6 +2603,8 @@ html, body {
         askMomPw("🔐 엄마 확인", "🔄 " + kName + " 오늘 도장을 초기화하려면 비밀번호가 필요해요.<br>(코인과 포켓몬은 그대로 유지돼요)", "resetToday", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       } else if (type === "libAward") {
         askMomPw("🔐 엄마 확인", libAwardDesc(momPendingLib ? momPendingLib : { kind: "book", id: "", kid: kid, title: "", label: "", coins: 0 }), "libAward", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+      } else if (type === "penalty") {
+        askMomPw("🔐 엄마 확인", penaltyPwDesc(kid, momPendingPenalty), "penalty", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       } else {
         askMomPw("🔐 엄마 전용 관리", "엄마만 쓸 수 있는 관리 기능이에요.<br>비밀번호 4자리를 입력해 주세요.", "admin", kid, "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
       }
@@ -2425,12 +2614,41 @@ html, body {
       doResetToday(kid);
     } else if (type === "libAward") {
       doAwardLibrary();
+    } else if (type === "penalty") {
+      doQuickPenalty(kid);
     } else {
       momAdminKid = kid || momAdminKid || "jiwon";
       momAdminNotice = "";
       renderMomAdmin();
     }
   };
+
+  /* ⚠️ 벌점 확인 모달 문구 · 코인 내역 탭의 ‘바로 차감’ 버튼(coinQuickPenalty)용 */
+  function penaltyPwDesc(kid, type) {
+    var p = PENALTIES[type];
+    var kName = kid === "jiwon" ? "지원" : "지호";
+    if (!p) return "";
+    return "⚠️ <b>" + kName + "</b>에게 <b>" + p.label + " (-" + p.amount + "코인)</b> 벌점을 차감하려면 엄마 비밀번호가 필요해요.<br>현재 " + kName + " 보유 코인: <b>" + fmtNum(getCoins(kid)) + " 코인</b>";
+  }
+
+  window.coinQuickPenalty = function (type) {
+    var p = PENALTIES[type];
+    if (!p) return;
+    momPendingPenalty = type;
+    var kid = coinKid || "jiwon";
+    askMomPw("🔐 엄마 확인", penaltyPwDesc(kid, type), "penalty", kid, "");
+  };
+
+  function doQuickPenalty(kid) {
+    var p = PENALTIES[momPendingPenalty];
+    if (!p) { closeModal(); return; }
+    var msg = applyPenaltyTo(kid, momPendingPenalty);
+    showModal(
+      "⚠️ 벌점 차감 완료",
+      msg + '<br><span style="font-size:12px;color:#8C7062;">코인 내역에 기록됐어요.</span>',
+      '<span class="m-btn primary" onclick="closeModal()">확인</span>'
+    );
+  }
 
   window.openMomAdmin = function (kid) {
     var k = kid || coinKid || "jiwon";
@@ -2477,11 +2695,10 @@ html, body {
     renderMomAdmin();
   };
 
-  /* ⚠️ 벌점 차감 — 엄마 관리 모달(비밀번호 0114 인증 후)에서만 누를 수 있고 하루 적립 한도와 별개 */
-  window.momPenalty = function (type) {
+  /* ⚠️ 벌점 차감 — 비밀번호(0114) 확인 후에만 실행. 코인 내역 탭의 ‘바로 차감’ 버튼과 엄마 관리 모달이 함께 쓴다 */
+  function applyPenaltyTo(kid, type) {
     var p = PENALTIES[type];
-    if (!p) return;
-    var kid = momAdminKid;
+    if (!p) return "";
     var kName = kid === "jiwon" ? "지원" : "지호";
     var before = getCoins(kid);
     var deducted = p.amount;
@@ -2491,7 +2708,13 @@ html, body {
     addCoinLog(kid, "벌점: " + p.label + " (-" + p.amount + ")", -deducted, after);
     renderKid(kid);
     if (currentView === "coin") renderCoinView();
-    momAdminNotice = "⚠️ " + kName + " 벌점: " + p.label + " (-" + p.amount + "코인)" + (deducted < p.amount ? " · 보유 코인이 " + fmtNum(before) + "코인이라 " + fmtNum(deducted) + "코인만 차감" : "") + " → 현재 " + fmtNum(after) + "코인";
+    return "⚠️ " + kName + " 벌점: " + p.label + " (-" + p.amount + "코인)" + (deducted < p.amount ? " · 보유 코인이 " + fmtNum(before) + "코인이라 " + fmtNum(deducted) + "코인만 차감" : "") + " → 현재 " + fmtNum(after) + "코인";
+  }
+
+  window.momPenalty = function (type) {
+    var p = PENALTIES[type];
+    if (!p) return;
+    momAdminNotice = applyPenaltyTo(momAdminKid, type);
     renderMomAdmin();
   };
 
@@ -3147,6 +3370,12 @@ html, body {
     renderCoinView();
   };
 
+  window.setCoinFilter = function (f) {
+    if (f !== "plus" && f !== "minus" && f !== "all") f = "all";
+    coinFilter = f;
+    renderCoinView();
+  };
+
   window.goCoinHistory = function (kid) {
     if (kid) coinKid = kid;
     closeModal();
@@ -3157,26 +3386,61 @@ html, body {
     document.getElementById("coinKid_jiwon").className = "pill-btn" + (coinKid === "jiwon" ? " active-jiwon" : "");
     document.getElementById("coinKid_jiho").className = "pill-btn" + (coinKid === "jiho" ? " active-jiho" : "");
 
+    var kName = coinKid === "jiwon" ? "지원" : "지호";
+    var kFace = coinKid === "jiwon" ? "🌸 지원" : "💙 지호";
+    var deductTarget = document.getElementById("deductTarget");
+    if (deductTarget) {
+      deductTarget.innerHTML = "현재 대상: <b>" + kFace + "</b> · 벌점 차감 버튼은 엄마 비밀번호 확인 후 " + kName + "에게 적용돼요";
+    }
+
     var log = getCoinLog(coinKid);
     var earned = 0;
     var used = 0;
+    var plusCount = 0;
+    var minusCount = 0;
     var i;
     for (i = 0; i < log.length; i++) {
       var d = log[i].delta;
       if (typeof d !== "number") continue;
-      if (d > 0) earned += d;
-      else if (d < 0) used += (0 - d);
+      if (d > 0) {
+        earned += d;
+        plusCount++;
+      } else if (d < 0) {
+        used += (0 - d);
+        minusCount++;
+      }
     }
 
     var sumHtml = "";
-    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">현재 보유 코인</div><div class="sum-val">💰 ' + getCoins(coinKid) + '</div></div></div>';
-    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">적립 합계</div><div class="sum-val" style="color:#1E8E3E;">+' + earned + '</div></div></div>';
-    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">사용 합계</div><div class="sum-val" style="color:#D93025;">-' + used + '</div></div></div>';
-    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">기록 건수</div><div class="sum-val">' + log.length + '건</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner"><div class="sum-lbl">현재 보유 코인</div><div class="sum-val">💰 ' + getCoins(coinKid) + '</div><div class="sum-hint">&nbsp;</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner sum-click' + (coinFilter === "plus" ? " sum-active-plus" : "") + '" onclick="setCoinFilter(\'plus\')"><div class="sum-lbl">총 적립</div><div class="sum-val" style="color:#1E8E3E;">+' + earned + '</div><div class="sum-hint">눌러서 적립 (+)만 보기</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner sum-click' + (coinFilter === "minus" ? " sum-active-minus" : "") + '" onclick="setCoinFilter(\'minus\')"><div class="sum-lbl">총 사용/차감</div><div class="sum-val" style="color:#D93025;">-' + used + '</div><div class="sum-hint">눌러서 차감 (-)만 보기</div></div></div>';
+    sumHtml += '<div class="sum-box"><div class="sum-inner sum-click" onclick="setCoinFilter(\'all\')"><div class="sum-lbl">기록 건수</div><div class="sum-val">' + log.length + '건</div><div class="sum-hint">눌러서 전체 보기</div></div></div>';
     document.getElementById("coinLogSummary").innerHTML = sumHtml;
 
-    if (!log.length) {
-      document.getElementById("coinLogBody").innerHTML = '<div class="coin-log-empty">아직 코인 적립·사용 내역이 없어요.<br>오늘 미션을 모두 완료하면 +200코인이 쌓여요!</div>';
+    var filterHtml = "";
+    filterHtml += '<span class="pill-btn' + (coinFilter === "all" ? " active-mode" : "") + '" id="coinFilter_all" onclick="setCoinFilter(\'all\')">전체 (' + log.length + ')</span>';
+    filterHtml += '<span class="pill-btn' + (coinFilter === "plus" ? " active-plus" : "") + '" id="coinFilter_plus" onclick="setCoinFilter(\'plus\')">적립 (+) ' + plusCount + '건</span>';
+    filterHtml += '<span class="pill-btn' + (coinFilter === "minus" ? " active-minus" : "") + '" id="coinFilter_minus" onclick="setCoinFilter(\'minus\')">차감 (-) ' + minusCount + '건</span>';
+    document.getElementById("coinLogFilter").innerHTML = filterHtml;
+
+    var rows = [];
+    for (i = 0; i < log.length; i++) {
+      var fe = log[i];
+      var fd = fe.delta;
+      if (coinFilter === "plus" && !(typeof fd === "number" && fd > 0)) continue;
+      if (coinFilter === "minus" && !(typeof fd === "number" && fd < 0)) continue;
+      rows.push(fe);
+    }
+
+    if (!rows.length) {
+      if (coinFilter === "minus") {
+        document.getElementById("coinLogBody").innerHTML = '<div class="coin-log-empty">아직 차감된 내역이 없어요.<br><span style="font-size:11.5px;color:#B09A88;">포켓몬 뽑기나 벌점 차감이 생기면 여기에 보여요.</span></div>';
+      } else if (coinFilter === "plus") {
+        document.getElementById("coinLogBody").innerHTML = '<div class="coin-log-empty">아직 적립 (+) 내역이 없어요.</div>';
+      } else {
+        document.getElementById("coinLogBody").innerHTML = '<div class="coin-log-empty">아직 코인 적립·사용 내역이 없어요.<br>오늘 미션을 모두 완료하면 +200코인이 쌓여요!</div>';
+      }
       return;
     }
 
@@ -3186,8 +3450,8 @@ html, body {
     html += '<th style="width:13%;text-align:right;">변동</th>';
     html += '<th style="width:16%;text-align:right;">남은 코인</th>';
     html += '</tr></thead><tbody>';
-    for (i = 0; i < log.length; i++) {
-      var e = log[i];
+    for (i = 0; i < rows.length; i++) {
+      var e = rows[i];
       var sign = e.delta > 0 ? "+" : "";
       var cls = e.delta >= 0 ? "log-plus" : "log-minus";
       html += '<tr>';
