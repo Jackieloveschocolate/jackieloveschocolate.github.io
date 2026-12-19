@@ -289,6 +289,18 @@ body {
   display: inline-block;
   vertical-align: top;
   text-align: center;
+  margin: 0 1px;
+}
+.vt {
+  display: inline;
+}
+.vt2 .vcol {
+  font-size: 11px;
+  letter-spacing: -0.3px;
+}
+.vt3 .vcol {
+  font-size: 10px;
+  letter-spacing: -0.3px;
 }
 .spine-pub {
   position: absolute;
@@ -816,7 +828,8 @@ body {
       }
       html += '<span class="vcol">' + lines.join("<br>") + '</span>';
     }
-    return html;
+    if (!html) return "";
+    return '<span class="vt vt' + cols.length + '">' + html + '</span>';
   }
 
   function charsHtml(text) {
