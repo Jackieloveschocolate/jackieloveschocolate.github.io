@@ -3696,6 +3696,16 @@ html, body {
     writeStorage("routine_fix_v20261219_2", true);
   }
 
+  /* ===== 1회성 보정 (2026-12-19): 지원이 게임시간 30분 → 500코인 차감 ===== */
+  /* 보유 코인에서 500코인을 빼고 내역에 기록한다. 오늘 적립 한도·지호 데이터·다른 내역은 건드리지 않는다. */
+  if (!readStorage("routine_fix_v20261219_3", false)) {
+    var gameBefore = getCoins("jiwon");
+    var gameAfter = Math.max(0, gameBefore - 500);
+    setCoins("jiwon", gameAfter);
+    addCoinLog("jiwon", "게임시간 30분", gameAfter - gameBefore, gameAfter);
+    writeStorage("routine_fix_v20261219_3", true);
+  }
+
   renderDateLabel();
   renderMomMemo();
   renderKid("jiwon");
