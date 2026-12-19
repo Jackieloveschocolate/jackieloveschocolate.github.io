@@ -3398,6 +3398,40 @@ html, body {
     writeStorage("routine_fix_v20261219_1", true);
   }
 
+  /* ===== 1회성 보정 (2026-12-19): 지원이 코인 내역 상계 2건(+200 오류 / -200 올클리어 보상 초기화) 삭제 ===== */
+  /* 두 항목의 변동 합이 0이라 보유 코인·오늘 적립·다른 내역은 그대로 두고, 이 두 줄만 내역에서 지운다. */
+  if (!readStorage("routine_fix_v20261219_2", false)) {
+    var netLog = getCoinLog("jiwon");
+    var netPlusIdx = -1;
+    var netMinusIdx = -1;
+    var nli;
+    for (nli = 0; nli < netLog.length; nli++) {
+      var netEntry = netLog[nli];
+      if (!netEntry) continue;
+      var netText = netEntry.text !== undefined && netEntry.text !== null ? "" + netEntry.text : "";
+      var netDelta = typeof netEntry.delta === "number" && !isNaN(netEntry.delta) ? netEntry.delta : 0;
+      if (netPlusIdx === -1 && netDelta === 200 && netText.indexOf("오류") !== -1) {
+        netPlusIdx = nli;
+      }
+      if (netMinusIdx === -1 && netDelta === -200 && netText.indexOf("올클리어 보상 초기화") !== -1) {
+        netMinusIdx = nli;
+      }
+    }
+    if (netPlusIdx !== -1 && netMinusIdx !== -1 && netPlusIdx !== netMinusIdx) {
+      var netPlusEntry = netLog[netPlusIdx];
+      var netMinusEntry = netLog[netMinusIdx];
+      if (netPlusEntry.delta + netMinusEntry.delta === 0) {
+        var netKeep = [];
+        for (nli = 0; nli < netLog.length; nli++) {
+          if (nli === netPlusIdx || nli === netMinusIdx) continue;
+          netKeep.push(netLog[nli]);
+        }
+        writeStorage("routine_coin_log_jiwon", netKeep);
+      }
+    }
+    writeStorage("routine_fix_v20261219_2", true);
+  }
+
   renderDateLabel();
   renderMomMemo();
   renderKid("jiwon");
