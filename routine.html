@@ -878,6 +878,9 @@ html, body {
   width: 50%;
   padding: 3px 4px;
 }
+.deduct-item.wide {
+  width: 100%;
+}
 .deduct-inner {
   background-color: #FFFFFF;
   border: 1.5px solid #F1DAD6;
@@ -1965,7 +1968,7 @@ html, body {
       <!-- 🔻 코인 차감 항목 (코인 내역 탭에서 바로 보기) -->
       <div class="deduct-card" id="coinDeductCard">
         <div class="deduct-title">🔻 코인 차감 항목</div>
-        <div class="deduct-sub" id="deductTarget">현재 대상: 🌸 지원 · 벌점 차감 버튼은 엄마 비밀번호 확인 후 적용돼요</div>
+        <div class="deduct-sub" id="deductTarget">현재 대상: 🌸 지원 · 차감 버튼은 엄마 비밀번호 확인 후 적용돼요</div>
         <div class="deduct-grid">
           <div class="deduct-item">
             <div class="deduct-inner">
@@ -1997,6 +2000,16 @@ html, body {
             </div>
           </div>
           <div class="deduct-item">
+            <div class="deduct-inner">
+              <div class="deduct-head">
+                <span class="deduct-name">🎮 게임시간 30분</span>
+                <span class="deduct-amt">-500코인</span>
+              </div>
+              <div class="deduct-desc">엄마 비밀번호 확인 후 바로 차감</div>
+              <span class="deduct-btn" onclick="coinQuickPenalty('game30')">게임시간 30분 (-500코인)</span>
+            </div>
+          </div>
+          <div class="deduct-item wide">
             <div class="deduct-inner">
               <div class="deduct-head">
                 <span class="deduct-name">👩 엄마 직접 차감</span>
@@ -2090,7 +2103,8 @@ html, body {
   /* ⚠️ 벌점 (엄마 비밀번호 0114 보호 · 하루 적립 한도와 별개) */
   var PENALTIES = {
     lie: { label: "거짓말", amount: 500 },
-    warn3: { label: "3번 경고", amount: 100 }
+    warn3: { label: "3번 경고", amount: 100 },
+    game30: { label: "게임시간 30분", amount: 500, icon: "🎮", logText: "게임시간 30분" }
   };
 
   var TASKS = {
@@ -2628,6 +2642,9 @@ html, body {
     var p = PENALTIES[type];
     var kName = kid === "jiwon" ? "지원" : "지호";
     if (!p) return "";
+    if (p.logText) {
+      return (p.icon || "⚠️") + " <b>" + kName + "</b>에게 <b>" + p.label + " (-" + p.amount + "코인)</b>을 차감하려면 엄마 비밀번호가 필요해요.<br>현재 " + kName + " 보유 코인: <b>" + fmtNum(getCoins(kid)) + " 코인</b>";
+    }
     return "⚠️ <b>" + kName + "</b>에게 <b>" + p.label + " (-" + p.amount + "코인)</b> 벌점을 차감하려면 엄마 비밀번호가 필요해요.<br>현재 " + kName + " 보유 코인: <b>" + fmtNum(getCoins(kid)) + " 코인</b>";
   }
 
@@ -2644,7 +2661,7 @@ html, body {
     if (!p) { closeModal(); return; }
     var msg = applyPenaltyTo(kid, momPendingPenalty);
     showModal(
-      "⚠️ 벌점 차감 완료",
+      p.logText ? ((p.icon || "⚠️") + " " + p.label + " 차감 완료") : "⚠️ 벌점 차감 완료",
       msg + '<br><span style="font-size:12px;color:#8C7062;">코인 내역에 기록됐어요.</span>',
       '<span class="m-btn primary" onclick="closeModal()">확인</span>'
     );
@@ -2705,10 +2722,11 @@ html, body {
     if (deducted > before) deducted = before;
     var after = before - deducted;
     setCoins(kid, after);
-    addCoinLog(kid, "벌점: " + p.label + " (-" + p.amount + ")", -deducted, after);
+    addCoinLog(kid, p.logText ? p.logText : ("벌점: " + p.label + " (-" + p.amount + ")"), -deducted, after);
     renderKid(kid);
     if (currentView === "coin") renderCoinView();
-    return "⚠️ " + kName + " 벌점: " + p.label + " (-" + p.amount + "코인)" + (deducted < p.amount ? " · 보유 코인이 " + fmtNum(before) + "코인이라 " + fmtNum(deducted) + "코인만 차감" : "") + " → 현재 " + fmtNum(after) + "코인";
+    var head = p.logText ? ((p.icon || "⚠️") + " " + kName + " ") : ("⚠️ " + kName + " 벌점: ");
+    return head + p.label + " (-" + p.amount + "코인)" + (deducted < p.amount ? " · 보유 코인이 " + fmtNum(before) + "코인이라 " + fmtNum(deducted) + "코인만 차감" : "") + " → 현재 " + fmtNum(after) + "코인";
   }
 
   window.momPenalty = function (type) {
@@ -2762,9 +2780,10 @@ html, body {
     html += '<span class="m-btn" onclick="momApplyCoin(-1)">- 차감</span>';
     html += '</div>';
     html += '<div class="admin-box penalty-box">';
-    html += '<div class="admin-box-title">⚠️ 벌점 차감 — 대상: ' + kName + ' (하루 적립 한도와 별개)</div>';
+    html += '<div class="admin-box-title">⚠️ 벌점 · 차감 바로 적용 — 대상: ' + kName + ' (하루 적립 한도와 별개)</div>';
     html += '<span class="m-btn penalty" onclick="momPenalty(\'lie\')">거짓말 (-500코인)</span>';
     html += '<span class="m-btn penalty" onclick="momPenalty(\'warn3\')">3번 경고 (-100코인)</span>';
+    html += '<span class="m-btn penalty" onclick="momPenalty(\'game30\')">🎮 게임시간 30분 (-500코인)</span>';
     html += '</div>';
     html += '<div class="admin-box">';
     html += '<div class="admin-box-title">🔄 오늘 도장 초기화</div>';
@@ -3390,7 +3409,7 @@ html, body {
     var kFace = coinKid === "jiwon" ? "🌸 지원" : "💙 지호";
     var deductTarget = document.getElementById("deductTarget");
     if (deductTarget) {
-      deductTarget.innerHTML = "현재 대상: <b>" + kFace + "</b> · 벌점 차감 버튼은 엄마 비밀번호 확인 후 " + kName + "에게 적용돼요";
+      deductTarget.innerHTML = "현재 대상: <b>" + kFace + "</b> · 차감 버튼은 엄마 비밀번호 확인 후 " + kName + "에게 적용돼요";
     }
 
     var log = getCoinLog(coinKid);
