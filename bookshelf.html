@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="내가 읽었어요">
+<link rel="apple-touch-icon" href="bookshelf-icon.png">
+<link rel="apple-touch-icon-precomposed" href="bookshelf-icon.png">
+<link rel="icon" type="image/png" href="bookshelf-icon.png">
+<title>내가 읽었어요 책꽂이 · 우리집 서재</title>
+<style>
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #17110C;
+  color: #F4EDE2;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#1D1610), to(#0F0B08));
+  background-image: -webkit-linear-gradient(top, #1D1610 0%, #0F0B08 100%);
+}
+
+/* 어두운 월넛 우드 서재 벽 */
+.study {
+  max-width: 980px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 12px 16px 26px 16px;
+  background-color: #18120D;
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAspElEQVR42nWdQY8sy26cyRwbEKCVAHsn6P//OkMLPcsLTdKLTEZ8zBodCfe+M7enu7oqk0kGI4L5z//0P//tf//Lv//jP3NlVFRVROyqiFgrqyIiMrOqVmZFrIxdkRG7au/KjPP6jKiIlRkRVedtIjIioipW9l8yfs5f8n5cZlbU764671uxVq7M8/KoyMzzEecazrX9rHUu9h//+f/+9X/9y//5j/9bEXvXuQD9+fm5b5Qr/+u/frP/694VUbvuNa6Va+Xedb7p+ed5ZWaeb/ez1u4vVn3lmfcuVdXPWpnn1mX075+Xnf+hO3l+8bxinUvwl+xPXbxBVeeOnF/Le1trrcTXzsysijofE1HRn3H+WlVRGZGRVbF3nc+tqL3r3OiMPH8qIirOu0XG+bevba2K6kd0/2jp8BFkZEVl3kupqt135nzHzDifqruv+153CdZP5lr3wd+7ed4uw6vsrpbzu/5ZRey99y5f0n0e969LV3qfTL/FeRiZGVH3wd7dEBlxnvz53meN1LnDGXkfSUTUeYrBJ1HnHuVa/k+9Iqqi34dfpvzrutnx3v24K70/q59Z9YXfb553KZz1cZ5iVtVaS3d/77vbzrI4i/o+LXzW+aS991mL5+oW7m9GrMzs53cesD7lLJc1v8D9vbMcxte7+6H2rl31u+tc5d2Gmec7nes72/ncyxt4eqv6XaujysqzMNe6SwdXGHGWcK+0Cu/9syPHak+tMj+8888TRtbZ2XcXlp6T1v79Hx0S7iLNjOitk70H9ETTW/9GyApurHPNq1+8/FmxMld/xllSuc86fu9+ZtxLjzwx/f7hE7r71AHw3q9zuVV1Q0zcI6T3EDZmPz9d5d4740aw36q8waGqqvZ4UNoofercm/K+f782dTNnsO7HdzfKDQbnK/fyON+3g8QIQCfonW2keJgdhFPna+Z5wfKdwooe2zvi/Mddlb0TdSp2SLm7cmVG1b4ngcPO2cv3eeCKb7jvr3s++7yv1ldhJVY4oEXmOTxOvnBCZZ2bm/ph5DoXN77V2Wx9YDnROKuEAe4siHO77+pk2O+gyWVw/nVi0nm9Drl973BvAp8BcVf4uae6gpv83D2VHcFSe+ochmfh73LAveEE+6k6QO2tk+5ujezbUbu+T/8cOU8APU96rfvyXRWZJ91iFMYhhAdd9znptDsBajyeG1frns+R2kYK9H1h/f6pQyUKGc1ZCnzluSn3ePAGRB45d3a/JQ/6lb1DdQbort5QWMVUwXH5HLj9K1WKTvfFpVW/bkZUSvvOsrqLFJd6gnTmuEgt0NRprDjTIeWspIxxyJ9HdLKgvbfvz/1nbKyFqlhr+QzHXsvOo87SPCdrh+66R6BP5O0KoAPfudxSmhQZnft0ytSJXZ869y76kJg7FEneyQp8H2/w0+I6F9MP0TliaqsXjl8dJ9nBre/Gs55OXM7g8ziP/KzZEyWU5jyREFvnLsu8Z16v/X40Z3fqRq3lyMNkd/Fdda7ufU/Im7b7/mbVWGPnV87DY/11/r60VDO0EBILNT9Jj7KR3eFYN7I3lgKt0sGzuM6Pb2Y1w04ohlTXgDdLqWJky3toec3cVYzLWzeTwQnnZ6OkyMUN1zdTm3ufQ7f5nvH9/Xep+vjGI5wH0QdXdYBwQKvOdvWoer30iq6Rxo1ljXrmbGul0jeVyufyMiJ3xbi2rga6DO9MEYmmCo5xJR0JtFfW8/pw3qHSR6+5CV6ekgI/wbWeHy7k0Pf7FApulf5bKw9fLHxspDdnuU7K/v8oJmpxqt8KF+032a/IlcI2OqakykBF9hMalRnr62UoeEbXdV1Md7RcSHi6Hr5wwt5VUf2TWxl2eCufojhm9Dg73XbQVQbF07s6xF2IIfz8HS9P8XY+6dRHSqrOQZ+drva3uh+t4r4XYKho2jpyEeuU4y9kZqqElW7z1BVCZVyhbibjHN6fcOod/3p/Sj5hITtUPiWLksC+z3my8nxCXEY/rrt7V2eV+qDUOqw6JZezIHyBfLOL6qw/7mVpH7C2PGvwd299PZcLgdqtc4xQ4OoFqGz1TcPPf32ipxCMuakbYYqJpt3cAZDXqHj6fCqlsDrMtjdTEWgSUhSoeIB2hDZtISKdjPHchjV2QNxa6u5NIyonLjihVt7dEfnif2eBIML2Wdylud5wrbxBuUYtuqty5dlGjssObHdz6DuMgrGcEOO8SWWQereBiOl5+6+lxdT5utCqxI2OBj6NDmkDKGclvMY6zXejAMbd+4hj88YvZPLZsX6ltzDCjjEsn46ISLsf7U1LDlSC2iqRjKfKVyFIGWutDoOENi9OpbKc2dSJcnvfU0dYCGsCBpNgrlu9VBC46gLOoRMbUSyqIht6u2G8LnSvo5EbesWoeC9CoszpHEqqtuuUDwj3gVRn6UcNn3U9eVAElSH3rxMvchbbXz76/1zu735i5z0XDrdOjXz3+7rrhfcMaRiaVmW7Ro15l5xr5l23aAfo1sAM6uFG/InjjmuLmzovbslxHHWbwtAjAMeqAfAGksKLVSCXO9UN71c/t+rK1h/k0AlQWr/il4XLRkWw+hQoB5/IdXMdH4mdDrFJUl3lfmu3NQ53x0AV1YE68BTYF9Nedx90GADIunAGCLA1jqG7WYpx2tQq/7ofhLwYPaMg+OdthDW5AdH0uTKT7g76M4lONXnYb3DbTYlmQ4k4pdUdyF6wiDa323GThU6BBBLfcErQt1jZ4nRcqGo7nU2eCsUs6IQUnSpP/X4PJQRWFWsHKhG4r6LBS6af1t2qu5786lyQ8Poqd6N0u7faPiVMNE8XUP0Gt8Cwgp23dCOoUQGHch5w0e98vsjv3gtne+c2FfXszei42s3Wfoe7gNatcnPiwX4ATCkKAEMVEE6mceVkOQbm571ZvS+iVE9yETtwVUPN2xf3hY9Q+GiDRjFb7fjrjaXzf/YIC3jUW53GiMBLPSgtzbv54tNlDDU+gp0SFdKFJnnjrPtiQbVV4urEv49hZLt594qgj8YN+wMaSNysRbsjG7N9keljoEYqMRbyKZIPNJID8+P6vU1Ttp+qP+W0P9XcfvdiPohbdX/Yy5GL4vTA+/DqA6m6SV7a8awEffyw7987IG/m5CZJ93rUdzrdmHNDtRxWp4o5C1D2ifLiaEQ9u092D5hSyFIbS+e59lzMXngfsYlde9GCtZYz9K7OiM3F7PDoxQ146DGPjXi+yAacmd0AEF6pEop9R35xHfveuJ8AElomVfGz1spums/IUGajlNpm+z6xcvO0DKs1wpqOCnnRJB+8OEXdK1rqa4dwNtYQakefmOZybCbdWltardF41z2EluPnUxP4y59I0Btoo0Lu5r1wwwCIPYA8t4XZgnjS5PPz311El3RE5ydoquG9buitmiQRNu06tXVFGm+s1oXetAndhT7isDwr4udwe2bb8qyeDbZPdgYRKGjNnanvxnIKz73OSKA0TO9AaOtmmIVjrIvwRf4MEWadVOdGCZIjP8c1rQOuKAOhzoHQw91fQMCGFnUX0uPwvbkQcnNGZAHaKuJ+dxGgJwnFMCRTu5t89yHETYdWnqJfZ/QZ6LyO/KWQ1JrAkTnTHEchhSB9cR0g7uBkqKzYTy1hpKHcGRVuMJa0OTn3zLrkl2D7rFlAcx3MXIttW+aO+iFuB55bjJ442tI5WBFl6GmrUYoHn5nGYIGCKHXOmUfpnasb+gYdElCESEgKkYe8BzJaEvXOIPEmwUTscCFakiKHzoN0kqM+hIuacJuQB6Ah4q6Wa9DNcD0BBLtBsUJMc6s9TeDpb2FWgNb2qaO3yAQEq1B+ZppvAExsMqz4zxpngE8/cH6IVpEeiDd66Xnp15kX8XQcvQB/9xaI9J5DvVoF/934XnehvUgqjoSzEH/uMly58rv3CRGiGEqFShXnt7Pf1bXZXem6F0jJhEYaHE1Blo2bnSxgxUPg+zA4tBAOYxYpmjuo7BmNig7N2wTjSVQcFesH5AK1z2fmRgfq9s3Fqs0RkVhmR8Rvf6u9xyqowdEscTjcDazYe4uEEb1fLxe2D9Wu5FXZjWf5XR8xW5i3SEZPOB9gLrE5MhAfBwfNdydN/bwFhOKGnyVSrACvRs91wociWMzd2ak984pCN3ibkxwibu4yS/CQJ53ydbV4GUErVyMhhG6UYqEzmqLygR1imIgJFWk6qm8GGpofBCAz17NVPxtlQOc5G1i3kzda0gMSNUoVpAn3yTYiWGdpwLOePDjdg+2NH279A+jdoNPqstV7qSa6lo8lJHizcFnrHMtNOBzxoxxIRfvFeb5AzAo0DB7A5p6ty+zzJxd09CdpyRfd22KbApLJ4gskVKKb93KZpZjPE8EKKz7LgtTVKPbEb5ApJrGj3G1ITjexq9wblHLjaL10q94qS3lKHxWD0HdbNJfmTDAu5r2omOB4gTGinah1l6BbnQ2u1d2sbm8L9c4INzY+s5Xq8DgtnG8JdOFNTIEz695dwHyXOBxuLnZeryaMvvLgQIJKfJ7aygFeKTxP3G/ycVAekiu1UJ7WtzMzkgQ95HXbW49mgUyplbnWvdE3oU5mYJVjRYSYGoSkCCmLYEKGc8VbW46GhNPrAQawRmUSnOGmeX5Y7yThHqWQOLUm51HZMHfhxpoItEYWG7A5e0ylqh3hXooJcAjK8BNR37o4+ErJBYItDjVzRmM9MsgX6voo+dg6FCSW/77HA6sNQ7YkQIy9BSoq5VkzU5p9ITAe3LMKSYPqvztNJ6W/uVmMMOTpNSSX6hNt94bJFC9xEdU1Y4ZKerAAtXl4dIKBm37jo/JUsC21eac66C5exYo+b0uNrUchtNHg03+r7i8uKSnqbYScJYWgfwHz7rvlX0zLYDrXrKyIBCsiik8p9TC5RlBimEqlPVUCRzMMbMVpnBkF4omnpPDWYsiRSHrQMxAC+rB+lWg/WpeqL4NxQtl4EjEII1VRl0Ez8Izboftt5Zc/Il2vMukSsGaZF3CE9TSEUCMgxahBilprxaTVXrXNyluzlOOSCt2mZgz2o9jn3JVvEL7JZbK5sdWmrkEkrSlPzHnH3753uKIkfcIHMvQKpLwLugd6FA9ZSSvfuAK7WH0nFvD0ZJ4u1OxJeAJSm8ut7PTA2rYpFlTY0StbhBSdIJWK2KrxeLZx2RDSpo0HbtsNoWRRPkWLLrvwMhZ9at7q5i5Ii3AuZoyWi3HG370rHnx3gjdVB7FQIFrPHn82aQ78eSyQWW50zTbSr5uwzhy0ud3ps0eQvZiwkC6dDXfzn0EnQRujuboul0AGAZn1xfgGx1vUynmzY0FURGxcLLGzMNbRz5Zx+ATgUVadorsSgKOnNFWFVfUmGA22L7beGpVEyiw6RTEVY4YzS27Ll8UjV5/AdXC4L/0w58UWgDwn+bRY/fUZk29nH/CpQCcVumJUVF1GyNnBAmgl4NkWLbEHWZS/BxsyUW89KTBW8Km7NFhNs314Fz6o4eIuvizJ5g+jbSTlzMQERUxtBULuellZjZC6u6B+rzvMk/ZR7+EcJCizKiaec8Exh4fqJzdEQgduWoAn9aFUy6yPxJMoW0FDEhaZ5li8G3fiaPbWCF1DB1pqLcUVy0t/InZQ4mzskyObPFHNzBhsGuWOJEkk+gSd0oxm4ZqdfWcy3Wo/ZGEdUeQ6qA9DhgtqrJDCxe4Bj4o/E4VYJJPitfIB5U3T0MNAL+BtioawzxGydJzCBAH/uxOxmpdYZmK6DfmslxYfOHQk0FmBOQOdHSTRocgEW9m9TNCtUZabHhG/u95O3AutebHupykPiObhrz0NRgrj4hcSw4SqDX4STb3H9ZyLkPJfZwYZrLuPE9e71TGw/iLvHXSoBlWr0ILeFH2AfFi6l1c0eSNFpw9dz0/d7s2RjqlIUC9WOvkkAnjwOGguY1AT3V4wLQXE/Ad5jopmCbK4BoKfEuAvtD5Gw6i8ewjgePOh6UGa3YAfwG+saUcSzliLyeIGWJ/x6U9MXrByVGlY1FK9b9WP0Op0cEdEgdF7sRQFM06IleX01mqdj9HZuAAPCFnV/lXfI3xHLEUqNhTTaegHDY6XW6jsmEDKhHjWmw7cs7LCrKGH1P3YyaiZc9PlCzCUGmQFkkchXiXQOD2nqpH23O7bdnN71AH9fZKld3sEnYJos4WkdoTcQKqGuM5ykSQpbCBZum7egtljSTyDy6G7EOaDLny4wwyZ0u0wBx0AFP1xRlMo0Wsrk1pFJV4duypYcHzggxzPTKiqHqDkLtDB3hRqii9ahtArmvoyKZZ0r7XHSZIZQqqKYWcwUyxpVIYZTBxR1EscFlABgcaAP8EHzaZ6mPqg5JMgjwi85s2IWlv2DNFSA8TiUKyvFo8aBVjQRRR0iaubkXtuImcv6NnGbP/PzoN4IklN9J4SKir0oTa1tHpongL0m5wtARSu6jEMFVBMCU0XoW5hmtERMgMZmqdeBCw4zhrZNbCc/ak3nwIWaGiAce79eDeS0ZhZvyixpUAkJ9N0N/fWeuPZJ6Lu7mWNWSxnb5BOqz7uZCs3SEHu1L9WVQ8BokC4tyNFoR3C2+dM2hCsdnOttO7h5Ehytjq/u96VFCvim89RkPZewYO16ocEu92Ppv3X4eqAOiOZan0MTTa281qrhOWWHkw+lFb3yhdDjQtmKA8NUBY0h2LoW1AFVmA5Vbn/SoArbsJMGpYZvqfx+fcZYBj2NQn6o2k+FIEl1EHwE8kmu220gnw01BzOMotKuVH69+FvZk5NVvYDk9juC++vds2TYp0TT7isi8fbZrkIY8Jdbpmd2Oq2cdnW5MTc9MNVotGLP3aAe7wZ9YETbqw8kGynQLfVZVABXZc1NEQXqNr1KBeeDrMSQR7bdvAoF2sBF5zRo27zQiGDpDKMKDpZZDbAgPMM648iGb2lfcGttgveHeqU2HwruL/j877pbkY2o80Ak0AuQo9X+LFrol14ohVf5dHeDTDEKN/YXSjgAU8x8LAZLeRvyOG84e+ux/MvwfvrXeLslhGaiMWC4k484qj6FHFDnRExZLYqXOox60C3xOIC0PHrWbl2rlQ+h9YDT1OUAtdh7MGXhNJI5rentkQw1okJbtbPc0vV6aORl8eTm5oRU8smwdBdrbca3aVrIwhG/5tu/Vd/tclt7XTcorluJOhxri+oCS15r07qoXEeyJOoG5CXrrPNwXAnSJY+9ehPhweC7tfItdSHMk2qe+jUN0xjgpdy8aG9lhzl+OdQlW59nuhqTJWysvPLH1jLdVaSMgI0m/YPnRGsB/DOtI6yui2pNKtaZUjVGQJOLqTeTvtc0BK8y6g/9ZDasPk4bA3keSahUqKxtUfbJm/58Wgj6qUVUb0dA+gPUg1NtpQhWr6JDNT9IEEBx/YOqPBZoY7lrb9yyOdHCdPAzu7NydR76q0jARwW21tVOKZSC22UMMPayaaQMu0rUrDTQnVSsiTv+VnLD9VWYwEyqNfp4GMTy4T4W47AiVqBmBLNeakPGGdATfO48EMzZYhF1r31KMT7Opj1FJZIqU0/BBE2Ox2+iJkPInSvJNcov7HWqlrKKvZ9S0oHLEPue3UTabZKkKRCwYHqwYmQHE32RzjdZMt8cjDiFgtgnvuCGQkLHfu1WPzX8R2EkbTx59QmyizoDxZtxSO3W18xxePnY6dSM22EMRwOknwaHmrUVx8wpJkNMqrpGM1rKmT00/k4toXQ4xmIxkld157F6UBDW4sRk+cw+GtMrXKQqKYKF3u/8wo4knZn/Ny1H7BuJw/FBS0s7e4rf3e7GHHlrgFm3OR43J3X/vMe6fvVB6IJVEOrLDIo2TdRIk/Q0XmPLJluTaEU/lbCYJy5YqZHFCsaS5wnKGzWjZyQw265hXaHHdZE77aBqrX53z+X/NMRSWAZm4CmOkchW706Lx1BmxTqfsA2sYcNE2W5FZNyAuO1/Rhz3448COQ12iRrrekVIfnrHhzYl2T6R8OkzDQSAFAVUDzq5x9IDho+qJdiorv3GFj5J+fSPg3ydsm3sos2Cpf9XFpXnbMPwZKmpDFWBppAZwXIawcrJtNzcm/5tDkK7acShidEUpDFXj6sVR+hSz2+4+yFodFvxLhQ7gNCyEdkwVq6KVavwdG91+RxWnVUpBbUX54Fu98WfFYyM/Kj17SXPP23OtmwccVhGeUhc+ajepnsaNjaFHspd48Xn3nzAPfAHavcJIFbe0zHu5Ru5OfGuioIr7QInsj2dtvRJIlpd4KWiFPJhAyPrEKXRR2s3J5zk2ywyqZzXAbtZ7opbE5GX9NMIKeuZHDTlk3/hk/Ok7pk+/N1uCRkNrSZID3cak4eu7TdSks5am5kG7+rzYIC6hF31oRsRe4c2WEO30zov5IAX8mEUO34GsZSag4fbJyWkM+lFs7RDYeJwYyjLlXafNk7Ti+dkNR90bm7hmOhKppJCyNlY7D1aYsQSCgfhxtKBL4SJZE5vOrH5hizLZj+mQ6ysq/ZyNVt067kBxVMI2EIMUDfSN4xqxbJz1hk/6gDfnkLEoNP5n7ACOhx7Hm0XQdUmUKzQZK5xnXofD1dp9sTXnlH/IA+/Q3lnP/Q8JxdMki4o642AUPtdmTt2RIFROHuTpEedkm4WI87hZl0QX5mGrbov66HmIgElmYbNRcTqpjGuH8Ryps1X2VfjkLNPNBvLe3DLr6a3i0VRhTc+V3U1NeNOZ0r96Pzduy48ejUkoxPrJKQJbMMOon9MLk440UWlDyQMoD4XX/ghjnBuA1w/7bkk3YWJ0m9NEBPspoCzPB8KMTitbRqTHwvz4A62A7N0Kj0tEVWDKpeZlplnoiir1omHptdE651oyERUFHSmXFivk0JEFWDiMiNz5i4Q0oKX5MyY5wBiVpc0qqtfWd9Wn7cNMH2qaaMlQCTAM97GN7UcH3L1Y6W8xTiqaNE62LRZCoWVWkxXJwc94sns1KGy2iKoVCrGkSDwa6cG46OwNeyaktf7rFEzGcpB3clrPpCnYSLuPXN3hacNkkZKEqpH+LUsMhvYOe2Pk4og3I6etJMP6Jw0lCxI3BU1KZiGTi1Mldm3efT11Kq+UWt3oHmcIio5SCWyGLXGLGwG2HV0SIXHNN/prqhOMDqawzYmzp7ikDAAaJurQo6+3NX2RxX0HxQmOFWhV9fmdgKbwjqIyTNLGp+zdtWQynuuQmDgFTSwsNGaVioue+WN1m8Sdd2K1Q2/4Tnem6Ks541n6qbAR4ekN/qsUab19LqaM8TCxAT5s/T5cMkg5gmfwU3iJ/M1x/toROHnf+gzfdgL+HhVNC5ain1tirKZ8PCUeNZAvDoiHp57Wu63685jklHncPRUMigkICfWHw1x46zmGawWVjNsT3l1t2W6w58UFU/I8K8Ix9uVfJB7T3GiuKTAiw8ml+PxRe4pxtHz4I8zSqzfOZgPRNs5LDVMnR0pkjwjii6L1Ki5AX1C4xxXVZBPQDs9Wo8Crqi2mQIoM+TFrz8MNT6UvYDDp8QKQqX503MRT/x8IpeyMNWcGr29iweiBiLs03o4hkzdDvhmMW3eugmZcx4YJoA1t4oa9VEjodfkGfcBD0hRmjeczyLOMF7SE3NJNgAlwIte6eV8MzHrA03YXoazliC8IP9nFLTYkDkANiX+AWrDUamS0nRB/vU5CvfrtkJ0b+tNzk1DCf+aLLmmOBThmPXQ08fEox8uN9v9UQjS0Np20Z3u/XA8pNN9JzThvYvI1q/wuoxhlFxPdZDz8PYc04k0wpRd/t4M5+Fz0+yyCdqkei4H05mXCtwOoCHZ9QMhfqWz9+kJkKMGfE6D42hGo898iXS2C4+x7CXG2d3uSccA7n1u23UYg/T7ZnhhYFf5Nxx6JpN9Xvuj6sZK1PsJTysQANMaYh8ysx1AsnD8aw+DlsVo6+lmL/+9giYIzCW+ZGDKAT9ezt9Ze8DsOyteW7D2W2f9aF03FQXfbIeHmjR3StMZhpTHk8gNYOmTFbcA5YYYsfuQcm5+S/L1vZpeP1WZAcDxj9GHJ6QsGQ0M6YoFfC5KafOqJjB3Ypke3TYVG4wbdhdJXea3YLuNwRFz/mozyDiJDf00XlPVs/neAiPycruWK1ckZ4Mwgc+GC9MqGKKfMKWLgv81Ozl5a8Toxh8+wFFXIHY3qcZaQxuQtmWzGH0svBCAVhVLw6cGCaj4WJWMaZpvBDOvWCcJ6BAkavK2QyiPTRunDOcDzU/RrrMkbTCZhYmRTDDVvMZzlCW0+Z3fsAzzHP9NVq9pi/ZFwoeE1fWFQCRlEq3T1DbEl7KtV520CiC7GWQHzJ9DTXAkLkVMv20+9u6RQATsxHxMBEqyOTgOQyPapDAepIup/bx1PyjJVkPzDR2ffIhU/H0OEtyAANMWabQF2SIwooQZ0KuF6/Jag1PqHjqAJoR3A8a6c2Lg2KKLVUbBRwbzzvFbWm/HA3AwQqI8WKZC+pDwwN2ZlOeedJV7IdjyjNPp0aHtggw5LRm08LXwGESAjYSu06Z1GCYU0fJR2oBYT5wdIzJPs3eGRyLhzQvoIJWYQvTumzrNOkaEivA/KfBOGjlM//gdnKKAA5hun1307W1FUM5PTSn6jI34EOPi0xL5s6rflZO3NuIsczkozCnDUZLUybcEMge41xkWaqKBBvFPCJS7cHfJgG5YgynenixRqfaMQm3Eb5nrAEf+DYefcCzQ83BKnUoJzLTVAlzKTLUf9gFPf1fDpgBa+x0SezItp/JYijHaJ3go7URJ2o9KZ5lM7KKW0pWBc4+Pg5elmxKd0f4q4bqf3j+JTiTI8mUbD2e7wPibk9wzgIJl0WsvfQEQ0ZGYFhBhtkDXcLIrKXZ9Am+WGy0uS2GCbt2sAYhlL1H7earemp4Hlddn/hb/yiDKhHMiua/Y4xMDKb/Fc984x7SB4quBhpKLW6bL3nlWuJSstj21lGqMMYsnLssKbrhLYqNS/3es7i2BGhhLxItSmZ4X+uXr+cmy44BDk9EQwh+Vwb5oCwXzf3r8I85H69vfwLCyIJ/ylSx1TgDgKvUZ1RpwM5+lLI6BZXVXKJ4exXN3/1D1a6jEZzRmmbLVcL0QyLsv2dUU17ZRXvSmuNhRz8aYPm2qJ8Tn2FyBEL+JglabVDyQEvIQ/gYmAUpCKbmOQhKfRyL1utiWupoj74EG/r/TXoq7bVb232LOe+kD1LTWB6vZZopLI4dsj2KJgGgxwmQL/sY21UbzMZHT8k5DqInTz42rKFBNG6XaU+9+HTEylbJmhcnaIwH41A/y3p81+NbzdxVc748CMMrPUng5uC/tXKXXdhpmbQnGBdzBM/Q4zf/V20MR48x8sdwUAbi/gBK45kp3r7A0vkMctwkBgyvzNmQGRLOMT/djvQXJbV/Cq2UxE41lfMcsFxHcAfCCJOmfuCcoMnWgl1RBa1xkl4OjMjX7zMph/ImmCSqgeF9518IhpRe3nLt24Arj/Ip7vXSiGaa0OkOvHXAR9Sa3KGwdTkl2iAZqnRUjgo+8wQbarjlsNUifTMbijZ6u7feEGN+gi9mYRy9FMWduTKfmYxFNRLYGQUv9ldF83iD9Ov3rnEUdyUI60jPbWQthp5weEYK+71TV3QztzECPuziYIr5ltTJIRvHsqOq7nu0Vovgu+nQkx82KTCO6TaxD8ha8rUyi1l8xZSN8PitZ8iM+x+T9JEaNRIcwtcekrL1SFI0h2fcM+IpPz5x9oBpsMjub80Io8ba9NGG42sKFlBwUNYtfSyNzwfh4Ol+jLzFHXAPPj1bZxuOG/ppLXOTU4FQFdVV4CiiSqCXbJqLMtK2A0/tsBNxf/0/BSdD0xzvJKSYVsRgLcxh2B6VFyn1R7xdSc3V8oC8yRM4jfvaxXJGCJqmfw7KjJxQ08/msR8EsDwy9OUm4jjJNRxlTuptGf5pkKQc5WyAkT7t86wDTOrlHLEYBuGc8qgNIfM5A7y4dJGIUlMi1R/e1Zp06C9ahEW4amkiGnrop22CJTbsr9QyEqK8gWiGuaNN9DO/avrYZ0bEb2kiZqxmZngUdzyjkqJAIhtbsBOKDSuEx5/Eoww3To+ajHPRQzYO4bGIwi1sUoOkxLiNutOnLFdhw60qLUi2WQdOC+pAB4Lr0sHY2s/Fl+3nQxmkbk2fh2u2q0Liupo2xo9REnvR2elDMx5nKxvwPnn59UxReoYzXIpOx7lhJNf71NS5sFktHCrhpZXst6CHUzMufTmwUfkVW3vwrEQv8Yw2tFl9O+GGTTkPZvll2RF8BbI07KigGJh1pdaiVSxzGMOz29ZTiJGNE3RFxmEgW22g59e5XNgk2sNXCz/596PjqCEJ2xY91oNwCqqnWoTnULqYDoe73WyiAi5zdW05DCQauw1CVfkRCnIeJCZ0zKwapy7JevJCfpw65jRVpaWY5G5vUsOl62FqKLHdPe7gyRejo/zK0RHJzJ9r+IiJqJ2JqiUwxgxANv3Y+C3Vcc39k3F6foJqDIWBC+Cu+/z4KRrcrydmOiEe/Pebgn9ZHRVM+bqz8ih+N2zKKIyCqiS//a94esjXxNn/Yi1u5zH50moQ0Sg/TKVSW59OIDxPFX91/NhZCNt0wHbFUQwTb/ho7cOqAo2NNwGLmbT3NNScHWxL/U71kR6rAib7+s5jxBOXkl2ca/Z6MmQT4olH6Xpq5tYVw6M+w9hf4AJSbEDlY3LyK2S+5zf3G1SjHuAyOTXhr3HP9ZpsPUva4qdddGUiR/nS/dHJECelbFfj9MgcoQ3cw/5HrWmTjnVYIeScmOOhaLHBzC7os46Kgay/jSEfSMM9PUc+AvIGidQyLGYpdxlcm7V6jI0FDGVQ2GOfzZiuYMoyCXk+E6Ew1bGG8jcxMWV5OlS3JGtQQiCZf7ZFz1JvAgizb2SE8fRa1f98DFdzPvgRCUcTGPnDJ2WIqRmu+sNWwQ+PtT2uUzuAPchzmH/HUwwm6xQcMo1MYu9BjdDuQBRB6+LohO9QPB0Za/gIUevNcYm9hCeBAlRymRybOdLBuCtJT3EDMHBnwvUhHPVBSia+Bi8g+33aB9tUl8lz5kHK3iFhjyExnvqUAnl9Izp9h3R4ptI8AzzOZmUOYgXanrJ6HvZDaftw6Sqz8Vj2udYyHC+oTlYNDpr4RN2sB99HbGJt1aOvw6BxwsIyUU7qgxKQp23do74V0mCXrOFh0weGk8baqAJAaKxpWOGBzpwSTes+0OIyxtRxr2UflepIHFpcWDQRnI4GZG6txQzqZ60AhPCcm5OYXs+kO86SyBhZcl+Se6gCuhXiOBSL+gDMZHiDj0P5SjjzXmev4fYyPcBeVgQDhSM4xO/Z3XDe9E2HzjnH8EthXRgJ2bblIZZ6J+DTcgct8lx5Zq26inmpiaNXo8MB11+Gnsx8LjJ/6bnKtPIxc7GlVoxSgCoVbIt4PALRo2YdgOU2ZqHJ0vp63WmUUdCPyvpQAUdt+xhIHl6St5tOARq7Q9zGYKpHMPRJCwNsKpP3ajqa0xBJREHW6hl/QcIPUy9fB0wqzmhLMg3ZavLM5vyAwvm533N/yBN2GYFSm7/UlCiDuhbkZ4gFPhJTjBd8vDWA8ieVJ8TfF4YJ/azVqc5DVR9u/jRjKmeW+1HXiNgrt0PxlxPp/EM8FVntdOBodfK0W5zUcPkrT6Dd7YQvKoBK7gZziLljKoOxuV2j5ze0u7BYWNMEbterjBxzqGYmtKHAO0bWj8Ug0PJ812wmfApyKp9g3DVq78o5j4yekDGpxM8MAxYr64MGKgHqun9ye9RZnrT10uhLETuVoy9kEkNq6TrDLiqUrISNSD1f4+FGUE/KsSUjeb85ARKq42XVAqlLbYeabhzCZJy7Y5gxJlqUiiEBkXuIwnM6ojTLUUTTKvr+BhimDmQb0dVAaf9d4pPar1e32nLE8Q/joUw/TUETcJQLlkgc5fiadzuH7pFzMkvKYWRqzj30s9P6K2IOSxDTQt/9D7VaV7JKGk92ZHg/h5vwpKeDMqbV/dsXxTmcnGqqNOnkerXtJyHEpszcmjhaJj2VNFuIPKd+/DvXM92thkjPHtQG0oVF1BgqNefFrxWeuD7SFQ4R16PdQ2wySGCmOZrgDVZVDKcjqC7if1iftDIqfvdOmH0x7GbEjljh9PbWMvp6qjn6eXpMERykrO/IWKEKo7YN85Iz2BK+U/asRLs/RoXq8WnmiAdm/0ScrLco2P04VSgzk5FBvSnXSGN3l+niIEsLhX7kTAGKHTEMj8zeYhXT4IpKq8CCLbfXBUbehBIyrsXhx90w4vRgCICKhVij0FnDcyMSNkGgCwqGcY7QxbAa2oUx4fX0F2cf7SVAwqd7aJWeAXU53KyKEyf41QBFAA0gHsL+mb1QeUHIr68HUzc0DsVSSeRvM4UeNxZ23NQvpGRzeGVlvD4hFZoIuuHXWvZbaGncXQT18E33Nl3FnOKGvllbWSg3+NePTi0X/J7y46dOpp7R0M7hINealgEt3S5Rmml1nGj0DBA01RoNz0JVFoFeoMcm+BADijs5B2PSQfr6M2B4R7fta+dYBUYFuSqJk1+DcTzKJx43K6pyhgejteBjquMQXlCI9zZkBLJrlroQrsDIlMDMwYuxAL6WHWtMVj4NojWLKHOaEEasHEgcM+RdnKlGL4UG2cGL4xBoMRXu2GyPL8TEZ1joczhBtdyD4+g4JHrMj063iWAKFo+vymWUnoHDX9vHiGGKkCBuqk9EfUBN/ggLE+s++gCEqn8A/UJOtjfWy/o/K2NPX+FpXFFydPSY4vwqEqg8uL+y99YI11OikwBKuGWP0XlJioNlFkBtc7ILc3CxPzPlqZYlcN+8MEWD7kDdATIocQXaCP7sOLAngggjB7eF1qBQdHs9clDEJMwfhs/jLJN9bcSYzy3X5AXmDI3kVo5x1InW/ORG5lSEw16rV6Oc1I3aIo3ee6ewIOrEYzoNNshe00rgM+NtqGtuZjZMw2GY0mWzqRJff4HpK3OfDem6hTRUBF6fvDnsKXFxw21zWqpO6/ApTydVndAcqVd01QoOXgqf6uya7+EVkXM2c2Bermfi1JHAbMwReco3sbHXM6Ar4S0xCRqPq/MwfWsadNU8+mp4xoXZSj6dFdx342iRw63oPs6GEqUFg8q3BqF0TAp9+xC7sQAdw5ZjDEp2eapD5kLt/7ZxzbjXBPa4TriLgguZ0PSnNodyTA4I2FNKkA4TZrO4bCmRXpjPyJ5pTS/n4FjZ1OukbmApfDPNjXAtzZYji7MNkmQO+oivTSMQCslLiZE/0x6m+FX1/wHsPE0e23c/IgAAAABJRU5ErkJggg==);
+  background-repeat: repeat;
+  border-left: 1px solid #241A12;
+  border-right: 1px solid #241A12;
+  -webkit-box-shadow: 0 0 34px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 34px rgba(0, 0, 0, 0.65);
+}
+
+/* 상단 바 */
+.topbar {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 4px;
+}
+.topbar-left {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: left;
+}
+.topbar-right {
+  display: table-cell;
+  width: 42%;
+  vertical-align: middle;
+  text-align: right;
+}
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #2B2117;
+  border: 1.5px solid #6A5132;
+  -webkit-border-radius: 999px;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #EBD8B8;
+  line-height: 1;
+}
+.back-link:active {
+  background-color: #3A2C1D;
+}
+.top-date {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8F8170;
+  letter-spacing: -0.2px;
+}
+
+/* 서재 간판 */
+.hero {
+  text-align: center;
+  padding: 8px 4px 12px 4px;
+}
+.hero-plaque {
+  display: inline-block;
+  background-color: #241A11;
+  border: 1px solid #6A5132;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C8A66D;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+  -webkit-box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  color: #F6EFE4;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.hero-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #A69989;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+/* 지원이 · 지호 탭 */
+.kid-tabs {
+  text-align: center;
+  margin: 2px 0 12px 0;
+}
+.kid-tab {
+  display: inline-block;
+  margin: 0 4px 6px 4px;
+  padding: 10px 17px;
+  background-color: #211A13;
+  border: 1.5px solid #33281E;
+  -webkit-border-radius: 999px;
+  border-radius: 999px;
+  color: #B7A996;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+.kid-tab.active-jiwon,
+.kid-tab.active-jiho {
+  background-color: #C8A66D;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#D9B982), to(#B79358));
+  background-image: -webkit-linear-gradient(top, #D9B982 0%, #B79358 100%);
+  border-color: #E2C48F;
+  color: #1D150C;
+  -webkit-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+.kid-tab-cnt {
+  font-size: 11.5px;
+  font-weight: 800;
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
+/* 선반 헤더 */
+.shelf-head {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.shelf-title {
+  display: table-cell;
+  vertical-align: bottom;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #F4EDE2;
+}
+.shelf-count {
+  display: table-cell;
+  width: 42%;
+  vertical-align: bottom;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: #A69989;
+}
+
+/* 책장 안쪽 */
+.shelf-case {
+  background-color: #100C09;
+  border: 1px solid #33281E;
+  border-top-color: #3D2F22;
+  -webkit-border-radius: 14px 14px 6px 6px;
+  border-radius: 14px 14px 6px 6px;
+  padding: 14px 10px 0 10px;
+  -webkit-box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.65), 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.65), 0 6px 16px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.shelf-scroller {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 6px 0 6px;
+  min-height: 248px;
+  text-align: left;
+  font-size: 0;
+}
+.shelf-empty {
+  padding: 70px 16px 76px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #A69989;
+  white-space: normal;
+  line-height: 1.65;
+}
+
+/* 원목 선반 판 */
+.wood-plank {
+  height: 16px;
+  margin: 0 -10px;
+  background-color: #3A2A1B;
+  background-image: url(data:image/png;base64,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);
+  background-repeat: repeat-x;
+  border-top: 1px solid #8A6A48;
+  -webkit-border-radius: 0 0 6px 6px;
+  border-radius: 0 0 6px 6px;
+  -webkit-box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* 책등 */
+.spine {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  margin: 0 3px 0 0;
+  padding: 8px 2px 6px 2px;
+  -webkit-border-radius: 4px 4px 1px 1px;
+  border-radius: 4px 4px 1px 1px;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: normal;
+  font-size: 0;
+  -webkit-box-shadow: inset 4px 0 6px rgba(255, 255, 255, 0.20), inset -4px 0 8px rgba(0, 0, 0, 0.35), 2px 0 6px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 4px 0 6px rgba(255, 255, 255, 0.20), inset -4px 0 8px rgba(0, 0, 0, 0.35), 2px 0 6px rgba(0, 0, 0, 0.5);
+  -webkit-transition: -webkit-transform 0.12s ease;
+  transition: transform 0.12s ease;
+}
+.spine:active {
+  -webkit-transform: translateY(-6px);
+  transform: translateY(-6px);
+}
+.spine.has-cover {
+  padding: 7px 2px 6px 2px;
+}
+.spine-cover {
+  width: 42px;
+  height: 54px;
+  padding: 2px;
+  margin: 0 auto;
+  -webkit-border-radius: 6px;
+  border-radius: 6px;
+  background-color: #C8A66D;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#D9B982), to(#B79358));
+  background-image: -webkit-linear-gradient(top, #D9B982 0%, #B79358 100%);
+  -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.spine-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  background-color: #2A2118;
+}
+.spine-title {
+  display: block;
+  margin: 6px 0 18px 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.4px;
+  overflow: hidden;
+}
+.vcol {
+  display: inline-block;
+  vertical-align: top;
+  text-align: center;
+}
+.spine-pub {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 5px;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0.82;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.3px;
+}
+.spine-top-band {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.85;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding-bottom: 3px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.spine.is-reading:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 5px;
+  height: 14px;
+  background-color: #FF7A45;
+  -webkit-border-radius: 0 0 2px 2px;
+  border-radius: 0 0 2px 2px;
+}
+
+/* 마법천자문 전용 책등 */
+.spine-magic {
+  width: 48px;
+  height: 228px;
+  padding: 0;
+  background-color: #C72019;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#E33126), to(#C72019));
+  background-image: -webkit-linear-gradient(top, #E33126 0%, #C72019 100%);
+  color: #FFFFFF;
+  vertical-align: bottom;
+}
+.magic-cap {
+  width: 100%;
+  height: 20px;
+  line-height: 20px;
+  background-color: #F7F4EC;
+  font-size: 11px;
+  border-bottom: 2px solid #B52018;
+  overflow: hidden;
+}
+.magic-sub {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #FFE45E;
+  letter-spacing: -0.5px;
+  margin-top: 5px;
+  line-height: 1.06;
+}
+.magic-main {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.4px;
+  margin-top: 3px;
+  line-height: 1.05;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.magic-vol-circle {
+  width: 22px;
+  height: 22px;
+  line-height: 18px;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  background-color: #2C8C47;
+  border: 1.5px solid #E8F8EC;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+  margin: 4px auto 0 auto;
+}
+.magic-hanja {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFE9A8;
+  margin-top: 2px;
+  line-height: 1.1;
+}
+.magic-owl {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 6px;
+  background-color: #141110;
+  color: #F4EFE6;
+  font-size: 8px;
+  font-weight: 800;
+  text-align: center;
+  padding: 2px 0;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+/* 선반 아래 안내 */
+.shelf-tip {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #8F8170;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.footer {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #75685A;
+  margin-top: 18px;
+  line-height: 1.55;
+}
+
+/* 책 상세 팝업 */
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(6, 4, 3, 0.82);
+  z-index: 1000;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-bg.open {
+  display: block;
+}
+.modal-box {
+  width: 88%;
+  max-width: 480px;
+  margin: 5% auto 30px auto;
+  background-color: #1E1812;
+  border: 1px solid #33281E;
+  -webkit-border-radius: 20px;
+  border-radius: 20px;
+  -webkit-box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.modal-top {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  padding: 12px 16px 10px 16px;
+  border-bottom: 1px solid #33281E;
+}
+.modal-kid {
+  display: table-cell;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 800;
+  color: #C8A66D;
+}
+.modal-close {
+  display: table-cell;
+  width: 46px;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 800;
+  color: #A69989;
+  cursor: pointer;
+  padding: 7px 0 7px 10px;
+  line-height: 1;
+}
+.modal-body {
+  padding: 18px 18px 8px 18px;
+}
+.modal-main {
+  display: block;
+}
+.modal-cover-cell {
+  text-align: center;
+  padding: 0 0 16px 0;
+}
+.modal-cover-frame {
+  display: inline-block;
+  padding: 5px;
+  background-color: #C8A66D;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#D9B982), to(#B79358));
+  background-image: -webkit-linear-gradient(top, #D9B982 0%, #B79358 100%);
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  -webkit-box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.modal-cover-frame img {
+  display: block;
+  width: 158px;
+  height: auto;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  background-color: #2A2118;
+}
+.modal-info-cell {
+  text-align: left;
+}
+.modal-status {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1D150C;
+  background-color: #C8A66D;
+  padding: 4px 10px;
+  -webkit-border-radius: 999px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.modal-status.reading {
+  background-color: #FF7A45;
+  color: #2A1004;
+}
+.modal-title {
+  margin: 0 0 10px 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #F6EFE4;
+  line-height: 1.3;
+  word-wrap: break-word;
+  letter-spacing: -0.4px;
+}
+.modal-fields {
+  width: 100%;
+  border-collapse: collapse;
+}
+.modal-fields th {
+  text-align: left;
+  width: 74px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #A69989;
+  padding: 8px 8px 8px 0;
+  border-top: 1px solid #2C231A;
+  vertical-align: top;
+}
+.modal-fields td {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #F4EDE2;
+  padding: 8px 0;
+  border-top: 1px solid #2C231A;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+.modal-foot {
+  padding: 8px 18px 18px 18px;
+}
+.modal-close-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background-color: #2C231A;
+  border: 1px solid #4A3B2C;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #EFE5D8;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.modal-close-btn:active {
+  background-color: #3A2E22;
+}
+
+/* 아이패드 가로 화면(넓은 화면): 표지와 정보를 좌우로 */
+@media screen and (min-width: 600px) {
+  .study {
+    padding: 16px 24px 30px 24px;
+  }
+  .hero-title {
+    font-size: 30px;
+  }
+  .modal-main {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .modal-cover-cell {
+    display: table-cell;
+    width: 47%;
+    vertical-align: middle;
+    padding: 0 8px 0 0;
+  }
+  .modal-cover-frame img {
+    width: 172px;
+  }
+  .modal-info-cell {
+    display: table-cell;
+    vertical-align: middle;
+    padding-left: 12px;
+  }
+  .modal-fields th {
+    width: 64px;
+    padding: 6px 6px 6px 0;
+  }
+  .modal-fields td {
+    font-size: 13.5px;
+    padding: 6px 0;
+  }
+  .modal-title {
+    font-size: 20px;
+  }
+}
+
+/* 좁은 화면 */
+@media screen and (max-width: 480px) {
+  .study {
+    padding: 10px 10px 22px 10px;
+  }
+  .hero-title {
+    font-size: 22px;
+  }
+  .top-date {
+    font-size: 10.5px;
+  }
+  .back-link {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  .kid-tab {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .shelf-scroller {
+    min-height: 232px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="study">
+  <div class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="routine.html">← 루틴판으로 돌아가기</a>
+    </div>
+    <div class="topbar-right">
+      <span class="top-date">📌 2026-12-19 기준</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-plaque">우리집 서재</div>
+    <div class="hero-title">📖 내가 읽었어요 책꽂이</div>
+    <div class="hero-sub">선반에 꽂힌 책등을 누르면 큰 표지와 책 정보가 열려요</div>
+  </div>
+
+  <div class="kid-tabs" id="kidTabs"></div>
+
+  <div class="shelf-wrap">
+    <div class="shelf-head">
+      <div class="shelf-title" id="shelfTitle"></div>
+      <div class="shelf-count" id="shelfCount"></div>
+    </div>
+    <div class="shelf-case">
+      <div class="shelf-scroller" id="shelfScroller"></div>
+      <div class="wood-plank"></div>
+    </div>
+    <div class="shelf-tip">책등을 누르면 표지와 책 정보가 크게 열려요 · 책이 많으면 선반을 옆으로 넘겨 보세요</div>
+  </div>
+
+  <div class="footer">
+    2026-12-19 기준 · 새 책은 ‘📖 내가 읽었어요’ 앱에 올려 주세요
+  </div>
+</div>
+
+<!-- 책 상세 팝업 -->
+<div class="modal-bg" id="modalBg" onclick="backdropClick(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-top">
+      <div class="modal-kid" id="modalKid"></div>
+      <span class="modal-close" onclick="closeBook()">✕</span>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <span class="modal-close-btn" onclick="closeBook()">닫기</span>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  /* ===== 우리집 서재 책 목록 (2026-12-19 기준 · 📖 내가 읽었어요 앱에서 옮겨 적음) =====
+     새 책이 생기면 📖 내가 읽었어요(GET api/load)에서 정보를 가져와 이 목록에 추가하고,
+     표지 사진은 covers/<id>.jpg 로 저장합니다.
+     마법천자문 예) { id: "bk_...", child: "jiwon", title: "마법천자문 25 (盾)", author: "...",
+       publisher: "아울북", category: "한자", grade: "5학년", status: "done", date: "2026-12-20",
+       cover: "covers/bk_....jpg", created_at: "2026-12-20T09:00:00" } */
+  var BOOKS = [
+    {
+      id: "bk_2a90d1ee8f61",
+      child: "jiwon",
+      title: "Who? 버락 오바마",
+      author: "안형모",
+      publisher: "다산어린이",
+      category: "위인·역사",
+      grade: "5학년",
+      status: "done",
+      date: "2026-12-19",
+      cover: "covers/bk_2a90d1ee8f61.jpg",
+      created_at: "2026-12-19T11:17:39"
+    },
+    {
+      id: "bk_bfc5a4545233",
+      child: "jiwon",
+      title: "자몽살구클럽",
+      author: "한로로",
+      publisher: "어센틱",
+      category: "동화·소설",
+      grade: "5학년",
+      status: "done",
+      date: "2026-12-19",
+      cover: "covers/bk_bfc5a4545233.jpg",
+      created_at: "2026-12-19T11:18:28"
+    }
+  ];
+
+  var KIDS = {
+    jiwon: { name: "지원이", label: "🌸 지원이", grade: "5학년" },
+    jiho: { name: "지호", label: "💙 지호", grade: "1학년" }
+  };
+  var KID_ORDER = ["jiwon", "jiho"];
+
+  var SPINE_THEMES = [
+    { c1: "#C93A3A", c2: "#9E2424", fg: "#FFF6EE" },
+    { c1: "#1E7D8C", c2: "#145863", fg: "#F2FCFF" },
+    { c1: "#4B438A", c2: "#312B63", fg: "#F5F2FF" },
+    { c1: "#D97A2B", c2: "#B15B15", fg: "#FFF7EE" },
+    { c1: "#E2D9C5", c2: "#BDB199", fg: "#231E18" },
+    { c1: "#2D7A56", c2: "#1E573C", fg: "#F0FFF6" },
+    { c1: "#2B598A", c2: "#1B3D63", fg: "#EEF6FF" },
+    { c1: "#9C4F78", c2: "#733456", fg: "#FFF2F8" }
+  ];
+  var SPINE_HEIGHTS = [186, 198, 180, 194, 188, 202, 182, 196];
+  var SPINE_WIDTHS = [42, 45, 40, 47, 42, 41, 46, 43];
+  var COVER_SPINE_HEIGHTS = [208, 216, 200, 212, 206, 220, 202, 214];
+  var COVER_SPINE_WIDTHS = [52, 55, 50, 53, 52, 55, 50, 53];
+
+  var MAGIC_HANJA = {
+    1: "風", 2: "角", 3: "光", 4: "音", 5: "開", 6: "名", 7: "射",
+    8: "炎", 9: "信", 10: "拳", 11: "忍", 12: "學", 13: "告", 14: "孝",
+    15: "希", 16: "情", 17: "再", 18: "夢", 19: "印", 20: "遺", 21: "心",
+    22: "超", 23: "祕", 24: "訪", 25: "盾", 26: "猛", 27: "照", 28: "會",
+    29: "助", 30: "龍"
+  };
+
+  var currentKid = "jiwon";
+
+  function escHtml(s) {
+    return ("" + (s === null || s === undefined ? "" : s))
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function trimStr(s) {
+    return ("" + s).replace(/^\s+|\s+$/g, "");
+  }
+
+  function shortSpineTitle(title) {
+    var t = trimStr(title || "");
+    var idx = t.indexOf("(");
+    if (idx > 2) return trimStr(t.substring(0, idx));
+    return t;
+  }
+
+  function extractVolBadge(title, idx) {
+    var m = ("" + (title || "")).match(/(\d+)\s*권?(\s*\(|$)/);
+    return m ? m[1] : "" + (idx + 1);
+  }
+
+  /* iOS 5.1.1에는 writing-mode가 없으니 한 글자씩 <br>로 세로로 쌓는다.
+     세로쓰기처럼 첫 글자 묶음이 오른쪽 열에 오도록 열 순서를 뒤집어 넣는다. */
+  function verticalTitleHtml(title, perCol, maxCols) {
+    var s = trimStr(("" + (title || "")).replace(/\s+/g, " "));
+    var chars = s.split("");
+    var maxChars = perCol * maxCols;
+    var cut = false;
+    if (chars.length > maxChars) {
+      chars = chars.slice(0, maxChars);
+      cut = true;
+    }
+    var cols = [];
+    var i;
+    for (i = 0; i < chars.length; i += perCol) {
+      cols.push(chars.slice(i, i + perCol));
+    }
+    if (cut && cols.length) cols[cols.length - 1].push("…");
+    var html = "";
+    var c, k, lines, ch;
+    for (c = cols.length - 1; c >= 0; c--) {
+      lines = [];
+      for (k = 0; k < cols[c].length; k++) {
+        ch = cols[c][k];
+        lines.push(ch === " " ? "&nbsp;" : escHtml(ch));
+      }
+      html += '<span class="vcol">' + lines.join("<br>") + '</span>';
+    }
+    return html;
+  }
+
+  function charsHtml(text) {
+    var chars = ("" + text).split("");
+    return escHtml(chars.join("<br>")).replace(/&lt;br&gt;/g, "<br>");
+  }
+
+  function gradientCss(theme) {
+    return "-webkit-gradient(linear, left top, left bottom, from(" + theme.c1 + "), to(" + theme.c2 + "))";
+  }
+
+  function renderMagicSpine(b, isReading, vol, hanja) {
+    var sub = "손오공의한자";
+    return '<div class="spine spine-magic' + (isReading ? ' is-reading' : '') + '" onclick="openBook(\'' + escHtml(b.id) + '\')">' +
+      '<div class="magic-cap">🐵</div>' +
+      '<div class="magic-sub">' + charsHtml(sub) + '</div>' +
+      '<div class="magic-main">' + charsHtml("마법천자문") + '</div>' +
+      '<div class="magic-vol-circle">' + escHtml("" + vol) + '</div>' +
+      '<div class="magic-hanja">' + escHtml(hanja) + '</div>' +
+      '<div class="magic-owl">아울북</div>' +
+      '</div>';
+  }
+
+  function renderSpine(b, idx) {
+    var isReading = b.status === "reading";
+    var mMagic = ("" + (b.title || "")).match(/^마법천자문\s*(\d+)/);
+    if (mMagic) {
+      var vol = parseInt(mMagic[1], 10);
+      var hanja = MAGIC_HANJA[vol] || "漢";
+      return renderMagicSpine(b, isReading, vol, hanja);
+    }
+
+    var theme = SPINE_THEMES[idx % SPINE_THEMES.length];
+    var pub = b.publisher ? ("" + b.publisher).substring(0, 6) : "";
+    var cls = "spine" + (b.cover ? " has-cover" : "") + (isReading ? " is-reading" : "");
+    var html = '<div class="' + cls + '" onclick="openBook(\'' + escHtml(b.id) + '\')" style="background-color:' + theme.c1 + ';background-image:' + gradientCss(theme) + ';color:' + theme.fg + ';';
+
+    if (b.cover) {
+      var ch = COVER_SPINE_HEIGHTS[idx % COVER_SPINE_HEIGHTS.length];
+      var cw = COVER_SPINE_WIDTHS[idx % COVER_SPINE_WIDTHS.length];
+      html += 'height:' + ch + 'px;width:' + cw + 'px;">';
+      html += '<div class="spine-cover"><img src="' + escHtml(b.cover) + '" alt="" onerror="hideSelf(this)"></div>';
+      html += '<span class="spine-title">' + verticalTitleHtml(shortSpineTitle(b.title), 8, 3) + '</span>';
+      html += '<span class="spine-pub">' + escHtml(pub || "책") + '</span>';
+      html += '</div>';
+      return html;
+    }
+
+    var h = SPINE_HEIGHTS[idx % SPINE_HEIGHTS.length];
+    var w = SPINE_WIDTHS[idx % SPINE_WIDTHS.length];
+    var badge = extractVolBadge(b.title, idx);
+    html += 'height:' + h + 'px;width:' + w + 'px;">';
+    html += '<span class="spine-top-band">' + escHtml(badge) + '</span>';
+    html += '<span class="spine-title">' + verticalTitleHtml(shortSpineTitle(b.title), 7, 2) + '</span>';
+    html += '<span class="spine-pub">' + escHtml(pub || "책") + '</span>';
+    html += '</div>';
+    return html;
+  }
+
+  function booksForKid(kid) {
+    var list = [];
+    var i;
+    for (i = 0; i < BOOKS.length; i++) {
+      if (BOOKS[i].child === kid) list.push(BOOKS[i]);
+    }
+    list.sort(function (a, b) {
+      var ca = a.created_at || "";
+      var cb = b.created_at || "";
+      if (ca < cb) return -1;
+      if (ca > cb) return 1;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+    return list;
+  }
+
+  function renderTabs() {
+    var html = "";
+    var i, k, cnt;
+    for (i = 0; i < KID_ORDER.length; i++) {
+      k = KID_ORDER[i];
+      cnt = booksForKid(k).length;
+      html += '<span class="kid-tab' + (k === currentKid ? ' active-' + k : '') + '" onclick="switchKid(\'' + k + '\')">' +
+        KIDS[k].label + ' <span class="kid-tab-cnt">' + cnt + '권</span></span>';
+    }
+    document.getElementById("kidTabs").innerHTML = html;
+  }
+
+  function render() {
+    renderTabs();
+    var kid = KIDS[currentKid];
+    var items = booksForKid(currentKid);
+    var doneCount = 0;
+    var i;
+    for (i = 0; i < items.length; i++) {
+      if (items[i].status !== "reading") doneCount++;
+    }
+
+    document.getElementById("shelfTitle").innerHTML = "📖 " + escHtml(kid.name) + "의 책꽂이";
+    document.getElementById("shelfCount").innerHTML = "읽은 책 " + items.length + "권" + (items.length ? " · 다 읽음 " + doneCount + "권" : "");
+
+    var body;
+    if (items.length === 0) {
+      body = '<div class="shelf-empty">아직 이 책장에 꽂힌 책이 없어요.<br>새 책을 읽고 ‘📖 내가 읽었어요’에 올리면 여기에 꽂혀요.</div>';
+    } else {
+      body = "";
+      for (i = 0; i < items.length; i++) {
+        body += renderSpine(items[i], i);
+      }
+    }
+    document.getElementById("shelfScroller").innerHTML = body;
+  }
+
+  function switchKid(kid) {
+    if (!KIDS[kid]) return;
+    currentKid = kid;
+    render();
+  }
+
+  function findBook(id) {
+    var i;
+    for (i = 0; i < BOOKS.length; i++) {
+      if (BOOKS[i].id === id) return BOOKS[i];
+    }
+    return null;
+  }
+
+  function fieldRow(label, value) {
+    var v = trimStr(value === null || value === undefined ? "" : "" + value);
+    return '<tr><th>' + escHtml(label) + '</th><td>' + escHtml(v || "미정") + '</td></tr>';
+  }
+
+  function openBook(id) {
+    var b = findBook(id);
+    if (!b) return;
+    var kid = KIDS[b.child] || KIDS.jiwon;
+    var grade = b.grade || kid.grade;
+    var isReading = b.status === "reading";
+
+    document.getElementById("modalKid").innerHTML = kid.label + " · " + escHtml(grade);
+
+    var html = '<div class="modal-main">';
+    if (b.cover) {
+      html += '<div class="modal-cover-cell"><span class="modal-cover-frame"><img src="' + escHtml(b.cover) + '" alt="' + escHtml(b.title) + ' 표지" onerror="hideSelf(this)"></span></div>';
+    }
+    html += '<div class="modal-info-cell">';
+    html += '<span class="modal-status' + (isReading ? ' reading' : '') + '">' + (isReading ? '📖 읽는 중' : '✅ 다 읽음') + '</span>';
+    html += '<div class="modal-title">' + escHtml(b.title) + '</div>';
+    html += '<table class="modal-fields">';
+    html += fieldRow("지은이", b.author);
+    html += fieldRow("출판사", b.publisher);
+    html += fieldRow("분야", b.category);
+    html += fieldRow("완독일", b.date);
+    html += fieldRow("학년", grade);
+    html += '</table>';
+    html += '</div></div>';
+
+    document.getElementById("modalBody").innerHTML = html;
+    var bg = document.getElementById("modalBg");
+    bg.className = "modal-bg open";
+    bg.scrollTop = 0;
+  }
+
+  function closeBook() {
+    document.getElementById("modalBg").className = "modal-bg";
+  }
+
+  function backdropClick(e) {
+    if (!e) e = window.event;
+    var t = e ? (e.target || e.srcElement) : null;
+    var bg = document.getElementById("modalBg");
+    if (t === bg) closeBook();
+  }
+
+  function hideSelf(img) {
+    if (img && img.parentNode) img.parentNode.style.display = "none";
+  }
+
+  window.switchKid = switchKid;
+  window.openBook = openBook;
+  window.closeBook = closeBook;
+  window.backdropClick = backdropClick;
+  window.hideSelf = hideSelf;
+
+  /* 테스트용 문 */
+  window.__bookshelf = {
+    BOOKS: BOOKS,
+    KIDS: KIDS,
+    render: render,
+    openBook: openBook,
+    closeBook: closeBook,
+    switchKid: switchKid,
+    verticalTitleHtml: verticalTitleHtml,
+    fieldRow: fieldRow,
+    findBook: findBook,
+    getCurrentKid: function () { return currentKid; }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
